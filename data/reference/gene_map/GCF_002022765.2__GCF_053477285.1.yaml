@@ -1,0 +1,66 @@
+# Written by `whale build-gene-map`; do not edit.
+lead_assembly: GCF_002022765.2
+check_assembly: GCF_053477285.1
+built_on: '2026-12-01'
+source:
+  what: NCBI Eukaryotic Genome Annotation Pipeline, comparison of the check assembly's
+    annotation (current) with the lead assembly's (previous)
+  url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/053/477/285/GCF_053477285.1_ASM5347728v1/Annotation_comparison/GCF_053477285.1_ASM5347728v1_compare_prev.txt.gz
+  md5_ncbi: b621d3c88946a41c78cf529fb5a1f863
+use: Compare results between assemblies only for relationship == one_to_one, and say
+  which `support` levels were used. Never pair genes by GeneID alone.
+counts:
+  lead_genes: 39505
+  check_genes: 35738
+  one_to_one: 22165
+  one_to_one_pct_of_lead: 56.1
+  one_to_one_pct_of_check: 62.0
+  one_to_one_by_support:
+    high: 13814
+    changed: 8271
+    partial: 80
+  one_to_one_protein_coding_both: 19349
+  one_to_one_protein_coding_high_support: 13149
+  one_to_one_with_same_gene_id: 20322
+  one_to_one_with_different_gene_id: 1843
+  gene_ids_in_both_annotations: 25275
+  gene_ids_in_both_but_not_paired_one_to_one: 4953
+  relationships:
+    one_to_one: 22165
+    one_to_many: 1079
+    many_to_one: 3198
+    many_to_many: 15
+    lead_only: 13617
+    check_only: 10915
+  lead_genes_by_relationship:
+    one_to_one: 22165
+    one_to_many: 525
+    many_to_one: 3198
+    many_to_many: 15
+    lead_only: 13617
+  check_genes_by_relationship:
+    one_to_one: 22165
+    one_to_many: 1079
+    many_to_one: 1579
+    many_to_many: 15
+    check_only: 10915
+  ncbi_categories_one_to_one:
+    Similar: 13429
+    Changed substantially: 4060
+    Changed locus type: 2178
+    Changed locus ID: 1763
+    Identical: 385
+    Other: 226
+    Split: 53
+    Changed completeness: 44
+    Merged: 27
+  unpaired_lead_genes_by_reason:
+    Previous-unmapped: 7449
+    Previous-other: 4006
+    Previous-novel: 2147
+    not in comparison: 15
+  unpaired_check_genes_by_reason:
+    Current-novel: 5196
+    Current-unmapped: 3270
+    Current-other: 2431
+    not in comparison: 18

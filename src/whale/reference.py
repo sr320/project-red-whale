@@ -322,16 +322,27 @@ def write_bed(rows: list[tuple], path: Path) -> None:
 
 
 def build_tx2gene(gtf: Path) -> list[tuple[str, str]]:
-    """(transcript_id, NCBI GeneID) for every GTF transcript feature, sorted, unique."""
+    """(transcript_id, NCBI GeneID) for every transcript in the GTF, sorted, unique.
+
+    Read from `transcript` and `exon` lines: NCBI's older GTFs (C_virginica-3.0's
+    Annotation Release 100, 2017) have no `transcript` lines at all, and name each
+    transcript only on its exons. A transcript named under two genes is an error.
+    """
     pairs = set()
     with open(gtf) as fh:
         for line in fh:
             f = line.rstrip("\n").split("\t")
-            if line.startswith("#") or len(f) < 9 or f[2] != "transcript":
+            if line.startswith("#") or len(f) < 9 or f[2] not in ("transcript", "exon"):
                 continue
             a = _attrs(f[8])
             if a.get("transcript_id") and a.get("GeneID"):
                 pairs.add((a["transcript_id"], a["GeneID"]))
+    genes: dict[str, set[str]] = {}
+    for tx, gene in pairs:
+        genes.setdefault(tx, set()).add(gene)
+    split = sorted(tx for tx, g in genes.items() if len(g) > 1)
+    if split:
+        raise ReferenceError(f"{len(split)} transcript(s) are listed under more than one gene, e.g. {split[:3]}")
     return sorted(pairs)
 
 
