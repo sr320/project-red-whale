@@ -1,6 +1,6 @@
 """Check a real (not stub) workflow run on the fixtures against the methylation they were made with.
 
-    python3 tests/check_real_run.py results/test/TEST2026_FIXTURE_WGBS
+    python3 tests/check_real_run.py results/test/TEST2026_FIXTURE_WGBS/<ASSEMBLY>     # TEST or TEST2
 
 The fixture reads (tests/fixtures/make_fixtures.py) are simulated with every
 CpG methylated with probability 0.8 (83% of CpGs in the generated genome) and
@@ -22,6 +22,7 @@ MIN_MAPPING = 95.0          # % of reads with a unique best hit
 CPG_RANGE = (75.0, 90.0)    # % methylated at CpGs; the truth is 83.4%
 MAX_NON_CPG = 1.0           # % methylated in CHG and CHH contexts
 MIN_CPG_SITES = 900         # of 980 CpGs, covered by at least one read
+FIXTURE_REFERENCES = Path(__file__).resolve().parent / "fixtures" / "reference"
 GENE_RANGE = (70.0, 95.0)   # % methylated in each fixture gene body (features/genes.bed)
 
 
@@ -83,6 +84,13 @@ def check(run: Path) -> list[str]:
             elif row["qc_pass"] != "true":
                 problems.append(f"{sample}: fails the QC gate ({row['qc_reasons']})")
 
+    # The run folder is named after its assembly, and each fixture assembly has its own
+    # gene IDs (G1..G4 in TEST, K1..K4 in TEST2): a table must list its own assembly's, in BED order.
+    genes_bed = FIXTURE_REFERENCES / run.name / "features" / "genes.bed"
+    if not genes_bed.exists():
+        return problems + [f"{run} is not named after a fixture assembly (no {genes_bed})"]
+    expected = [line.split("\t")[3] for line in genes_bed.read_text().splitlines() if line]
+
     for sample in SAMPLES:
         table = run / "features" / f"{sample}.features.tsv.gz"
         if not table.exists():
@@ -90,8 +98,9 @@ def check(run: Path) -> list[str]:
             continue
         with gzip.open(table, "rt") as fh:
             bodies = [r for r in csv.DictReader(fh, delimiter="\t") if r["feature"] == "gene_body"]
-        if [r["gene_id"] for r in bodies] != ["G1", "G2", "G3", "G4"]:
-            problems.append(f"{sample}: {table.name} lists gene bodies {[r['gene_id'] for r in bodies]}")
+        if [r["gene_id"] for r in bodies] != expected:
+            problems.append(f"{sample}: {table.name} lists gene bodies {[r['gene_id'] for r in bodies]}, "
+                            f"not {run.name}'s {expected}")
         for r in bodies:
             # Each gene holds 20-180 CpGs, so allow more spread than the whole-genome range.
             if not r["meth_pct"] or not GENE_RANGE[0] <= float(r["meth_pct"]) <= GENE_RANGE[1]:
