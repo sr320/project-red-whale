@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+.coverage
+.ruff_cache/
+
+# R / RStudio
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Nextflow
+.nextflow/
+.nextflow.log*
+work/
+results/
+# ...but an analysis's results are committed (analysis/<STUDY_ID>/results/).
+!analysis/*/results/
+
+# Machine-local data: symlinks to this machine's drives, never committed.
+# See docs/compute_profiles.md.
+data/raw
+data/methylomes
+# No trailing slash: the bundle is a symlink on most machines, a folder on some.
+data/reference/GCF_*
+
+# Generated indexes (rebuild with `whale build-registry`)
+registry/study_registry.csv
+
+# Quarto
+docs/_site/
+.quarto/
+
+.DS_Store
+.claude/
+
+# Dashboard data, rebuilt by `whale build-dashboard` / the Pages workflow
+site/data.json
+
+# Built by `whale build-dashboard` (in CI for Pages); never committed.
+site/data.json
+site/genes/
+# Built by `whale build-atlas` (in CI for Pages); never committed.
+site/atlas/data/

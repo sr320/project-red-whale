@@ -1,0 +1,29 @@
+# Reference assemblies every study is processed against (PLAN.md §4.1).
+#
+# Every dataset is run on each assembly listed in config/species.yaml: the
+# `default: true` one leads (dashboard, atlas, paper replication), each
+# `check: true` one is a second-assembly check. Results are kept per assembly
+# and never mixed; lift-over is never used. An entry with neither flag only
+# records an assembly some study's authors used.
+#
+# Accessions, sizes and gene counts are from NCBI as listed in PLAN.md §4.1
+# (2026-12-01). `annotation_release` must be the string in the GTF's
+# `#!annotation-source` header. NOT YET VERIFIED against the GTFs: `whale
+# fetch-reference` checks it and refuses a bundle that does not match
+# (Phase 2).
+version: "0.1.0"
+assemblies:
+  - assembly_id: "C_virginica-3.0"
+    ncbi_assembly_accession: "GCF_002022765.2"
+    genbank_accession: "GCA_002022765.4"
+    species: "Crassostrea virginica"
+    ncbi_taxid: 6565
+    annotation_release: "Crassostrea virginica Annotation Release 100"
+    default: true
+  - assembly_id: "ASM5347728v1"
+    ncbi_assembly_accession: "GCF_053477285.1"
+    genbank_accession: "GCA_053477285.1"
+    species: "Crassostrea virginica"
+    ncbi_taxid: 6565
+    annotation_release: "GCF_053477285.1-RS_2025_12"
+    check: true

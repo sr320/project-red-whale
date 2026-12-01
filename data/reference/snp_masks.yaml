@@ -1,0 +1,4 @@
+# C/T SNP masks (PLAN.md §6 lesson 5), written by `whale record-mask`.
+# One mask per assembly, each called on that assembly from pooled WGBS
+# libraries and versioned. None yet: Phase 4.
+masks: []
