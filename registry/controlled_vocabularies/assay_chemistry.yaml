@@ -1,9 +1,18 @@
 # Methylation assay chemistries.
 #
-# `tier` decides what a sample may be compared with. Base-resolution data gives
-# a per-CpG methylation proportion and can enter the shared matrices; enrichment
-# data gives relative read density over methylated regions and is processed and
-# shown, but never pooled with base-resolution samples (PLAN.md §4.1).
+# `tier` decides what a sample may be compared with (PLAN.md §4.2):
+#
+#   base_resolution           a per-CpG methylation proportion genome-wide (or
+#                             over a known reduced subset); enters everything
+#   enriched_base_resolution  per-CpG calls, but only in regions methylated
+#                             enough to be captured first. Enters within-study
+#                             differential methylation and the gene-body
+#                             methylation of genes it covers. Left out of the
+#                             genome-wide landscape, bimodality and any
+#                             "unmethylated" call: no coverage there means not
+#                             captured, not unmethylated
+#   enrichment                relative read density over methylated regions;
+#                             processed and shown, never pooled
 version: "0.1.0"
 terms:
   wgbs:
@@ -25,6 +34,23 @@ terms:
     tier: base_resolution
     deduplicate: false
     notes: MspI-anchored reads share start positions, so duplicates are not removed. Covers a biased CpG subset; flag rrbs_subset in comparisons.
+  epigbs:
+    label: epiGBS (reduced representation by a methylation-insensitive double digest, then bisulfite)
+    tier: base_resolution
+    deduplicate: false
+    notes: >-
+      Not MspI RRBS: fragments are cut with AseI and NsiI (van Gurp et al. 2016), so Trim Galore's
+      --rrbs end-trimming does not apply, and reads share start positions, so duplicates are not removed.
+      Covers a small CpG subset; flag rrbs_subset. Check directionality and adapter/barcode structure in
+      the pilot step before a full run.
+  mbd_bs:
+    label: MBD-enriched bisulfite sequencing (MBD-BS)
+    tier: enriched_base_resolution
+    deduplicate: true
+    notes: >-
+      Methylated fragments are captured with a methyl-CpG binding domain, then bisulfite-converted.
+      Often deposited as library_strategy "Bisulfite-Seq" or "MBD-Seq". Flag mbd_enriched. Libraries
+      made with Zymo Pico Methyl-Seq are non-directional: check in the pilot step.
   bs_capture:
     label: Targeted bisulfite sequencing (capture of bisulfite-converted DNA, e.g. whole-exome)
     tier: base_resolution
@@ -38,3 +64,11 @@ terms:
     label: Methyl-CpG binding domain enrichment sequencing
     tier: enrichment
     deduplicate: true
+  methylrad:
+    label: MethylRAD (tags cut at methylated sites by a methylation-dependent restriction enzyme)
+    tier: enrichment
+    deduplicate: false
+    notes: >-
+      Counts short tags at methylated CCGG/CCWGG sites; no bisulfite, no methylation proportion.
+      Deposited as library_strategy "OTHER". NO WORKFLOW YET: workflows/enrichment counts fragments
+      in 1 kb tiles and was not written for site tags. Registered so the study is on the backlog.

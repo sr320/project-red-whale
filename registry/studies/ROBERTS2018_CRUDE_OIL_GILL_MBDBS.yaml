@@ -1,0 +1,61 @@
+# Registered in Phase 1 (PLAN.md §7) from the 2026-12-01 sweep: deposit metadata from ENA, paper from PubMed,
+# Europe PMC full text or the publisher's page. `factors` is empty on purpose: the design is filled from the
+# sample sheet when the study is claimed (docs/adding_a_study.md). Anything not confirmed is said so in
+# provenance/curation_notes.
+study_id: ROBERTS2018_CRUDE_OIL_GILL_MBDBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA449904
+  sra: SRP139854
+  ena: null
+  geo: null
+  doi: null
+  pmid: null
+  other: null
+citation: null
+species: Crassostrea virginica
+population: null
+original_assembly: null
+chemistry: mbd_bs
+library_layout: single
+platform: Illumina HiSeq 2500
+samples:
+  n_runs: 6
+  n_libraries: 6
+  sample_unit: unknown
+  pool_size: null
+  tissues:
+  - gill
+  life_stages: []
+  sexes_recorded: null
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the BioProject.
+factors: []
+goals:
+- 1
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 12.5
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run, 2026-12-01.'
+quality_flags:
+- mbd_enriched
+- no_spike_in
+- unpublished
+- low_replication
+limitations: Unpublished, single-end, six libraries, library type not certain.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-01'
+  curation_notes: 'No paper found (PubMed, Europe PMC full text, web search). University of Washington
+    deposit, 2018; the BioProject describes oysters exposed to crude oil, ctenidia sampled, DNA enriched
+    for methylated fractions, bisulfite-treated and sequenced. The experiment titles say ''MBD BS-seq'';
+    the deposit''s library_selection says ''5-methylcytidine antibody'', which would be MeDIP. Registered
+    as mbd_bs on the titles and the BioProject text: CONFIRM with the lab before the pilot. A web search
+    summary of a lab notebook entry lists three oil-exposed and two control oysters, but the deposit has
+    six runs; the page itself could not be read. Life stage and sample unit not stated.'
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA449904

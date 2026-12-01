@@ -291,3 +291,15 @@ def test_gene_classes_rules():
                              {"study_id": "S3", "highest": 0, "lowest": 0}]
     assert c["per_study"][0] == {"study_id": "S1", "genes": 4, "low": 2, "mid": 1, "high": 1}
     assert {r["gene_id"]: r["class"] for r in out["_tables"]["gene_body"]}["x"] == ""
+
+
+def test_mbd_enriched_bisulfite_is_left_out_of_the_genome_wide_atlas(repo, filled_study):
+    """PLAN.md §4.2: an MBD-BS study's uncovered genes were not captured, not unmethylated."""
+    _study(repo, filled_study, "G2020_OA_MBDBS", "PRJNA7", ["G1"], [{"sample_id": "G1", "condition": "c"}],
+           meth=[[1]] * 4, calls=[[9]] * 4, cpgs=[[9]] * 4)
+    f = repo / "data" / "studies" / "G2020_OA_MBDBS" / LEAD / "study_summary.yaml"
+    f.write_text(yaml.safe_dump({**yaml.safe_load(f.read_text()), "chemistry": "mbd_bs"}))
+    p = pool(repo)
+    assert "G2020_OA_MBDBS" not in [s["study_id"] for s in p["studies"]]
+    reasons = {e["study_id"]: e["reason"] for e in p["excluded"]}
+    assert reasons["G2020_OA_MBDBS"].startswith("MBD-enriched bisulfite")

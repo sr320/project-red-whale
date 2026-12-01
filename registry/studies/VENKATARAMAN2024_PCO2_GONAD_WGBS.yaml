@@ -1,0 +1,64 @@
+# Registered in Phase 1 (PLAN.md §7) from the 2026-12-01 sweep: deposit metadata from ENA, paper from PubMed,
+# Europe PMC full text or the publisher's page. `factors` is empty on purpose: the design is filled from the
+# sample sheet when the study is claimed (docs/adding_a_study.md). Anything not confirmed is said so in
+# provenance/curation_notes.
+study_id: VENKATARAMAN2024_PCO2_GONAD_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA1089235
+  sra: SRP496238
+  ena: null
+  geo: null
+  doi: 10.1093/eep/dvae018
+  pmid: '39534877'
+  other: null
+citation: Venkataraman YR, Huffmyer AS, White SJ, et al. (2024) Environ Epigenet 10(1):dvae018
+species: Crassostrea virginica
+population: null
+original_assembly: GCF_002022765.2
+chemistry: wgbs
+library_layout: paired
+platform: Illumina NovaSeq 6000
+samples:
+  n_runs: 26
+  n_libraries: 26
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - gonad
+  - male_gamete
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJNA1089235
+  notes: 26 RNA-seq runs in the same BioProject. The paper extracted DNA and RNA together from each gonad
+    or sperm sample. The deposit gives the RNA-seq libraries their own BioSamples (none shared with WGBS);
+    library names pair them (WGBS 53F, RNA-seq S53F). Pair by library name when the sample sheets are
+    built.
+factors: []
+goals:
+- 1
+- 2
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 408.6
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run, 2026-12-01.'
+quality_flags:
+- no_spike_in
+limitations: 'One WGBS study: no cross-study statement about the whole genome rests on more than this
+  (PLAN.md §2).'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-01'
+  curation_notes: Paper names this BioProject in its data statement (read in Europe PMC full text). WGBS
+    of adult female gonad (16) and male sperm (10), control vs elevated pCO2, 30 days; 150 bp paired-end.
+    The only whole-genome bisulfite study, so both SNP masks are called from it (PLAN.md §6, lesson 5).
+    Whether a conversion spike-in was used was not checked; no_spike_in is provisional.
+  source_links:
+  - https://doi.org/10.1093/eep/dvae018
+  - https://osf.io/xuy2f/
+  - https://github.com/sr320/ceabigr

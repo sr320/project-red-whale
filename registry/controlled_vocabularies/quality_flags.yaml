@@ -8,6 +8,9 @@ terms:
   confounded_design: {label: The factor of interest is confounded with another (one population per class, batch = treatment, ...)}
   rrbs_subset: {label: Covers only the RRBS CpG subset}
   capture_subset: {label: Covers only the CpGs of the capture targets (e.g. exons)}
+  mbd_enriched: {label: Bisulfite calls only in MBD-captured (methylated) regions; no coverage is not no methylation}
+  deposited_under_other_taxon: {label: Runs deposited under another taxon (e.g. a metagenome); the taxon guard refuses them until allowed}
+  unpublished: {label: No paper found for this deposit; design known from the deposit only}
   enrichment_assay: {label: Enrichment-based assay; not comparable to base-resolution data}
   mixed_read_lengths: {label: Read length or platform differs between libraries}
   same_animals_as_other_study: {label: Same animals as another registered study; not independent}

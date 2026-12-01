@@ -1,0 +1,60 @@
+# Registered in Phase 1 (PLAN.md §7) from the 2026-12-01 sweep: deposit metadata from ENA, paper from PubMed,
+# Europe PMC full text or the publisher's page. `factors` is empty on purpose: the design is filled from the
+# sample sheet when the study is claimed (docs/adding_a_study.md). Anything not confirmed is said so in
+# provenance/curation_notes.
+study_id: VENKATARAMAN2020_OA_GONAD_MBDBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA513384
+  sra: SRP176484
+  ena: null
+  geo: null
+  doi: 10.3389/fmars.2020.00225
+  pmid: null
+  other: null
+citation: Venkataraman YR, Downey-Wall AM, Ries J, Westfield I, White SJ, Roberts SB, Lotterhos KE (2020)
+  Front Mar Sci 7:225
+species: Crassostrea virginica
+population: null
+original_assembly: GCA_002022765.4
+chemistry: mbd_bs
+library_layout: paired
+platform: Illumina HiSeq 1500
+samples:
+  n_runs: 10
+  n_libraries: 10
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - gonad
+  life_stages:
+  - adult
+  sexes_recorded: null
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the BioProject or the paper.
+factors: []
+goals:
+- 1
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 26.3
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run, 2026-12-01.'
+quality_flags:
+- mbd_enriched
+- no_spike_in
+limitations: 'MBD-enriched: calls only where methylation was high enough to capture. Five per group.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-01'
+  curation_notes: 'Paper names this BioProject in its data statement (from a summarised part of the Frontiers
+    page; re-read on claim). MethylMiner enrichment, then Zymo Pico Methyl-Seq libraries, 100 bp paired-end;
+    five adults per treatment (control, high pCO2), gonad. Pico Methyl-Seq libraries are non-directional:
+    the pilot step must confirm the Bismark mode (PLAN.md §6, lesson 1). Deposited as library_strategy
+    MBD-Seq. First study to run (PLAN.md §7, phase 3).'
+  source_links:
+  - https://doi.org/10.3389/fmars.2020.00225
+  - https://doi.org/10.6084/m9.figshare.11923479

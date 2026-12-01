@@ -1,0 +1,64 @@
+# Registered in Phase 1 (PLAN.md §7) from the 2026-12-01 sweep: deposit metadata from ENA, paper from PubMed,
+# Europe PMC full text or the publisher's page. `factors` is empty on purpose: the design is filled from the
+# sample sheet when the study is claimed (docs/adding_a_study.md). Anything not confirmed is said so in
+# provenance/curation_notes.
+study_id: JOHNSON2020_DERMO_GILL_EPIGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA604121
+  sra: SRP246310
+  ena: null
+  geo: null
+  doi: 10.3389/fmars.2020.00598
+  pmid: null
+  other: null
+citation: Johnson KM, Sirovy KA, Casas SM, La Peyre JF, Kelly MW (2020) Front Mar Sci 7:598
+species: Crassostrea virginica
+population: null
+original_assembly: GCF_002022765.2
+chemistry: epigbs
+library_layout: paired
+platform: HiSeq X Five
+samples:
+  n_runs: 40
+  n_libraries: 40
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - gill
+  life_stages:
+  - juvenile
+  sexes_recorded: null
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJNA604121
+  notes: '40 Tag-seq (3'' RNA-seq, single-end) runs in the same BioProject; all 40 BioSamples are shared
+    with the 40 methylation libraries. 3'' tag libraries: quantify with tag_seq = true.'
+factors: []
+goals:
+- 1
+- 2
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 30.1
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run, 2026-12-01.'
+quality_flags:
+- rrbs_subset
+- no_spike_in
+limitations: 'Reduced representation: a small CpG subset. Life stage follows the paper''s ''hatchery reared
+  juveniles''; age at sampling not checked.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-01'
+  curation_notes: 'Paper names this BioProject in its data statement. Deposited as RRBS, but the Methods
+    describe epiGBS: an AseI + NsiI double digest (van Gurp et al. 2016), not MspI. Hatchery-reared juveniles
+    outplanted at a common-garden field site, gill, 40 individuals, by Perkinsus marinus infection intensity.
+    Johnson, Sirovy & Kelly (2022, J Anim Ecol 91:1135, doi 10.1111/1365-2656.13645) appears to cite this
+    BioProject and PRJNA724997 for its data, read from a PDF with a damaged text layer: that paper reports
+    80 oysters at two sites, and only 40 methylation libraries are deposited here. Find out where the
+    other 40 are before testing that paper''s claims.'
+  source_links:
+  - https://doi.org/10.3389/fmars.2020.00598
+  - https://doi.org/10.1111/1365-2656.13645

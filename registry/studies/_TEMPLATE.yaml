@@ -22,7 +22,7 @@ species: "Crassostrea virginica"
 population: null
 original_assembly: null
 
-chemistry: null          # assay_chemistry.yaml: wgbs | emseq | pbat | rrbs | medip | mbd
+chemistry: null          # assay_chemistry.yaml: wgbs | emseq | pbat | rrbs | epigbs | mbd_bs | medip | mbd | methylrad
 library_layout: null     # paired | single | mixed
 platform: null
 
