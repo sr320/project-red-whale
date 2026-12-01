@@ -69,8 +69,9 @@ not from this table.
    this project and should not wait until the backlog is done.
 4. **The compute is small, even run twice.** Aligning to two genomes roughly
    doubles the alignment time and the methylome storage, which still leaves
-   the project well under White Whale's size. Everything but PRJNA1089235 fits
-   on raven. The autopilot and part claims are not needed to start.
+   the project well under White Whale's size. Every study runs on klone
+   (§4.4); raven is used as little as possible. The autopilot and part claims
+   are not needed to start.
 
 ---
 
@@ -191,6 +192,59 @@ captured.
 - Claims and `status.yaml` **are** kept. They are small, and the dashboard
   reads study progress from them.
 
+### 4.4 Compute and storage
+
+**Decided 2026-12-01: klone does the work, gannet holds the files, raven is
+used as little as possible.**
+
+**Compute.** Every study is claimed on the `klone` profile. Each task goes to
+the first of these that can run it:
+
+| Order | Account | Partition | Use |
+|---|---|---|---|
+| 1 | `srlab` | `ckpt-all` | Anything that can run on checkpoint: preemptible, 4.5 h per task |
+| 2 | `srlab` | `cpu-g2-mem2x` | All of the lab's share |
+| 3 | `coenv` | `compute` | |
+| 4 | `coenv` | `cpu-g2` | At most 60 CPUs in use at once |
+
+The `klone` profile follows this order by itself: a task is tried three times
+on checkpoint, then once on each partition below it. The Nextflow head job,
+FASTQ downloads and any task known not to fit 4.5 h start at step 2. The
+60-CPU limit at step 4 is not enforced by the pipeline and has to be watched.
+
+**Storage.** Space on Hyak is limited, so nothing is kept there. Gannet
+stages the inputs and keeps every output:
+
+1. FASTQ is mirrored to gannet (`raw/<BioProject>/`) before a study is
+   claimed.
+2. A run copies one study's FASTQ from gannet to klone, and only one study is
+   staged on klone at a time, except where a study is small enough to share
+   the space.
+3. When the run is recorded, its outputs go to gannet
+   (`methylomes/<STUDY_ID>/<ACCESSION>/`, `rnaseq/<STUDY_ID>/<ACCESSION>/`)
+   and the summaries are committed.
+4. Once the upload is verified, the study's FASTQ, work directory and
+   published outputs are deleted from klone before the next study is staged.
+
+Reference bundles and indexes for both assemblies stay on klone, on the lab
+fileset: they are reused by every study.
+
+**Raven** mirrors FASTQ from NCBI to gannet, which needs a machine with fast
+access to both and little CPU. It runs no alignment.
+
+Three things this needs that the scaffold does not have yet:
+
+- **Deduplicated BAMs are not uploaded.** `record-run` sends CpG calls,
+  feature tables and QC reports. The SNP masks are called from
+  PRJNA1089235's BAMs (about 3 to 4 GB a library, 26 libraries, two
+  assemblies), so either those go to gannet too or the mask is built before
+  the study is cleared from klone.
+- **Nothing clears klone after an upload.** Step 4 is by hand until a
+  command does it, and it must check gannet's sizes and checksums first.
+- **Per-CpG and 1 kb tile tables** (§6, lesson 6) are pooled from the CpG
+  calls on gannet, so their build step has to read from gannet or run where
+  the calls still are.
+
 ---
 
 ## 5. What to copy, change and rebuild
@@ -266,7 +320,7 @@ matching in `record-run`, and launching with `-resume`.
 | **0. Scaffold** | New repo from White Whale at a recorded commit; `config/species.yaml`; CLI renamed; autopilot left out; vendoring log; results, workflows and commands keyed by assembly (§4.1) | Tests and CI pass with no *gigas* literal left outside the vendoring log; the fixture study runs on two fixture assemblies and records two sets of results |
 | **1. Registry** | Repeat sweep (ENA, SRA, GEO, literature); six or more study YAMLs with paper, library type and RNA-seq relationship confirmed; `mbd_bs` in the vocabulary | Dashboard shows the backlog; every RNA-seq pairing is `same_animals`, `same_design_different_animals` or `none` |
 | **2. References** | Bundle and feature BEDs for both assemblies; gene ID map between the two annotations | `fetch-reference` verifies both against NCBI checksums; the map reports how many genes pair one-to-one |
-| **3. First study** | PRJNA513384 (small, Roberts Lab, MBD-BS) through the pilot step and the full pipeline on raven, on C_virginica-3.0; its paper replication report; then the same study on the 2025 assembly | Study merged as `summarized` on the lead assembly and cross-checked against its paper; second-assembly run recorded; pilot step proven |
+| **3. First study** | PRJNA513384 (small, Roberts Lab, MBD-BS) through the pilot step and the full pipeline on klone, on C_virginica-3.0; its paper replication report; then the same study on the 2025 assembly | Study merged as `summarized` on the lead assembly and cross-checked against its paper; second-assembly run recorded; pilot step proven |
 | **4. WGBS study and masks** | PRJNA1089235 on klone; SNP mask v1 for C_virginica-3.0 called from it, then the 2025 run and its mask | Study merged; lead mask versioned and applied to PRJNA513384 |
 | **5. Remaining studies** | PRJNA594029, PRJNA604121, PRJNA488288 on the lead assembly, each with its paper replication report; PRJNA449904 through the enrichment workflow | All studies `summarized` on the lead assembly, or `excluded` with a reason |
 | **6. Expression** | RNA-seq for the three paired studies against the C_virginica-3.0 annotation; the regulation analyses per study, then pooled | Each result names the studies it rests on |

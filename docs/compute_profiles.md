@@ -1,5 +1,49 @@
 # Compute profiles: desktop, raven, klone
 
+**klone does the work, gannet holds the files, raven is used as little as
+possible** (PLAN.md §4.4). Claim every study with `--profile klone`. Raven
+mirrors FASTQ to gannet and runs no alignment. The `desktop` and `raven`
+profiles still work and are kept for tests and for a study that has to run
+elsewhere. Machine facts below marked with a date were recorded for White
+Whale; check them before relying on them.
+
+## Keep this project apart from White Whale
+
+Both projects use the `whale` command and the same `WHALE_*` variables. On a
+machine that also runs White Whale:
+
+- use a separate Python environment for each project;
+- set `WHALE_RAW`, `WHALE_METHYLOMES` and `WHALE_REFERENCE` for this project
+  in the job script or a per-project env file, not in a shell profile that
+  White Whale's jobs also read. A value exported for White Whale sends this
+  project's files into its directories;
+- the work directory defaults are this project's own (`.../red-whale/work` on
+  klone and raven). The container image caches are shared with White Whale on
+  purpose: the images are the same.
+
+## Storage: nothing is kept on Hyak
+
+Space on Hyak is limited. Gannet stages the inputs and keeps every output.
+
+| Step | Where the files are |
+|---|---|
+| 1. `whale mirror-fastq` (raven) | FASTQ on gannet, `raw/<BioProject>/`, before the study is claimed |
+| 2. `whale fetch-fastq` (klone, as a job) | one study's FASTQ copied from gannet to `$WHALE_RAW/<STUDY_ID>/` |
+| 3. the run | work directory and outputs on the lab fileset, `/gscratch/srlab` |
+| 4. `whale record-run`, once per assembly | per-sample outputs on gannet, `methylomes/<STUDY_ID>/<ACCESSION>/`; summaries committed |
+| 5. by hand, after checking the upload | the study's FASTQ, work directory and outputs deleted from klone |
+
+Stage one study at a time unless two are small enough to share the space.
+Reference bundles and indexes for both assemblies stay on klone: every study
+reuses them. Check `hyakstorage /gscratch/srlab` before staging a study.
+
+Before step 5, confirm that `record-run` reported the upload (the study is at
+`summarized` for that assembly) and that the files listed in
+`data/studies/<STUDY_ID>/<ACCESSION>/methylome_manifest.tsv` answer at their
+URLs. `record-run` uploads CpG calls, feature tables and QC reports. It does
+**not** upload deduplicated BAMs: if a SNP mask is to be called from a study,
+build the mask, or copy the BAMs to gannet, before clearing it.
+
 A study is claimed for one profile (`whale start-study --profile …`), and the
 workflow runs with the matching Nextflow profile from `config/base.config`.
 No config file names a path on one machine; each machine sets environment
@@ -13,9 +57,9 @@ variables instead.
 | `WHALE_SALMON_INDEX` | directory holding the cached `salmon_index/` (workflows/rnaseq) | the reference bundle |
 | `WHALE_BOWTIE2_INDEX` | directory holding the cached `bowtie2_genome/` index ([enrichment tier](https://github.com/RobertsLab/project-white-whale/blob/69f3080/docs/enrichment.md)) | the reference bundle |
 | `WHALE_METHYLOMES` | where per-sample outputs are published, one folder per assembly: `<STUDY_ID>/<ASSEMBLY>/` (RNA-seq under `<STUDY_ID>/<ASSEMBLY>/rnaseq/`) | `data/methylomes` |
-| `WHALE_WORKDIR` | Nextflow work directory, on fast local disk | `work` (klone: `/gscratch/srlab/$USER/whale/work`) |
+| `WHALE_WORKDIR` | Nextflow work directory, on fast local disk | `work` (klone: `/gscratch/srlab/$USER/red-whale/work`) |
 | `WHALE_MAX_CPUS`, `WHALE_MAX_MEMORY` | local executor limits (desktop, raven) | 10 / 28 GB; 36 / 180 GB |
-| `WHALE_SLURM_ACCOUNT`, `WHALE_SLURM_QUEUE` | klone | `srlab`, `ckpt-all` |
+| `WHALE_SLURM_ACCOUNT`, `WHALE_SLURM_QUEUE` | klone: pin every task to one partition | unset: the [partition order](#choosing-a-partition) |
 | `WHALE_APPTAINER_CACHEDIR` | klone | `/gscratch/scrubbed/$USER/whale/apptainer-cache` |
 
 Alternatively symlink `data/raw`, `data/methylomes` and
@@ -87,7 +131,7 @@ directory and image cache to the NVMe RAID:
 
 | Setting | Default | Override |
 |---|---|---|
-| work dir | `/home/shared/16TB_HDD_01/$USER/whale/work` | `WHALE_WORKDIR` |
+| work dir | `/home/shared/16TB_HDD_01/$USER/red-whale/work` | `WHALE_WORKDIR` |
 | image cache | `/home/shared/16TB_HDD_01/$USER/whale/singularity-cache` | `WHALE_SINGULARITY_CACHEDIR` |
 | executor limits | 36 CPUs, 180 GB | `WHALE_MAX_CPUS`, `WHALE_MAX_MEMORY` |
 
@@ -111,13 +155,13 @@ but the workflow uses its pinned containers, not those.
 
 ## klone
 
-UW Hyak's checkpoint partition, for the deep studies. Tasks are preemptible
-and capped at the ckpt window (4.5 h each) with six retries;
-Apptainer is enabled by the profile. Lessons carried from AREE
+UW Hyak, where every study runs. Tasks start on the checkpoint partition
+(preemptible, 4.5 h each) and move down the partition order below when they
+fail there; Apptainer is enabled by the profile. Lessons carried from AREE
 ([running_on_klone.md](https://github.com/sr320/AREE/blob/main/docs/running_on_klone.md)):
 
-- Run the Nextflow **head job** on a non-preemptible partition (`coenv`
-  `compute` first; see [Choosing a partition](#choosing-a-partition)),
+- Run the Nextflow **head job** on a non-preemptible partition (`srlab`
+  `cpu-g2-mem2x` first; see [Choosing a partition](#choosing-a-partition)),
   2 CPUs, 8 GB, a few days. Never on a login node.
 - The head job records the run when it ends (`whale record-run`), so it needs
   `whale` on its `PATH` (`sbatch` passes on the submitting shell's
@@ -150,10 +194,10 @@ Apptainer is enabled by the profile. Lessons carried from AREE
   limits do not override the profile.
 
 ```bash
-#SBATCH --account=coenv --partition=compute --cpus-per-task=2 --mem=8G --time=4-00:00:00
+#SBATCH --account=srlab --partition=cpu-g2-mem2x --cpus-per-task=2 --mem=8G --time=4-00:00:00
 export NXF_HOME=/gscratch/scrubbed/$USER/whale/nxf-home
 export NXF_TEMP=/gscratch/srlab/$USER/whale/tmp
-export WHALE_WORKDIR=/gscratch/srlab/$USER/whale/work
+export WHALE_WORKDIR=/gscratch/srlab/$USER/red-whale/work
 export WHALE_RAW=/gscratch/scrubbed/$USER/whale/raw
 export WHALE_REFERENCE=/gscratch/scrubbed/$USER/whale/reference
 export WHALE_METHYLOMES=/gscratch/scrubbed/$USER/whale/methylomes
@@ -164,70 +208,79 @@ Stage the FASTQ beforehand the same way, as its own job on the first
 partition with room, with `--time` sized from the rate above:
 
 ```bash
-#SBATCH --account=coenv --partition=compute --cpus-per-task=2 --mem=8G --time=1-00:00:00
+#SBATCH --account=srlab --partition=cpu-g2-mem2x --cpus-per-task=2 --mem=8G --time=1-00:00:00
 export WHALE_RAW=/gscratch/scrubbed/$USER/whale/raw
 whale fetch-fastq --mark-staged
 ```
 
 ### Choosing a partition
 
-Use the checkpoint partition, `ckpt-all`, for as much as possible. It runs
-on idle nodes across Hyak, so it is the cheapest place to queue many tasks,
-but it can preempt a job at any time and has a **4.5 h window**: no task
-there may ask for more. The profile defaults every task to `ckpt-all` at
-4 h 30 min, retried six times.
+The order, set 2026-12-01 (PLAN.md §4.4). Anything that can run on
+checkpoint runs there first:
 
-Anything that needs longer than 4.5 h goes to a non-preemptible partition,
-in this order:
-
-| Order | Account | Partition | Lab's share (max) |
+| Order | Account | Partition | Use |
 |---|---|---|---|
-| 1 | `coenv` | `compute` | 40 CPUs, 188 GB |
-| 2 | `srlab` | `cpu-g2-mem2x` | 32 CPUs, 503 GB |
-| 3 | `coenv` | `cpu-g2` | 32 CPUs, 200 GB |
-| 4 | `coenv` | `cpu-g2`, a second job of the same size | 32 CPUs, 200 GB |
+| 1 | `srlab` | `ckpt-all` | Every task that finishes in 4.5 h and can be preempted. Idle nodes across Hyak: the cheapest place to queue many tasks |
+| 2 | `srlab` | `cpu-g2-mem2x` | All of the lab's share |
+| 3 | `coenv` | `compute` | |
+| 4 | `coenv` | `cpu-g2` | **At most 60 CPUs in use at once** |
 
-Take the first one with room (`hyakalloc` shows what each account has in use
-right now). Skip straight to `srlab cpu-g2-mem2x` when one task needs more
-memory than 200 GB. The maxima are for everything running under that
-account and partition at once, the head job included, so a study's overrides
-must fit inside them alongside other lab work.
+`hyakalloc` shows what each account has, and has in use, right now. A share
+is for everything running under that account and partition at once, the head
+job included.
+
+**The profile follows the order by itself.** A task is tried three times on
+`ckpt-all` at 4 h 30 min. If it still fails, or keeps being preempted, the
+next try goes to `cpu-g2-mem2x`, the one after to `compute`, and the last to
+`cpu-g2`, each with a 48 h limit and the right `--account`. Two settings
+change this, in a study config or on the command line:
+
+| Setting | Default | Effect |
+|---|---|---|
+| `klone_ckpt_attempts` | 3 | Tries on checkpoint before moving on. `0` starts every task at step 2 |
+| `klone_long_time` | `48h` | Time limit off checkpoint |
+
+`WHALE_SLURM_QUEUE` and `WHALE_SLURM_ACCOUNT` pin every task to one
+partition and switch the order off.
+
+The profile cannot see how many CPUs the lab already has in use, so **the
+60-CPU limit on `coenv cpu-g2` is not enforced**. It is the last step, reached
+only after five failures, but check `hyakalloc` when a run gets there, and
+cap `maxForks` (below) if several tasks arrive at once.
 
 | Work | Where |
 |---|---|
-| FastQC, trimming, chunked alignment, extraction: every task that finishes in 4.5 h | `ckpt-all` (profile default) |
-| Nextflow head job (2 CPUs, 8 GB, days; a preempted head job stops the run) | first partition in the order above with room |
-| A task that cannot finish in 4.5 h | first partition with room, as a per-process override |
-| `fetch-fastq` downloads (hours to days; on `ckpt-all` they hit the window or are preempted mid-file) | first partition in the order above with room, via `sbatch`, never a login node |
+| FastQC, trimming, alignment, extraction: every task that finishes in 4.5 h | the profile's order, starting on `ckpt-all` |
+| Nextflow head job (2 CPUs, 8 GB, days; a preempted head job stops the run) | step 2, else the next with room |
+| A task known not to finish in 4.5 h | step 2, as a per-process override |
+| `fetch-fastq` from gannet (on `ckpt-all` it is preempted mid-file) | step 2, else the next with room, via `sbatch`, never a login node |
 | Interactive tests | `ckpt-all` via `salloc`, never a login node |
 
-Before moving a task off `ckpt-all`, try splitting it (as alignment is
-chunked) so it fits the window. Signs that a task needs to move:
+Before moving a task off `ckpt-all` for good, try splitting it so it fits
+the window. Signs that a task needs to move:
 `sacct -u $USER -S today --format=JobName,Partition,State,Elapsed` shows it
 failing at the time limit, or being preempted again and again.
 
-The default account and partition come from `WHALE_SLURM_ACCOUNT` and
-`WHALE_SLURM_QUEUE`. Per-process overrides go in a run-only config passed
-after the study config, never in the study config itself. Set the account
-with the partition, since the profile's `--account=srlab` applies to every
-task otherwise, and cap `maxForks` so the override fits the lab's share:
+To start one process off checkpoint, put the override in a run-only config
+passed after the study config, never in the study config itself. Set the
+account with the partition:
 
 ```groovy
 // config/<STUDY_ID>.klone.config
 // nextflow run workflows/methylation -c config/<STUDY_ID>.config -c config/<STUDY_ID>.klone.config -profile klone
 process {
     withName: 'BISMARK_ALIGN' {
-        queue          = 'compute'
-        clusterOptions = '--account=coenv'
+        queue          = 'cpu-g2-mem2x'
+        clusterOptions = '--account=srlab'
         time           = '24h'
-        maxForks       = 3    // 3 x (12 CPUs, 40 GB) + head job fits 40 CPUs, 188 GB
+        maxForks       = 2    // sized to the lab's share; the head job runs there too
     }
 }
 ```
 
-If `coenv compute` is full, change `queue` and `clusterOptions` to the next
-row of the order (`cpu-g2-mem2x` with `--account=srlab`, then `cpu-g2` with
-`--account=coenv`) and lower `maxForks` to fit 32 CPUs.
+If `srlab cpu-g2-mem2x` is full, change `queue` and `clusterOptions` to the
+next row (`compute` with `--account=coenv`, then `cpu-g2` with
+`--account=coenv`, keeping `cpus x maxForks` at or under 60 there).
 
 ## Smoke test, any machine
 

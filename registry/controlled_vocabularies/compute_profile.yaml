@@ -9,8 +9,8 @@ terms:
   raven:
     label: Roberts Lab server (raven; 48 threads, 247 GB, Singularity)
     executor: local
-    suited_for: Studies of ~150-500 GB without chunked alignment
+    suited_for: Mirroring FASTQ from NCBI to gannet; no alignment (PLAN.md §4.4)
   klone:
-    label: UW Hyak (klone), checkpoint partition
+    label: UW Hyak (klone); checkpoint first, then srlab cpu-g2-mem2x, coenv compute, coenv cpu-g2
     executor: slurm
-    suited_for: The deep studies; chunked alignment on preemptible nodes
+    suited_for: Every study (PLAN.md §4.4); FASTQ staged from gannet, outputs kept on gannet
