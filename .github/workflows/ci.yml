@@ -63,6 +63,11 @@ jobs:
           sudo mv nextflow /usr/local/bin/
       - name: Run the DAG on the test fixtures
         run: nextflow run workflows/methylation -profile test -stub
+      - name: Run the pilot DAG, and check a full run needs a recorded pilot
+        run: |
+          nextflow run workflows/pilot -profile test -stub
+          test -s results/test/TEST2026_FIXTURE_WGBS/pilot/TEST/pilot.json
+          ! nextflow run workflows/methylation -profile test -stub --require_pilot true
       - name: Check the run manifest
         run: |
           # Two fixture assemblies: reads trimmed once, a full set of outputs for each.
@@ -165,6 +170,10 @@ jobs:
         run: |
           curl -s https://get.nextflow.io | bash
           sudo mv nextflow /usr/local/bin/
+      - name: Pilot step for real (Docker): library type and swapped mates
+        run: |
+          nextflow run workflows/pilot -profile test,docker
+          python3 tests/check_pilot_run.py results/test/TEST2026_FIXTURE_WGBS/pilot/TEST
       - name: Run every step for real (Docker)
         run: nextflow run workflows/methylation -profile test,docker
       - name: Check the calls against the simulated methylation

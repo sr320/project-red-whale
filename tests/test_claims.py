@@ -220,3 +220,31 @@ def test_race_under_another_name_is_reported(claim_env, monkeypatch):
                          worktree_dir=claim_env["tmp"] / "wt-b", registered_by="B", machine="klone",
                          open_pr=False)
     assert second["pushed"] and second["rivals"] == [first["branch"]]
+
+
+# --- a study registered before it is run (PLAN.md §7, phase 1) ----------------
+
+def test_registered_study_is_free_until_it_has_a_status():
+    reg = {SID: {ACC}}
+    assert find_conflicts(ACC, SID, None, reg, [], started=set()) == []
+    assert find_conflicts(ACC, SID, None, reg, [], started={SID})
+    assert find_conflicts("PRJNA000", SID, None, reg, [], started=set())      # not its accession
+    assert find_conflicts(ACC, SID, None, reg, [f"study/{ACC}/{SID}"], started=set())
+
+
+def test_claiming_a_registered_study_keeps_its_yaml(claim_env, filled_study):
+    clone = claim_env["clone"]
+    study = dict(filled_study, study_id=SID)
+    study["accessions"] = dict(filled_study["accessions"], bioproject=ACC)
+    text = yaml.safe_dump(study, sort_keys=False)
+    (clone / f"registry/studies/{SID}.yaml").write_text(text)
+    git("add", "-A", cwd=clone)
+    git("commit", "--quiet", "-m", "register", cwd=clone)
+    git("push", "--quiet", "origin", "main", cwd=clone)
+
+    wt = claim_env["tmp"] / "wt"
+    res = start_study(ACC, SID, repo=clone, profile="klone", worktree_dir=wt,
+                      registered_by="T", machine="klone", open_pr=False)
+    assert res["pushed"]
+    assert sorted(res["files"]) == [f"config/{SID}.config", f"data/studies/{SID}/status.yaml"]
+    assert (wt / f"registry/studies/{SID}.yaml").read_text() == text

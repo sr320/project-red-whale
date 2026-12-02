@@ -113,16 +113,24 @@ def accessions_in(study: dict) -> set[str]:
 
 
 def find_conflicts(accession: str, study_id: str, part: str | None,
-                   registered: dict[str, set[str]], claimed_branches: list[str]) -> list[str]:
+                   registered: dict[str, set[str]], claimed_branches: list[str],
+                   started: set[str] | None = None) -> list[str]:
     """Reasons this claim cannot be made. Empty means it is free.
 
     `registered` maps each study_id on main to its accessions; `claimed_branches`
-    are study branch names pushed (or created locally).
+    are study branch names pushed (or created locally). `started` holds the
+    registered studies that already have a status.yaml on main: the registry
+    is written before any study runs (PLAN.md §7, phase 1), so a registered
+    study with no status is still free. With `started` None every registered
+    study counts as taken.
     """
     problems = []
     if part is None:
-        if study_id in registered:
-            problems.append(f"study_id {study_id} is already registered on main.")
+        if study_id in registered and (started is None or study_id in started):
+            problems.append(f"study_id {study_id} is already registered on main"
+                            + (" and has a status.yaml there: it has been claimed before." if started is not None else "."))
+        elif study_id in registered and accession not in registered[study_id]:
+            problems.append(f"{accession} is not an accession of {study_id} on main.")
         for sid, accs in sorted(registered.items()):
             if sid != study_id and accession in accs:
                 problems.append(f"accession {accession} is already registered on main as {sid}.")
@@ -343,6 +351,13 @@ def registered_on(ref: str, repo) -> dict[str, set[str]]:
     return out
 
 
+def started_on(ref: str, repo) -> set[str]:
+    """Study IDs with a status.yaml at `ref`: claimed at some point, whatever came of it."""
+    names = _run(["git", "ls-tree", "-r", "--name-only", ref, "data/studies/"], repo).split()
+    return {Path(n).parent.name for n in names
+            if Path(n).name == "status.yaml" and len(Path(n).parts) == 4}
+
+
 def remote_study_branches(remote: str, repo) -> list[str]:
     out = _run(["git", "ls-remote", "--heads", remote, f"refs/heads/{BRANCH_PREFIX}*"], repo)
     return [line.split("refs/heads/", 1)[1] for line in out.splitlines() if "refs/heads/" in line]
@@ -398,7 +413,8 @@ def start_study(accession: str, study_id: str, *, repo, profile: str, part: str 
     _run(["git", "fetch", "--quiet", remote, base], repo)
     base_ref = f"{remote}/{base}"
     claimed = sorted(set(remote_study_branches(remote, repo)) | set(local_study_branches(repo)))
-    problems = find_conflicts(accession, study_id, part, registered_on(base_ref, repo), claimed)
+    problems = find_conflicts(accession, study_id, part, registered_on(base_ref, repo), claimed,
+                              started=started_on(base_ref, repo))
     if problems:
         raise ClaimError("Cannot claim this study:\n  - " + "\n  - ".join(problems))
 
@@ -411,7 +427,8 @@ def start_study(accession: str, study_id: str, *, repo, profile: str, part: str 
         str(status_path(Path("."), study_id, part)): dump_status(status),
         config_name(study_id, part): render_config(study_id, accession, profile, part),
     }
-    if part is None:
+    # A study registered ahead of its run keeps its YAML; only a new one gets the template.
+    if part is None and not (worktree / f"registry/studies/{study_id}.yaml").exists():
         template = (worktree / "registry/studies/_TEMPLATE.yaml").read_text()
         files[f"registry/studies/{study_id}.yaml"] = render_study_yaml(
             template, study_id=study_id, accession=accession, registered_by=registered_by, today=today)

@@ -918,6 +918,49 @@ def record_run_cmd(results, run_name, no_upload, upload_target, no_commit, no_pu
         click.echo(f"Pushed {res['branch']}" + ("; PR marked ready for review" if res["pr_ready"] else ""))
 
 
+@main.command("record-pilot")
+@click.option("--results", required=True, type=click.Path(exists=True, file_okay=False, path_type=Path),
+              help="The folder workflows/pilot wrote: <WHALE_METHYLOMES>/<STUDY_ID>/pilot/<ASSEMBLY>.")
+@click.option("--library-type", default=None, type=click.Choice(["directional", "non_directional", "pbat"]),
+              help="Override the pilot's suggestion.")
+@click.option("--trim-args", default=None,
+              help="Trim Galore clipping to record instead of the suggestion ('' for none).")
+@click.option("--swap-mates", default=None,
+              help="Libraries with read 1 and read 2 exchanged, comma-separated, instead of the suggestion ('' for none).")
+@click.option("--note", default=None, help="Why, when the choice differs from the suggestion.")
+@click.option("--decided-by", default=None, help="Default: git user.name.")
+def record_pilot_cmd(results, library_type, trim_args, swap_mates, note, decided_by):
+    """Record the pilot step's outcome for a study: Bismark mode, clipping, swapped mates.
+
+    Writes data/studies/<STUDY_ID>/pilot.yaml (and pilot.tsv, pilot_mbias.tsv)
+    in this checkout; commit them on the study branch. A full run will not
+    start without it.
+    """
+    from whale.claims import default_user
+    from whale.pilot import PilotError, config_lines, record_pilot
+
+    repo = _repo()
+    swap = None if swap_mates is None else [s.strip() for s in swap_mates.split(",") if s.strip()]
+    try:
+        record, out = record_pilot(repo, results, library_type=library_type, trim_args=trim_args,
+                                   swap_mates=swap, note=note, decided_by=decided_by or default_user(repo))
+    except PilotError as exc:
+        raise click.ClickException(str(exc)) from None
+    click.echo(f"{record['study_id']} on {record['assembly']}: {record['library_type']}"
+               + (f" (overrides the suggestion: {', '.join(record['overrides_suggestion'])})"
+                  if record["overrides_suggestion"] else ""))
+    for reason in record["suggestion"]["reasons"]:
+        click.echo(f"  - {reason}")
+    click.echo(f"Wrote {out.relative_to(repo)}.")
+    lines = config_lines(record)
+    if lines:
+        click.echo(f"Set these in the params block of config/{record['study_id']}.config, then commit both:")
+        for line in lines:
+            click.echo(f"    {line}")
+    else:
+        click.echo("The study config needs no change (directional, no clipping). Commit the pilot files.")
+
+
 @main.command("record-mask")
 @click.option("--dir", "mask_dir", required=True, type=click.Path(exists=True, file_okay=False),
               help="The snp_mask run's output folder (cpg_mask.bed.gz, snps.tsv.gz, mask_manifest.json).")
