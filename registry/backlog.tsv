@@ -1,0 +1,9 @@
+accession	suggested_study_id	chemistry	runs	fastq_gb	paired_rnaseq	suggested_profile	source	notes
+PRJNA1089235	VENKATARAMAN2024_PCO2_GONAD_WGBS	wgbs	26	408.6	PRJNA1089235	klone	sweep 2026-12-01 (ENA, SRA, BioProject, GEO, PubMed, Europe PMC)	Only WGBS study; SNP masks come from it. RNA-seq of the same animals, paired by library name.
+PRJNA594029	DOWNEYWALL2020_OA_MANTLE_MBDBS	mbd_bs	23	127.7	PRJNA594029	klone	sweep 2026-12-01 (ENA, SRA, BioProject, GEO, PubMed, Europe PMC)	RNA-seq of the same animals (23 shared BioSamples).
+PRJNA604121	JOHNSON2020_DERMO_GILL_EPIGBS	epigbs	40	30.1	PRJNA604121	klone	sweep 2026-12-01 (ENA, SRA, BioProject, GEO, PubMed, Europe PMC)	epiGBS (AseI/NsiI), deposited as RRBS. Tag-seq of the same 40 animals.
+PRJNA513384	VENKATARAMAN2020_OA_GONAD_MBDBS	mbd_bs	10	26.3	none	klone	sweep 2026-12-01 (ENA, SRA, BioProject, GEO, PubMed, Europe PMC)	First study to run. Pico Methyl-Seq: expect non-directional.
+PRJNA449904	ROBERTS2018_CRUDE_OIL_GILL_MBDBS	mbd_bs	6	12.5	none	klone	sweep 2026-12-01 (ENA, SRA, BioProject, GEO, PubMed, Europe PMC)	No paper. Library type uncertain: titles say MBD BS-seq, selection says 5mC antibody. Single-end.
+PRJNA488288	JOHNSON2020_SALINITY_GILL_EPIGBS	epigbs	77	2.5	none	klone	sweep 2026-12-01 (ENA, SRA, BioProject, GEO, PubMed, Europe PMC)	epiGBS (AseI/NsiI), deposited as RRBS. 77 runs under one BioSample; ~32 MB a library.
+PRJNA1327452	MCDONOUGH2026_HYPOXIA_METHYLRAD	methylrad	20	0.6	none	klone	sweep 2026-12-01 (ENA, SRA, BioProject, GEO, PubMed, Europe PMC)	NEW. MethylRAD, not bisulfite; no workflow yet. Decide whether to process or exclude.
+PRJNA899931	URI2022_NUTRIENT_GUT_MBDBS	mbd_bs	12	5.0	PRJNA899931	klone	sweep 2026-12-01 (ENA, SRA, BioProject, GEO, PubMed, Europe PMC)	NEW. Filed under 'oyster metagenome' (taxid 1541066): taxon guard refuses it. No paper. RNA-seq shares all 12 BioSamples.

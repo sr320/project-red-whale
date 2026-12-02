@@ -40,7 +40,7 @@ import numpy as np
 from whale import species
 from whale.curation import UNKNOWN, read_curation
 from whale.dashboard import GENE_MIN_CPGS, HIST_BIN, _git, summaries_on_main
-from whale.enrichment import is_enrichment
+from whale.enrichment import chemistry_tier, is_enrichment
 from whale.reference import gene_info_path, read_gene_info
 from whale.registry import load_studies
 
@@ -172,6 +172,11 @@ def pool(repo: Path, assembly: str | None = None) -> dict:
         reason = None
         if is_enrichment(repo, s):
             reason = "enrichment tier (MeDIP/MBD): relative enrichment, never pooled with base-resolution methylation"
+        elif chemistry_tier(repo, s.get("chemistry")) == "enriched_base_resolution":
+            # PLAN.md §4.2: its uncovered genes were not captured, not unmethylated, so it cannot
+            # enter the genome-wide landscape, bimodality or gene classes pooled here.
+            reason = ("MBD-enriched bisulfite: calls only in captured (methylated) regions, "
+                      "left out of the genome-wide atlas")
         elif not all(p.exists() for p in paths.values()):
             reason = "no gene tables (recorded before gene-level summaries)"
         elif not (s.get("snp_mask") or {}).get("mask_id"):

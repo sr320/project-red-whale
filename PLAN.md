@@ -31,29 +31,49 @@ once both resources exist. It is out of scope here.
 
 ## 2. What public data exists
 
-From an ENA sweep on 2026-12-01 (taxid 6565; library strategy Bisulfite-Seq,
-MeDIP-Seq, MBD-Seq, or a methylation library selection). Six studies, 182
-runs, about 0.6 TB of FASTQ. White Whale's backlog is 21 studies and 4.5 TB.
+**Revised 2026-12-01 by the Phase 1 sweep** (ENA runs for the species, then
+NCBI SRA, BioProject and GEO, PubMed, Europe PMC full text and each paper's
+data statement). Eight studies, 214 methylation runs, about 0.61 TB of FASTQ.
+White Whale's backlog is 21 studies and 4.5 TB. Each study is registered in
+`registry/studies/`, where the evidence for every row is recorded.
 
-| BioProject | Runs | GB | Library as deposited | First public | RNA-seq in the same project | ENA study title |
+| BioProject | Study | Runs | GB | Library | RNA-seq | Paper |
 |---|---|---|---|---|---|---|
-| PRJNA1089235 | 26 | 409 | WGBS (random selection), paired | 2024 | 26 runs | DNA methylation modulates transcriptional noise in response to elevated pCO2 |
-| PRJNA594029 | 23 | 128 | MBD-enriched bisulfite, paired | 2020 | 24 runs | Crassostrea virginica Raw sequence reads |
-| PRJNA604121 | 40 | 30 | RRBS, paired | 2020 | 40 runs | Epigenetic and transcriptomic responses to *Perkinsus marinus* infection |
-| PRJNA513384 | 10 | 26 | MBD-enriched bisulfite, paired | 2019 | none | MBD-BSseq for eastern oyster gonads after experimental ocean acidification (Roberts Lab) |
-| PRJNA449904 | 6 | 13 | MeDIP (5-methylcytidine antibody), single-end | 2018 | none | Effects of crude oil on DNA methylation |
-| PRJNA488288 | 77 | 2.5 | Reduced representation, paired | 2019 | none | Crassostrea virginica Epigenomics |
+| PRJNA1089235 | `VENKATARAMAN2024_PCO2_GONAD_WGBS` | 26 | 409 | WGBS, paired | same animals, 26 runs | Venkataraman et al. 2024, Environ Epigenet |
+| PRJNA594029 | `DOWNEYWALL2020_OA_MANTLE_MBDBS` | 23 | 128 | MBD-BS, paired | same animals, 24 runs | Downey-Wall et al. 2020, Front Mar Sci |
+| PRJNA604121 | `JOHNSON2020_DERMO_GILL_EPIGBS` | 40 | 30 | epiGBS, paired | same animals, 40 Tag-seq runs | Johnson et al. 2020, Front Mar Sci |
+| PRJNA513384 | `VENKATARAMAN2020_OA_GONAD_MBDBS` | 10 | 26 | MBD-BS, paired | none | Venkataraman et al. 2020, Front Mar Sci |
+| PRJNA449904 | `ROBERTS2018_CRUDE_OIL_GILL_MBDBS` | 6 | 13 | MBD-BS (to confirm), single-end | none | none found |
+| PRJNA488288 | `JOHNSON2020_SALINITY_GILL_EPIGBS` | 77 | 2.5 | epiGBS, paired | none | Johnson & Kelly 2020, Evol Appl |
+| PRJNA1327452 | `MCDONOUGH2026_HYPOXIA_METHYLRAD` | 20 | 0.6 | MethylRAD, paired | none | McDonough et al. 2026, BMC Genomics |
+| PRJNA899931 | `URI2022_NUTRIENT_GUT_MBDBS` | 12 | 5.0 | MBD-BS, paired | same animals per the deposit, 12 runs | none found |
+
+What the sweep changed from the first table drafted here:
+
+- **Two studies were missing.** PRJNA1327452 is deposited as library strategy
+  `OTHER`. PRJNA899931 is deposited under the taxon "oyster metagenome"
+  (taxid 1541066), not the species, so no search by species finds it.
+- **The two "RRBS" studies are epiGBS.** Both Johnson studies cut with AseI
+  and NsiI, not MspI, so MspI-specific trimming does not apply (§4.2).
+- **PRJNA449904 is probably MBD-BS, not MeDIP.** Its experiment titles and
+  BioProject text say MBD and bisulfite; only the deposit's library selection
+  says 5-methylcytidine antibody. No paper was found to settle it.
+- **PRJNA488288 is a real study** (80 oysters, four estuaries), at about
+  32 MB of FASTQ a library.
+- **Four studies now pair with expression**, not three, and all four are
+  same-animal pairings. PRJNA1089235's deposit gives its RNA-seq separate
+  BioSamples; they pair by library name.
+- **GEO holds no *C. virginica* methylation series.**
 
 Not methylation, excluded: PRJNA506239 and PRJNA789883 (reduced-representation
-genotyping).
-
-The sweep finds only what is labelled as methylation at ENA. Before
-registration, repeat it through SRA and GEO and by literature search, and
-confirm each study's paper, library type and RNA-seq pairing from the deposit,
-not from this table.
+genotyping), PRJNA724997 (Tag-seq).
 
 ### What this means for the design
 
+0. **Chemistries after Phase 1:** one WGBS study, four MBD-BS, two epiGBS,
+   one MethylRAD. Points 1 to 3 below were written before the sweep and still
+   hold, with MBD-BS now half of the studies and four studies paired with
+   expression.
 1. **Only one study is whole-genome bisulfite.** White Whale's atlas rests on
    several WGBS and EM-seq studies. Here a cross-study statement about the
    whole genome is not possible from public data alone. The atlas will be
@@ -176,9 +196,14 @@ Add a third tier and a new chemistry value, `mbd_bs`:
 
 | Tier | Chemistries | Enters |
 |---|---|---|
-| Base-resolution | `wgbs`, `emseq`, `rrbs` | everything, with the RRBS coverage caveat |
+| Base-resolution | `wgbs`, `emseq`, `rrbs`, `epigbs` | everything, with the reduced-representation coverage caveat |
 | Enriched base-resolution | `mbd_bs` | within-study differential methylation; gene-body methylation of genes it covers; Goal 2 per study |
-| Enrichment | `medip`, `mbd` | its own workflow; shown, never pooled |
+| Enrichment | `medip`, `mbd`, `methylrad` | its own workflow; shown, never pooled |
+
+`epigbs` (added in Phase 1) is reduced representation by an AseI + NsiI
+double digest, so it is trimmed without Trim Galore's MspI `--rrbs` mode and
+its duplicates are kept. `methylrad` (added in Phase 1) counts tags at
+methylated restriction sites; no workflow here handles it yet.
 
 MBD-BS samples are left out of the genome-wide landscape, bimodality and any
 "unmethylated" call, since absence of coverage there means the region was not
@@ -322,7 +347,7 @@ matching in `record-run`, and launching with `-resume`.
 | **2. References** | Bundle and feature BEDs for both assemblies; gene ID map between the two annotations | `fetch-reference` verifies both against NCBI checksums; the map reports how many genes pair one-to-one |
 | **3. First study** | PRJNA513384 (small, Roberts Lab, MBD-BS) through the pilot step and the full pipeline on klone, on C_virginica-3.0; its paper replication report; then the same study on the 2025 assembly | Study merged as `summarized` on the lead assembly and cross-checked against its paper; second-assembly run recorded; pilot step proven |
 | **4. WGBS study and masks** | PRJNA1089235 on klone; SNP mask v1 for C_virginica-3.0 called from it, then the 2025 run and its mask | Study merged; lead mask versioned and applied to PRJNA513384 |
-| **5. Remaining studies** | PRJNA594029, PRJNA604121, PRJNA488288 on the lead assembly, each with its paper replication report; PRJNA449904 through the enrichment workflow | All studies `summarized` on the lead assembly, or `excluded` with a reason |
+| **5. Remaining studies** | PRJNA594029, PRJNA604121, PRJNA488288 on the lead assembly, PRJNA449904 and PRJNA899931, each with its paper replication report where a paper exists; PRJNA1327452 processed or excluded (§8, decision 8) | All studies `summarized` on the lead assembly, or `excluded` with a reason |
 | **6. Expression** | RNA-seq for the three paired studies against the C_virginica-3.0 annotation; the regulation analyses per study, then pooled | Each result names the studies it rests on |
 | **7. Cross-study views** | On the lead assembly: landscape (WGBS), cross-chemistry concordance by gene, paper replication summary | Pages render from committed tables |
 | **8. Second-assembly check** | Every study and its RNA-seq on the 2025 assembly. Per library: mapping rate, coverage and global CpG methylation on each assembly. Per gene, through the ID map: agreement of methylation level, differential results and the Goal 2 relationships | Every lead-assembly result is marked as holding on the 2025 assembly or as assembly-dependent |
@@ -347,10 +372,32 @@ is merged; it does not hold up phases 5 to 7.
    reads reused, FASTQ staged once) or as a later batch after the backlog is
    through on the lead. Recommended: same run for the small studies, later
    for PRJNA1089235.
-3. **MBD-BS tier** (§4.2). Recommended: a third tier, as described.
+3. **MBD-BS tier** (§4.2). **Adopted 2026-12-01 as recommended**, when
+   Phase 1 started: `mbd_bs` is its own tier, `enriched_base_resolution`,
+   needs the `mbd_enriched` flag, and is left out of the pooled atlas.
 4. **Unpublished lab data.** Whether Roberts Lab *C. virginica* methylation
    data that is not yet public goes in. It would change how thin the WGBS
    side is. White Whale takes public data only.
 5. **QC gate** for libraries without a conversion spike-in (§6, lesson 4).
-6. **PRJNA488288**: 77 runs in 2.5 GB. Find out what it is before deciding
-   whether it is worth registering.
+6. **PRJNA488288**: settled in Phase 1. It is Johnson & Kelly 2020 (epiGBS,
+   80 oysters, four estuaries) and is registered. At about 32 MB a library it
+   may leave few CpGs at 5x; the pilot will show whether it is worth a full
+   run.
+7. **PRJNA899931 and the taxon guard.** Its runs are filed under "oyster
+   metagenome", so `fetch-samplesheet` refuses them. Recommended: a named,
+   per-study exception in the study YAML (the accession and the taxid it was
+   deposited under), not a second taxid in `config/species.yaml`.
+8. **MethylRAD (PRJNA1327452).** Not bisulfite and not handled by any
+   workflow. Process it with a new tag-counting step, or mark it `excluded`
+   with the reason. Recommended: exclude for now; it cannot be pooled with
+   anything and is 0.6 GB.
+9. **PRJNA449904's library type.** MBD-BS by its titles, MeDIP by its
+   library selection, and unpublished. It is a Roberts Lab deposit, so the
+   lab can settle it. Registered as `mbd_bs` until then.
+10. **Goal numbers.** §3 calls expression Goal 1; the copied code and the
+    study YAMLs' `goals` field call it goal 2, as White Whale does. The
+    registrations follow the code. Renumber one or the other.
+11. **Johnson, Sirovy & Kelly 2022** (J Anim Ecol) reports 80 oysters at two
+    sites and appears to cite PRJNA604121 and PRJNA724997, but only 40
+    methylation libraries are deposited in PRJNA604121. Find the other 40
+    before testing that paper's claims.

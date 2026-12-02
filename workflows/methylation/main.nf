@@ -49,6 +49,10 @@ def chemistries() {
         emseq: [deduplicate: true,  trim: '',       align: ''],
         pbat : [deduplicate: true,  trim: '',       align: '--pbat'],
         rrbs : [deduplicate: false, trim: '--rrbs', align: ''],
+        // epiGBS: AseI/NsiI digest, not MspI, so no --rrbs end-trimming; duplicates kept.
+        epigbs: [deduplicate: false, trim: '', align: ''],
+        // MBD-enriched bisulfite: random-sheared after capture, so duplicates are removed.
+        mbd_bs: [deduplicate: true, trim: '', align: ''],
         // Capture of bisulfite-converted DNA: random-sheared, so duplicates are
         // PCR copies and are removed; no trim or align preset.
         bs_capture: [deduplicate: true, trim: '', align: ''],

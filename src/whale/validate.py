@@ -98,8 +98,10 @@ def validate_study(study: dict, repo: Path, *, filename_stem: str | None = None)
         tier = load_vocab(repo, "assay_chemistry")[chem]["tier"]
         if tier == "enrichment" and "enrichment_assay" not in study["quality_flags"]:
             errors.append(f"chemistry {chem} is an enrichment assay, so quality_flags must include enrichment_assay")
-        if chem == "rrbs" and "rrbs_subset" not in study["quality_flags"]:
-            errors.append("chemistry rrbs needs quality flag rrbs_subset")
+        if chem in ("rrbs", "epigbs") and "rrbs_subset" not in study["quality_flags"]:
+            errors.append(f"chemistry {chem} needs quality flag rrbs_subset")
+        if tier == "enriched_base_resolution" and "mbd_enriched" not in study["quality_flags"]:
+            errors.append(f"chemistry {chem} is MBD-enriched bisulfite, so quality_flags must include mbd_enriched")
         if chem == "bs_capture" and "capture_subset" not in study["quality_flags"]:
             errors.append("chemistry bs_capture needs quality flag capture_subset")
 
