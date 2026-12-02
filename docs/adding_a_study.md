@@ -13,6 +13,9 @@
    whale start-study --accession <PRJ…> --study-id <STUDY_ID> --profile <desktop|raven|klone>
    ```
 
+   A study already registered on `main` (the eight from the first sweep) is
+   claimed the same way and keeps its YAML; it is free until it has a
+   `status.yaml`.
 4. **Fill the YAML** in the new worktree, from the deposit first (ENA/SRA run
    and BioSample metadata) and the paper second. Leave anything neither states
    as `null`. Record pooling, shared BioSamples, confounded designs and missing
@@ -105,9 +108,36 @@
    `--run`) before it downloads anything. On klone, submit the run as an `sbatch` head job
    instead ([compute profiles](compute_profiles.md)).
 
-   **Check the library type after the first run** (or on one library first,
-   for a deep study): the library kit is rarely in the deposit, and two kinds
-   need a setting in the study config.
+   **Run the pilot step first.** A full run will not start until the study
+   has `data/studies/<STUDY_ID>/pilot.yaml`. With the FASTQ staged and
+   `chemistry` set:
+
+   ```bash
+   nextflow run workflows/pilot -c config/<STUDY_ID>.config -profile <profile>
+   ```
+
+   It takes a million reads from each of two libraries (`--pilot_samples`
+   names others, or `all`), aligns each slice to the lead assembly as a
+   directional, a non-directional and a PBAT library, and writes
+   `pilot.tsv`, `pilot_mbias.tsv` and `pilot.json` to
+   `<WHALE_METHYLOMES>/<STUDY_ID>/pilot/<ASSEMBLY>/`. `pilot.tsv` has each
+   mode's mapping rate and the strands the alignments came from;
+   `pilot.json` ends with a suggestion and its reasons. Read them, then
+
+   ```bash
+   whale record-pilot --results <WHALE_METHYLOMES>/<STUDY_ID>/pilot/<ASSEMBLY>
+   ```
+
+   writes `pilot.yaml` with the suggestion (`--library-type`, `--trim-args`,
+   `--swap-mates` and `--note` record a different choice) and prints the
+   lines the study config needs. Commit the pilot files and the config
+   together. If it suggested clipping, add it and run the pilot again to see
+   the read ends flat. The full run checks its `bismark_align_args` mode,
+   `trim_args` and `swap_mates` against `pilot.yaml` and stops if they
+   differ.
+
+   What the pilot is looking for: the library kit is rarely in the deposit,
+   and two kinds need a setting in the study config.
    - *Non-directional* (Zymo Pico Methyl-Seq and similar). FastQC's per-base
      content shows read 1 with as much C as G (~9% each); a directional
      library has under 1% C in read 1. Directional mode maps only half of

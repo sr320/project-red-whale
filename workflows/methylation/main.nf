@@ -147,6 +147,41 @@ def snpMasks(List assemblies) {
     return out
 }
 
+// No full run without the pilot step (PLAN.md §6, lessons 1 to 3; workflows/pilot):
+// data/studies/<STUDY_ID>/pilot.yaml, written by `whale record-pilot`, holds the
+// Bismark mode, the clipping and the swapped libraries a person chose from the
+// pilot, and this run must use them.
+def modeFlags(Object s) {
+    return (s ?: '').toString().split(/\s+/).findAll { it in ['--non_directional', '--pbat'] }.sort()
+}
+
+def argWords(Object s) {
+    return (s ?: '').toString().trim().split(/\s+/).findAll { it }.join(' ')
+}
+
+def checkPilot() {
+    if (!params.require_pilot) return
+    def f = file("${workflow.launchDir}/data/studies/${params.study_id}/pilot.yaml")
+    if (!f.exists()) {
+        error "No pilot is recorded for ${params.study_id} (${f}). Run workflows/pilot with this study's " +
+              "config, then `whale record-pilot` (docs/adding_a_study.md, step 7)."
+    }
+    def pilot = new org.yaml.snakeyaml.Yaml().load(f.text)
+    def problems = []
+    if (modeFlags(params.bismark_align_args) != modeFlags(pilot.bismark_mode_args)) {
+        problems << "bismark_align_args has mode ${modeFlags(params.bismark_align_args) ?: '(directional)'}, the pilot recorded ${modeFlags(pilot.bismark_mode_args) ?: '(directional)'}"
+    }
+    if (argWords(params.trim_args) != argWords(pilot.trim_args)) {
+        problems << "trim_args is '${argWords(params.trim_args)}', the pilot recorded '${argWords(pilot.trim_args)}'"
+    }
+    if ((params.swap_mates ?: []).collect { it.toString() }.sort() != (pilot.swap_mates ?: []).collect { it.toString() }.sort()) {
+        problems << "swap_mates is ${params.swap_mates ?: []}, the pilot recorded ${pilot.swap_mates ?: []}"
+    }
+    if (problems) {
+        error "config/${params.study_id}.config does not match the recorded pilot (${f}):\n  - " + problems.join('\n  - ')
+    }
+}
+
 workflow {
     main:
     if (!params.study_id)    error "params.study_id is not set (study config)"
@@ -156,6 +191,7 @@ workflow {
         error "params.chemistry must be one of ${known.keySet()} (enrichment assays use their own workflow); got ${params.chemistry}"
     }
     def chem = known[params.chemistry]
+    checkPilot()
 
     // The assembly is a dimension of the run (PLAN.md §4.1): reads are trimmed
     // once, then everything from alignment on is done per assembly and

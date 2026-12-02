@@ -292,10 +292,53 @@ def test_page_reads_every_key_it_uses(repo_root):
                 "min_cpgs", "bin", "snp_mask"):
         assert f"v.{key}" in html, key
     for key in ("generated_at", "commit", "repo_url", "claims_available", "mirror_available", "stages",
-                "totals", "studies", "findings", "genes"):
+                "totals", "studies", "findings", "genes", "assemblies", "pilots", "gene_map"):
         assert key in data and f"data.{key}" in html, key
     for key in data["totals"]:
         assert f"t.{key}" in html, key
     for key in ("study_id", "accession", "chemistry", "runs", "fastq_gb", "mirror", "stage", "stage_index",
                 "state", "machine", "profile", "paired_rnaseq", "parts", "branch_url", "updated", "notes"):
         assert f"s.{key}" in html, key
+
+
+def test_each_assembly_reports_its_own_progress(repo):
+    claim = dict(_claim("PRJNA562805", "WANG2020_TIDAL_HEAT_WGBS", "summarized", "klone"),
+                 assemblies={LEAD: "summarized"},
+                 assembly_runs={LEAD: {"stage": "summarized", "date": "2026-12-02", "machine": "klone"}})
+    row = _by_acc(build(repo, claims=[claim], mirrors={}, repo_url=URL))["PRJNA562805"]
+    lead, check = row["assemblies"]
+    assert (lead["role"], lead["stage"], lead["date"], lead["machine"]) == ("lead", "summarized", "2026-12-02", "klone")
+    assert lead["stage_index"] is not None
+    assert (check["role"], check["stage"], check["stage_index"], check["date"]) == ("check", None, None, None)
+
+
+def test_pilot_view_from_the_recorded_pilot(repo):
+    sid = "WANG2020_TIDAL_HEAT_WGBS"
+    d = repo / "data" / "studies" / sid
+    d.mkdir(parents=True, exist_ok=True)
+    assert build(repo, claims=[], mirrors={}, repo_url=URL)["pilots"] == []
+    (d / "pilot.yaml").write_text(yaml.safe_dump({
+        "study_id": sid, "assembly": LEAD, "date": "2026-12-02", "decided_by": "T",
+        "library_type": "non_directional", "bismark_mode_args": "--non_directional", "trim_args": "",
+        "swap_mates": [], "overrides_suggestion": [], "note": None,
+        "suggestion": {"reasons": ["all 2 pilot libraries are non_directional"]},
+        "pilot_run": {"pilot_reads": 1000000},
+        "libraries": {"A": {"library_type": "non_directional"}, "B": {"library_type": "non_directional"}}}))
+    (d / "pilot.tsv").write_text(
+        "sample_id\tmode\tmapping_pct\tpct_complementary_strands\n"
+        "A\tdirectional\t30.0\t0.0\nA\tnon_directional\t58.0\t48.0\nA\tpbat\t29.0\t100.0\n"
+        "B\tdirectional\t32.0\t0.0\nB\tnon_directional\t62.0\t52.0\nB\tpbat\t31.0\t100.0\n")
+    (p,) = build(repo, claims=[], mirrors={}, repo_url=URL)["pilots"]
+    assert p["library_type"] == "non_directional" and p["libraries"] == 2 and p["status"] == "merged"
+    assert {m["mode"]: m["median"] for m in p["modes"]} == {"directional": 31.0, "non_directional": 60.0, "pbat": 30.0}
+    assert p["complementary_median"] == 50.0 and p["link"].endswith(f"/blob/main/data/studies/{sid}/pilot.yaml")
+
+
+def test_gene_map_summary_reads_the_committed_counts(repo, repo_root):
+    assert build(repo, claims=[], mirrors={}, repo_url=URL)["gene_map"] is None
+    shutil.copytree(repo_root / "data" / "reference" / "gene_map", repo / "data" / "reference" / "gene_map")
+    gm = build(repo, claims=[], mirrors={}, repo_url=URL)["gene_map"]
+    assert gm["one_to_one"] == gm["lead_by_relationship"]["one_to_one"] == gm["check_by_relationship"]["one_to_one"]
+    # The page draws: one to one, no partner, and the rest as split or merged.
+    assert gm["one_to_one"] + gm["lead_by_relationship"]["lead_only"] < gm["lead_genes"]
+    assert gm["one_to_one"] + gm["check_by_relationship"]["check_only"] < gm["check_genes"]

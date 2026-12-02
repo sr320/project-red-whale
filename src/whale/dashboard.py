@@ -11,6 +11,9 @@ Nothing on the page is typed in. It is assembled from:
                                             recorded (`whale record-run`), on main or its branch
 * data/studies/*/genes/*.tsv.gz             gene x sample matrices: each study's gene section, with
                                             names from data/reference/gene_info/<ASSEMBLY>.tsv.gz
+* data/studies/*/pilot.yaml, pilot.tsv      the pilot step's record (`whale record-pilot`), on main
+                                            or the study's branch
+* data/reference/gene_map/<LEAD>__<CHECK>.yaml   how many genes pair between the two annotations
 
 The Pages workflow (.github/workflows/pages.yml) runs `whale build-dashboard`
 on every push to main and every few hours, so claims made on study branches
@@ -304,6 +307,87 @@ def build_gene_views(repo: Path, branch_entries: list[dict] | None, repo_url: st
     return sorted(out, key=lambda v: v["study_id"])
 
 
+PILOT_MODES = ("directional", "non_directional", "pbat")
+
+
+def pilot_view(record: dict, table: list[dict], *, ref: str | None, repo_url: str) -> dict:
+    """One study's pilot (PLAN.md §6) for the page: the recorded choice and each mode's mapping."""
+    modes = []
+    for mode in PILOT_MODES:
+        rates = [float(r["mapping_pct"]) for r in table if r.get("mode") == mode and r.get("mapping_pct")]
+        modes.append({"mode": mode, "libraries": len(rates),
+                      "median": round(statistics.median(rates), 1) if rates else None,
+                      "min": min(rates) if rates else None, "max": max(rates) if rates else None})
+    comp = [float(r["pct_complementary_strands"]) for r in table
+            if r.get("mode") == "non_directional" and r.get("pct_complementary_strands")]
+    libs = record.get("libraries") or {}
+    kinds: dict[str, int] = {}
+    for lib in libs.values():
+        kinds[lib.get("library_type") or "undetermined"] = kinds.get(lib.get("library_type") or "undetermined", 0) + 1
+    sid = record["study_id"]
+    return {
+        "study_id": sid, "assembly": record.get("assembly"), "date": str(record.get("date") or ""),
+        "decided_by": record.get("decided_by"), "library_type": record.get("library_type"),
+        "bismark_mode_args": record.get("bismark_mode_args") or "", "trim_args": record.get("trim_args") or "",
+        "swap_mates": record.get("swap_mates") or [], "overrides": record.get("overrides_suggestion") or [],
+        "note": record.get("note"), "reasons": (record.get("suggestion") or {}).get("reasons") or [],
+        "libraries": len(libs), "library_types": sorted(kinds.items()),
+        "reads": (record.get("pilot_run") or {}).get("pilot_reads"),
+        "modes": modes,
+        "complementary_median": round(statistics.median(comp), 1) if comp else None,
+        "status": "provisional: study PR not merged" if ref else "merged",
+        "link": f"{repo_url}/blob/{ref or 'main'}/data/studies/{sid}/pilot.yaml",
+    }
+
+
+def build_pilots(repo: Path, claims: list[dict] | None, repo_url: str, remote: str = "origin") -> list[dict]:
+    """Every recorded pilot: a claim branch's copy is newer than main's for the same study."""
+    sources: dict[str, str | None] = {}
+    for c in claims or []:
+        sources.setdefault(c["study_id"], c["branch"])
+    base = Path(repo) / "data" / "studies"
+    for d in sorted(base.iterdir()) if base.is_dir() else []:
+        sources.setdefault(d.name, None)
+    out = []
+    for sid, ref in sorted(sources.items()):
+        raw = _read(repo, ref, f"data/studies/{sid}/pilot.yaml", remote)
+        if raw is None and ref is not None:      # claimed again after its pilot was merged
+            ref, raw = None, _read(repo, None, f"data/studies/{sid}/pilot.yaml", remote)
+        if raw is None:
+            continue
+        tsv = _read(repo, ref, f"data/studies/{sid}/pilot.tsv", remote)
+        table = list(csv.DictReader(io.StringIO(tsv.decode()), delimiter="\t")) if tsv else []
+        out.append(pilot_view(yaml.safe_load(raw.decode()) or {}, table, ref=ref, repo_url=repo_url))
+    return out
+
+
+def gene_map_summary(repo: Path) -> dict | None:
+    """The counts of the gene ID map between the lead and the check annotation
+    (`whale build-gene-map`), or None while there is no map or no check assembly."""
+    from whale.gene_map import map_paths
+
+    if not species.check_assemblies(repo):
+        return None
+    table, summary = map_paths(Path(repo))
+    if not summary.exists():
+        return None
+    s = yaml.safe_load(summary.read_text()) or {}
+    c = s.get("counts") or {}
+    return {
+        "lead_assembly": s.get("lead_assembly"), "check_assembly": s.get("check_assembly"),
+        "built_on": str(s.get("built_on") or ""), "source_url": (s.get("source") or {}).get("url"),
+        "table": str(table.relative_to(repo)),
+        "lead_genes": c.get("lead_genes"), "check_genes": c.get("check_genes"),
+        "one_to_one": c.get("one_to_one"),
+        "pct_of_lead": c.get("one_to_one_pct_of_lead"), "pct_of_check": c.get("one_to_one_pct_of_check"),
+        "by_support": c.get("one_to_one_by_support") or {},
+        "protein_coding_both": c.get("one_to_one_protein_coding_both"),
+        "same_id_not_paired": c.get("gene_ids_in_both_but_not_paired_one_to_one"),
+        "lead_by_relationship": c.get("lead_genes_by_relationship") or {},
+        "check_by_relationship": c.get("check_genes_by_relationship") or {},
+    }
+
+
 def mirror_summary(ledger: dict[str, dict] | None) -> dict | None:
     if not ledger:
         return None
@@ -380,11 +464,17 @@ def build(repo: Path, *, claims: list[dict] | None, mirrors: dict[str, dict | No
         # How far each assembly has got. The stage above is the lead assembly's; a study is
         # done when that is merged, and still owes its second-assembly check until every
         # check assembly is summarized too (PLAN.md §4.1, rule 5).
+        # Progress only (stage, date, machine): no result of one assembly is put beside the other's.
         if held:
             recorded = dict(current.get("assemblies") or {})
+            runs = current.get("assembly_runs") or {}
         else:
-            recorded = {a: (v or {}).get("stage") for a, v in ((main_status or {}).get("assemblies") or {}).items()}
-        per_assembly = [{"assembly": a, "role": species.assembly_role(a, repo), "stage": recorded.get(a)}
+            runs = (main_status or {}).get("assemblies") or {}
+            recorded = {a: (v or {}).get("stage") for a, v in runs.items()}
+        per_assembly = [{"assembly": a, "role": species.assembly_role(a, repo), "stage": recorded.get(a),
+                         "stage_index": stage_order.index(recorded[a]) if recorded.get(a) in stage_order else None,
+                         "date": str((runs.get(a) or {}).get("date") or "") or None,
+                         "machine": (runs.get(a) or {}).get("machine")}
                         for a in assemblies]
         check_pending = [a["assembly"] for a in per_assembly
                          if a["role"] == "check" and a["stage"] != "summarized"]
@@ -441,6 +531,8 @@ def build(repo: Path, *, claims: list[dict] | None, mirrors: dict[str, dict | No
             "by_stage": {s: sum(r["stage"] == s for r in rows) for s in stage_order},
         },
         "studies": rows,
+        "pilots": build_pilots(repo, claims, repo_url, remote),
+        "gene_map": gene_map_summary(repo),
         "findings": build_findings(repo, registered, branch_summaries, repo_url),
         "genes": build_gene_views(repo, branch_summaries, repo_url, remote),
     }
