@@ -34,6 +34,7 @@ process QC_GATE {
     // One assembly's reports only: QC is judged per assembly (PLAN.md §4.1, rule 4).
     tuple val(asm), path(reports, stageAs: "reports/*")
     path samplesheet
+    val gate    // min_mapping, min_conversion, min_cpgs_5x (qcGate() in the workflow)
 
     output:
     tuple val(asm), path("qc_summary.tsv"), emit: summary
@@ -41,8 +42,8 @@ process QC_GATE {
     script:
     """
     methylome_qc.py qc-table --samplesheet ${samplesheet} --out qc_summary.tsv \\
-        --min-mapping ${params.qc_min_mapping} --min-conversion ${params.qc_min_conversion} \\
-        --min-cpgs-5x ${params.qc_min_cpgs_5x} reports/*
+        --min-mapping ${gate.min_mapping} --min-conversion ${gate.min_conversion} \\
+        --min-cpgs-5x ${gate.min_cpgs_5x} reports/*
     """
 
     stub:
