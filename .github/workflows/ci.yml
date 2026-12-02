@@ -170,7 +170,7 @@ jobs:
         run: |
           curl -s https://get.nextflow.io | bash
           sudo mv nextflow /usr/local/bin/
-      - name: Pilot step for real (Docker): library type and swapped mates
+      - name: "Pilot step for real (Docker): library type and swapped mates"
         run: |
           nextflow run workflows/pilot -profile test,docker
           python3 tests/check_pilot_run.py results/test/TEST2026_FIXTURE_WGBS/pilot/TEST
