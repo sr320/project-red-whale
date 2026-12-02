@@ -2,35 +2,16 @@
 study_id: VENKATARAMAN2020_OA_GONAD_MBDBS
 part: null
 generated_on: '2026-12-02'
-nextflow_run: condescending_lagrange
-commit: a82460745f91f5559b5f08388f04f273b009f770
+nextflow_run: distraught_nightingale
+commit: 760a729720d5a251c6b9fdbb795b88bb76be83ed
 genome_assembly: GCF_002022765.2
 chemistry: mbd_bs
 snp_mask: null
 libraries: 10
-passed: 0
+passed: 9
 failed:
 - sample_id: SRR8413628
-  reasons: mapping 15.3% < 20.0%; conversion 97.667% < 98.0%; 516119 CpGs at >=5x
-    < 1000000
-- sample_id: SRR8413662
-  reasons: conversion 97.594% < 98.0%; 786007 CpGs at >=5x < 1000000
-- sample_id: SRR8414198
-  reasons: conversion 97.971% < 98.0%; 871018 CpGs at >=5x < 1000000
-- sample_id: SRR8416104
-  reasons: conversion 97.847% < 98.0%; 767432 CpGs at >=5x < 1000000
-- sample_id: SRR8418850
-  reasons: conversion 97.739% < 98.0%; 886297 CpGs at >=5x < 1000000
-- sample_id: SRR8419174
-  reasons: conversion 97.864% < 98.0%; 776730 CpGs at >=5x < 1000000
-- sample_id: SRR8419175
-  reasons: conversion 97.696% < 98.0%; 911268 CpGs at >=5x < 1000000
-- sample_id: SRR8419925
-  reasons: conversion 97.584% < 98.0%; 835778 CpGs at >=5x < 1000000
-- sample_id: SRR8420412
-  reasons: conversion 97.623% < 98.0%; 839707 CpGs at >=5x < 1000000
-- sample_id: SRR8420459
-  reasons: conversion 97.788% < 98.0%; 650324 CpGs at >=5x < 1000000
+  reasons: mapping 15.3% < 20.0%
 qc:
   mapping_pct:
     n: 10
@@ -67,21 +48,70 @@ qc:
     min: 3.68
     max: 10.99
     sd: 2.19
-cpg_methylation_pct: null
+cpg_methylation_pct:
+  n: 9
+  median: 74.65
+  mean: 74.51
+  min: 69.78
+  max: 80.06
+  sd: 3.92
 by_factor:
 - factor_id: pco2_uatm
   column: pco2_uatm
   reference_level: '400'
   levels:
   - level: '400'
-    n: 0
+    n: 4
+    median: 72.85
+    mean: 73.88
+    min: 69.78
+    max: 80.06
+    sd: 4.6
   - level: '2800'
-    n: 0
+    n: 5
+    median: 75.31
+    mean: 75.01
+    min: 70.07
+    max: 79.66
+    sd: 3.76
 by_condition:
 - condition: '2800'
-  n: 0
+  n: 5
+  median: 75.31
+  mean: 75.01
+  min: 70.07
+  max: 79.66
+  sd: 3.76
 - condition: '400'
-  n: 0
+  n: 4
+  median: 72.85
+  mean: 73.88
+  min: 69.78
+  max: 80.06
+  sd: 4.6
+genes:
+  universe: 39505
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 22670
+    meth_pct:
+      n: 22670
+      median: 70.2
+      mean: 56.16
+      min: 0.0
+      max: 95.89
+      sd: 29.7
+    methylated_ge_50pct: 14463
+  promoter:
+    covered_in_all: 2957
+    meth_pct:
+      n: 2957
+      median: 65.77
+      mean: 58.75
+      min: 0.0
+      max: 94.08
+      sd: 24.43
+    methylated_ge_50pct: 2130
 methylomes:
   files: 60
   bytes: 246841904

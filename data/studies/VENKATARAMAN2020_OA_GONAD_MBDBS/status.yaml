@@ -3,12 +3,12 @@
 study_id: VENKATARAMAN2020_OA_GONAD_MBDBS
 accession: PRJNA513384
 part: null
-stage: called
+stage: summarized
 profile: klone
 machine: klone
 claimed_by: Steven Roberts
 claimed_on: '2026-12-01'
-nextflow_run: condescending_lagrange
+nextflow_run: distraught_nightingale
 notes: null
 history:
 - stage: claimed
@@ -31,11 +31,19 @@ history:
   date: '2026-12-02'
   machine: klone
   note: CpG calls for 10 libraries (run condescending_lagrange)
+- stage: qc_passed
+  date: '2026-12-02'
+  machine: klone
+  note: '9 of 10 libraries pass the QC gate; failed: SRR8413628'
+- stage: summarized
+  date: '2026-12-02'
+  machine: klone
+  note: summaries committed; 60 files on gannet
 assemblies:
   GCF_002022765.2:
     role: lead
-    stage: called
+    stage: summarized
     date: '2026-12-02'
     machine: klone
-    nextflow_run: condescending_lagrange
-    note: CpG calls for 10 libraries (run condescending_lagrange)
+    nextflow_run: distraught_nightingale
+    note: summaries committed; 60 files on gannet
