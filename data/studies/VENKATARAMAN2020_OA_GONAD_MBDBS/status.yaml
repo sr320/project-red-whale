@@ -47,3 +47,10 @@ assemblies:
     machine: klone
     nextflow_run: distraught_nightingale
     note: summaries committed; 60 files on gannet
+  GCF_053477285.1:
+    role: check
+    stage: summarized
+    date: '2026-12-02'
+    machine: klone
+    nextflow_run: spontaneous_ampere
+    note: summaries committed; 60 files on gannet
