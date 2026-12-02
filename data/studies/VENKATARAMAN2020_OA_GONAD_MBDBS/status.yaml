@@ -3,9 +3,9 @@
 study_id: VENKATARAMAN2020_OA_GONAD_MBDBS
 accession: PRJNA513384
 part: null
-stage: claimed
+stage: registered
 profile: klone
-machine: klone
+machine: Chlo
 claimed_by: Steven Roberts
 claimed_on: '2026-12-01'
 nextflow_run: null
@@ -14,4 +14,8 @@ history:
 - stage: claimed
   date: '2026-12-01'
   machine: klone
+  note: null
+- stage: registered
+  date: '2026-12-01'
+  machine: Chlo
   note: null
