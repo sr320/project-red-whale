@@ -153,6 +153,27 @@
   .gene-table th, .gene-table td { padding: 8px 10px; }
   .gene-table td.desc { white-space: normal; min-width: 220px; color: var(--text-secondary); }
   .gene-table .gid { font-size: 12px; color: var(--text-muted); }
+  .asm-cell { display: flex; flex-direction: column; gap: 3px; }
+  .asm-cell .track { width: 132px; }
+  .asm-cell .when { font-size: 12px; color: var(--text-muted); }
+  th .sub { display: block; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--text-muted); }
+  .modes { display: grid; grid-template-columns: auto 120px auto; gap: 3px 8px; align-items: center; font-size: 12px; }
+  .modes .bar { height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; }
+  .modes .bar i { display: block; height: 100%; background: var(--fill); border-radius: 4px; }
+  .modes .chosen { font-weight: 600; }
+  .modes .chosen + .bar i { background: var(--fill-current); }
+  .modes .pct { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+  .pill { font-size: 12px; color: var(--text-secondary); border: 1px solid var(--border); border-radius: 999px; padding: 0 7px; margin-left: 6px; }
+  td.wrap { white-space: normal; min-width: 180px; }
+  .gm { padding: 16px; display: grid; gap: 16px; }
+  .gm .fstats { margin: 0; }
+  .gm h3 { margin: 0 0 6px; font-size: 14px; }
+  .split { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; }
+  .split i { display: block; height: 100%; }
+  .split .a { background: var(--fill-current); }
+  .split .b { background: var(--fill); }
+  .split .c { background: var(--track); }
+  .gm .legend { margin-top: 6px; }
   footer { margin-top: 40px; font-size: 13px; color: var(--text-muted); }
   .warn { margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
 </style>
@@ -185,6 +206,39 @@
       </table>
     </div>
     <ul class="legend" id="stage-legend" aria-label="Studies per stage"></ul>
+  </section>
+
+  <section aria-labelledby="h-assemblies">
+    <h2 id="h-assemblies">Each study on each assembly</h2>
+    <p class="lede">Every study is run twice, once per reference assembly, and the two sets of results are kept apart. This table is progress only: how far each assembly's run has got, when and where. No result from one assembly is shown beside the other's.</p>
+    <div class="card scroll">
+      <table id="assemblies">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-pilots">
+    <h2 id="h-pilots">Pilot step</h2>
+    <p class="lede">Before a full run, a slice of a study's libraries is aligned to the lead assembly three ways: as a directional, a non-directional and a PBAT library. The mapping rates and the strands the reads came from settle the library type, and the read-end bias settles any clipping. A full run will not start without this record.</p>
+    <div class="card scroll">
+      <table id="pilots">
+        <thead>
+          <tr>
+            <th>Study</th><th>Library type</th><th>Mapping by mode<span class="sub">median across pilot libraries</span></th>
+            <th>Bismark mode</th><th>Clipping</th><th>Mates swapped</th><th class="num">Libraries</th><th>Recorded</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-genemap">
+    <h2 id="h-genemap">Genes shared by the two annotations</h2>
+    <p class="lede">Results from the two assemblies are compared only gene by gene, and only for genes that NCBI's own annotation comparison pairs one to one. Coordinates are never converted between assemblies.</p>
+    <div class="card gm" id="genemap"></div>
   </section>
 
   <section aria-labelledby="h-findings">
@@ -291,6 +345,88 @@
   $("stage-legend").innerHTML =
     `<li><span class="sw" style="background:var(--track)"></span>not started <span class="n">${notStarted}</span></li>` +
     stages.map((st) => `<li title="${esc(st.label)}"><span class="sw" style="background:var(--fill)"></span>${esc(st.id.replace(/_/g, " "))} <span class="n">${t.by_stage[st.id]}</span></li>`).join("");
+
+
+  // --- Each study on each assembly: progress only ---
+  const asmHead = $("assemblies").querySelector("thead");
+  const asmBody = $("assemblies").querySelector("tbody");
+  asmHead.innerHTML = `<tr><th>Study</th>${data.assemblies.map((a) =>
+    `<th>${a.role === "lead" ? "Lead" : "Second-assembly check"}<span class="sub">${esc(a.assembly)}</span></th>`).join("")}</tr>`;
+  const firstRunStage = stages.findIndex((st) => st.id === "aligned");
+  asmBody.innerHTML = data.studies.filter((s) => s.study_id).map((s) => {
+    const cells = s.assemblies.map((a) => {
+      const idx = a.stage_index;
+      const segs = stages.map((_, k) => k < firstRunStage ? "" :
+        `<span class="${idx == null ? "" : k < idx ? "on" : k === idx ? "now" : ""}"></span>`).join("");
+      const label = a.stage ? a.stage.replace(/_/g, " ") : "no run recorded";
+      const when = a.date ? `${esc(a.date)}${a.machine ? " on " + esc(a.machine) : ""}` : "";
+      return `<td><div class="asm-cell"><div class="track${a.stage === "summarized" ? " done" : ""}" aria-hidden="true">${segs}</div>` +
+        `<span class="stage-name">${esc(label)}</span>${when ? `<span class="when">${when}</span>` : ""}</div></td>`;
+    }).join("");
+    return `<tr><td><div class="study">${esc(s.study_id)}</div><div class="acc">${esc(s.accession)} · study at ${esc(s.stage ? s.stage.replace(/_/g, " ") : "not started")}</div></td>${cells}</tr>`;
+  }).join("");
+
+  // --- Pilot step ---
+  const pilots = Object.fromEntries((data.pilots || []).map((p) => [p.study_id, p]));
+  const modeName = { directional: "directional", non_directional: "non-directional", pbat: "PBAT" };
+  const chosenMode = (p) => p.bismark_mode_args.includes("--non_directional") ? "non_directional"
+    : (p.bismark_mode_args.includes("--pbat") || p.library_type === "complementary") ? "pbat" : "directional";
+  $("pilots").querySelector("tbody").innerHTML = data.studies.filter((s) => s.study_id).map((s) => {
+    const p = pilots[s.study_id];
+    const name = `<td><div class="study">${esc(s.study_id)}</div><div class="acc">${esc(s.accession)} · ${esc(s.chemistry)}</div></td>`;
+    if (!p) return `<tr>${name}<td colspan="7" class="muted">not run yet</td></tr>`;
+    const pick = chosenMode(p);
+    const modes = p.modes.map((m) => `<span class="${m.mode === pick ? "chosen" : ""}">${esc(modeName[m.mode] || m.mode)}</span>` +
+      `<span class="bar" role="img" aria-label="${esc(modeName[m.mode] || m.mode)} ${m.median == null ? "no data" : m.median + "%"}"><i style="width:${Math.max(0, Math.min(100, m.median || 0))}%"></i></span>` +
+      `<span class="pct" title="${m.min == null ? "" : `range ${m.min}–${m.max}% over ${m.libraries} libraries`}">${m.median == null ? "—" : fmt(m.median, 1) + "%"}</span>`).join("");
+    const type = esc((p.library_type || "undecided").replace(/_/g, " ")) +
+      (p.overrides.length ? `<span class="pill" title="${esc(p.note || "differs from the pilot's suggestion")}">set by hand</span>` : "") +
+      (p.status.startsWith("provisional") ? `<span class="pill" title="${esc(p.status)}">provisional</span>` : "") +
+      (p.complementary_median == null ? "" : `<div class="acc">${fmt(p.complementary_median, 1)}% of reads from complementary strands</div>`);
+    return `<tr>${name}
+      <td>${type}</td>
+      <td><div class="modes">${modes}</div></td>
+      <td>${p.bismark_mode_args ? `<code>${esc(p.bismark_mode_args)}</code>` : `<span class="muted">default</span>`}</td>
+      <td>${p.trim_args ? `<code>${esc(p.trim_args)}</code>` : `<span class="muted">none</span>`}</td>
+      <td class="wrap">${p.swap_mates.length ? esc(p.swap_mates.join(", ")) : `<span class="muted">none</span>`}</td>
+      <td class="num" title="${esc(p.library_types.map(([k, n]) => `${n} ${k}`).join(", "))}${p.reads ? ` · ${fmt(p.reads)} reads each` : ""}">${fmt(p.libraries)}</td>
+      <td><a href="${esc(p.link)}">${esc(p.date)}</a><div class="acc">${esc(p.assembly)}</div></td>
+    </tr>`;
+  }).join("");
+
+  // --- Gene map between the two annotations ---
+  const gm = data.gene_map;
+  if (!gm) {
+    $("genemap").outerHTML = `<div class="card empty">No gene map yet. <code>whale build-gene-map</code> writes it from NCBI's annotation comparison.</div>`;
+  } else {
+    const split = (title, total, rel, alone) => {
+      const one = rel.one_to_one || 0, none = rel[alone] || 0, mixed = total - one - none;
+      const w = (n) => `flex:${Math.max(n, 0)} 0 0`;
+      return `<div><h3>${esc(title)}: ${fmt(total)} genes</h3>
+        <div class="split" role="img" aria-label="${fmt(one)} paired one to one, ${fmt(mixed)} split or merged, ${fmt(none)} with no partner">
+          <i class="a" style="${w(one)}"></i><i class="b" style="${w(mixed)}"></i><i class="c" style="${w(none)}"></i></div>
+        <ul class="legend">
+          <li><span class="sw" style="background:var(--fill-current)"></span>paired one to one <span class="n">${fmt(one)} (${fmt(100 * one / total, 1)}%)</span></li>
+          <li><span class="sw" style="background:var(--fill)"></span>split or merged <span class="n">${fmt(mixed)} (${fmt(100 * mixed / total, 1)}%)</span></li>
+          <li><span class="sw" style="background:var(--track)"></span>no partner <span class="n">${fmt(none)} (${fmt(100 * none / total, 1)}%)</span></li>
+        </ul></div>`;
+    };
+    const sup = gm.by_support;
+    $("genemap").innerHTML = `
+      <dl class="fstats">
+        <div><dt>Paired one to one</dt><dd>${fmt(gm.one_to_one)}</dd></div>
+        <div><dt>Of the lead's genes</dt><dd>${fmt(gm.pct_of_lead, 1)}%</dd></div>
+        <div><dt>Of the check's genes</dt><dd>${fmt(gm.pct_of_check, 1)}%</dd></div>
+        <div><dt>Same or similar gene model</dt><dd>${fmt(sup.high)}</dd></div>
+        <div><dt>Model changed</dt><dd>${fmt((sup.changed || 0) + (sup.partial || 0))}</dd></div>
+        <div><dt>Protein-coding in both</dt><dd>${fmt(gm.protein_coding_both)}</dd></div>
+      </dl>
+      ${split(`Lead, ${gm.lead_assembly}`, gm.lead_genes, gm.lead_by_relationship, "lead_only")}
+      ${split(`Check, ${gm.check_assembly}`, gm.check_genes, gm.check_by_relationship, "check_only")}
+      <div class="gene-links">${fmt(gm.same_id_not_paired)} genes carry the same GeneID in both annotations but are not one-to-one pairs, so genes are never matched by GeneID alone.
+        Built ${esc(gm.built_on)} from <a href="${esc(gm.source_url)}">NCBI's annotation comparison</a> ·
+        <a href="${esc(data.repo_url)}/blob/main/${esc(gm.table)}">the map</a></div>`;
+  }
 
   $("findings").innerHTML = data.findings.length
     ? data.findings.map((f) => {
