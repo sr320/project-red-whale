@@ -523,6 +523,9 @@ def list_claims(repo, *, remote: str = "origin", fetch: bool = True) -> list[dic
             "updated": last.get("date", ""),
             # accession -> stage, for each assembly a run has been recorded on (PLAN.md §4.1)
             "assemblies": {a: (v or {}).get("stage") for a, v in (status.get("assemblies") or {}).items()},
+            # the same, with when and where each assembly's run was recorded
+            "assembly_runs": {a: {k: (v or {}).get(k) for k in ("stage", "date", "machine")}
+                              for a, v in (status.get("assemblies") or {}).items()},
             "branch": branch,
         })
     return rows
