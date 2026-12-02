@@ -1,0 +1,52 @@
+{
+  "study_id": "VENKATARAMAN2020_OA_GONAD_MBDBS",
+  "bioproject": "PRJNA513384",
+  "date_generated": "2026-12-01",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA513384&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "pco2_uatm"
+  ],
+  "library_strategies_kept": [
+    "MBD-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "MBD-Seq": 10
+  },
+  "n_runs": 10,
+  "n_libraries": 10,
+  "n_biosamples": 10,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 1500"
+  ],
+  "group_sizes_runs": {
+    "2800": 5,
+    "400": 5
+  },
+  "group_sizes_libraries": {
+    "2800": 5,
+    "400": 5
+  },
+  "min_group_libraries": 5,
+  "total_fastq_bytes": 26270185658,
+  "fastq_sources": {
+    "fastq_ftp": 10,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/VENKATARAMAN2020_OA_GONAD_MBDBS/samplesheet.tsv": "a6c729150956731ab49bd6f9b3322ee5aacece919018af34a8cc4eaacdd31adc",
+    "data/studies/VENKATARAMAN2020_OA_GONAD_MBDBS/fastq_manifest.tsv": "d3462d5bbea0372b3864eab92f152524af5798746ae0e12172186a3c806f1745"
+  },
+  "design_table": {
+    "path": "data/studies/VENKATARAMAN2020_OA_GONAD_MBDBS/design.tsv",
+    "sha256": "42e5ad304748e719d14067061d4743adef9ba0ca1ca228479d1398f629c187bd",
+    "join_attribute": "isolate",
+    "source": "BioSample attributes pCO2 / pco2 of PRJNA513384 (ENA, 2026-12-01), one spelling and no unit: deposited as '400', '400 atm' and '2800 atm' under two attribute names"
+  }
+}

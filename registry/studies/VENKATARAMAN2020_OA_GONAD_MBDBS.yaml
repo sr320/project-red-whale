@@ -35,7 +35,14 @@ paired_rnaseq:
   relationship: none
   bioproject: null
   notes: No RNA-seq in the BioProject or the paper.
-factors: []
+factors:
+- factor_id: pco2_uatm
+  factor_original: 'pCO2 treatment, BioSample attribute pCO2 (pco2 for one sample): deposited as "400", "400 atm"
+    and "2800 atm". These are the nominal treatment labels; the measured values are in the paper. One
+    spelling and no unit in data/studies/VENKATARAMAN2020_OA_GONAD_MBDBS/design.tsv.'
+  factor_standardized: ocean_acidification
+  levels: ['400', '2800']
+  reference_level: '400'
 goals:
 - 1
 data_availability:
