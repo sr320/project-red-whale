@@ -150,13 +150,6 @@
      `trim_args` (`--clip_r2 18 --three_prime_clip_r1 18`); do not lower
      `qc_min_conversion` for it.
 
-   The gate's thresholds depend on the chemistry (`qcGate()` in
-   `workflows/methylation/main.nf`). `mbd_bs` has its own conversion (97.5%)
-   and CpG (500,000 at >=5x) thresholds, provisional since 2026-12-02: they
-   were set after one study and are to be reviewed when a second has run. A
-   `qc_min_*` value in a study config overrides the chemistry's; say why in
-   the study's curation notes.
-
    Every paired library also reads low at the first two bases of read 2
    (end repair); the workflow leaves them out of the calls
    (`params.ignore_r2 = 2`).

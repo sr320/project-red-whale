@@ -52,29 +52,11 @@ def chemistries() {
         // epiGBS: AseI/NsiI digest, not MspI, so no --rrbs end-trimming; duplicates kept.
         epigbs: [deduplicate: false, trim: '', align: ''],
         // MBD-enriched bisulfite: random-sheared after capture, so duplicates are removed.
-        // Its QC gate differs from whole-genome data on two thresholds. Only
-        // the methylated part of the genome is captured, so far fewer CpGs
-        // reach 5x; and conversion, estimated from non-CpG methylation with no
-        // spike-in, carries the read-end artefact of the library kits used.
-        // PROVISIONAL: set 2026-12-02 after seeing one study
-        // (VENKATARAMAN2020_OA_GONAD_MBDBS: 0.52-0.91 million CpGs at 5x,
-        // conversion 97.6-98.0%). Review when a second MBD-BS study has run.
-        mbd_bs: [deduplicate: true, trim: '', align: '', qc: [min_conversion: 97.5, min_cpgs_5x: 500000]],
+        mbd_bs: [deduplicate: true, trim: '', align: ''],
         // Capture of bisulfite-converted DNA: random-sheared, so duplicates are
         // PCR copies and are removed; no trim or align preset.
         bs_capture: [deduplicate: true, trim: '', align: ''],
     ]
-}
-
-// The QC gate's thresholds: the general defaults, then the chemistry's own,
-// then any value set in params (base.config, a study config or the command line).
-def qcGate(Map chem) {
-    def gate = [min_mapping: 20.0, min_conversion: 98.0, min_cpgs_5x: 1000000]
-    gate.putAll(chem.qc ?: [:])
-    if (params.qc_min_mapping != null)    gate.min_mapping    = params.qc_min_mapping as BigDecimal
-    if (params.qc_min_conversion != null) gate.min_conversion = params.qc_min_conversion as BigDecimal
-    if (params.qc_min_cpgs_5x != null)    gate.min_cpgs_5x    = params.qc_min_cpgs_5x as Integer
-    return gate
 }
 
 def resolveFastq(String p) {
@@ -210,8 +192,6 @@ workflow {
     }
     def chem = known[params.chemistry]
     checkPilot()
-    def gate = qcGate(chem)
-    log.info "QC gate (${params.chemistry}): mapping >= ${gate.min_mapping}%, conversion >= ${gate.min_conversion}%, CpGs at >=5x >= ${gate.min_cpgs_5x}"
 
     // The assembly is a dimension of the run (PLAN.md §4.1): reads are trimmed
     // once, then everything from alignment on is done per assembly and
@@ -277,7 +257,7 @@ workflow {
              CPG_SUMMARY.out.summary)
         .groupTuple()
         .map { asm, files -> tuple(asm, files.flatten()) }
-    QC_GATE(qc_inputs, samplesheet, gate)
+    QC_GATE(qc_inputs, samplesheet)
 
     features_ch = Channel.fromList(assemblies.collect { asm ->
         tuple(asm, bundles[asm].features, masks[asm]?.bed ?: [])
@@ -297,8 +277,8 @@ workflow {
             chemistry_align_args: chem.align,
             extractor_args: params.extractor_args, ignore_r2: params.ignore_r2, trim_args: params.trim_args,
             swap_mates: params.swap_mates,
-            qc_min_mapping: gate.min_mapping, qc_min_conversion: gate.min_conversion,
-            qc_min_cpgs_5x: gate.min_cpgs_5x, snp_mask: masks[asm]?.info,
+            qc_min_mapping: params.qc_min_mapping, qc_min_conversion: params.qc_min_conversion,
+            qc_min_cpgs_5x: params.qc_min_cpgs_5x, snp_mask: masks[asm]?.info,
             deduplicate: chem.deduplicate, profile: workflow.profile,
             nextflow_version: nextflow.version.toString(), run_name: workflow.runName,
             commit: commit, session: workflow.sessionId.toString(),
