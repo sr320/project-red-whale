@@ -1,0 +1,58 @@
+{
+  "params": {
+    "study_id": "VENKATARAMAN2020_OA_GONAD_MBDBS",
+    "part": null,
+    "chemistry": "mbd_bs",
+    "genome_assembly": "GCF_002022765.2",
+    "assemblies_in_run": [
+      "GCF_002022765.2"
+    ],
+    "bismark_align_args": "--score_min L,0,-0.6 --non_directional",
+    "chemistry_align_args": "",
+    "extractor_args": "",
+    "ignore_r2": 2,
+    "trim_args": "--clip_r1 10 --clip_r2 10 --three_prime_clip_r1 10 --three_prime_clip_r2 10",
+    "swap_mates": [],
+    "qc_min_mapping": 20.0,
+    "qc_min_conversion": 98.0,
+    "qc_min_cpgs_5x": 1000000,
+    "snp_mask": null,
+    "deduplicate": true,
+    "profile": "klone",
+    "nextflow_version": "26.04.6",
+    "run_name": "condescending_lagrange",
+    "commit": "a82460745f91f5559b5f08388f04f273b009f770",
+    "session": "2d94b153-29d9-4ac3-9215-a16171bcd9f2"
+  },
+  "tool_versions": {
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "TRIM_GALORE": {
+      "trim_galore": "0.6.10"
+    },
+    "BISMARK_ALIGN": {
+      "bismark": "v0.24.2"
+    },
+    "BISMARK_METHYLATION_EXTRACTOR": {
+      "bismark": "v0.24.2"
+    }
+  },
+  "inputs": {
+    "samplesheet": {
+      "name": "samplesheet.tsv",
+      "sha256": "a6c729150956731ab49bd6f9b3322ee5aacece919018af34a8cc4eaacdd31adc"
+    },
+    "genome_fasta": {
+      "name": "genomic.fna",
+      "sha256": "e820a2b3360d61c6b12dbdf2c679b4e28952525758e25341238c47220b675560"
+    },
+    "features": {
+      "exons.bed": "cebffc4bce0a7295c2950d6db6fa43d56d4c2afadfe361edef3bd5605f5b405a",
+      "genes.bed": "3c260c59bc02d593fe0b668828861dd971b10b9f0d217e4cee430519a2af1e07",
+      "intergenic.bed": "957c0f0c69688052b3ca906d6627179e223d491aa6617f492572da8ea4bae0ca",
+      "introns.bed": "46932a14d0664ce99e6a8a59b00a0f497cddb294c7fd164c3d56c0dcb6394463",
+      "promoters.bed": "d391f8618e835d8b9067945a3df8918f6795ec9c913a2119a3f1885f6b27526c"
+    }
+  }
+}
