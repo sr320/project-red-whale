@@ -63,11 +63,6 @@ jobs:
           sudo mv nextflow /usr/local/bin/
       - name: Run the DAG on the test fixtures
         run: nextflow run workflows/methylation -profile test -stub
-      - name: Run the pilot DAG, and check a full run needs a recorded pilot
-        run: |
-          nextflow run workflows/pilot -profile test -stub
-          test -s results/test/TEST2026_FIXTURE_WGBS/pilot/TEST/pilot.json
-          ! nextflow run workflows/methylation -profile test -stub --require_pilot true
       - name: Check the run manifest
         run: |
           # Two fixture assemblies: reads trimmed once, a full set of outputs for each.
@@ -109,6 +104,12 @@ jobs:
           python3 -c "import json,sys; m=json.load(open('results/test/TEST2026_FIXTURE_WGBS/TEST/run_manifest.json'))['params']['snp_mask']; sys.exit(0 if m and m['mask_id']=='TEST.snpmask' else 1)"
           # A mask is only ever applied to its own assembly.
           python3 -c "import json,sys; m=json.load(open('results/test/TEST2026_FIXTURE_WGBS/TEST2/run_manifest.json'))['params']['snp_mask']; sys.exit(0 if m is None else 1)"
+      # Last: these runs replace the session that `nextflow log last` and -resume read.
+      - name: Run the pilot DAG, and check a full run needs a recorded pilot
+        run: |
+          nextflow run workflows/pilot -profile test -stub
+          test -s results/test/TEST2026_FIXTURE_WGBS/pilot/TEST/pilot.json
+          ! nextflow run workflows/methylation -profile test -stub --require_pilot true
 
   rnaseq:
     # workflows/rnaseq: the DAG with -stub, then every tool for real in its
