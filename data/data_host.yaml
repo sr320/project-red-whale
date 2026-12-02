@@ -2,8 +2,8 @@
 # They are never committed; each study's methylome_manifest.tsv lists every
 # file's URL, SHA-256 and size under `url_base`.
 #
-# NOT YET CREATED OR CHECKED (2026-12-01): make the directory on gannet and
-# confirm the URL and SSH upload before the first `whale record-run`.
+# Checked 2026-12-01 from klone: a file sent by rsync over key-only SSH
+# (BatchMode) to `upload_target` was read back from `url_base`.
 version: "0.1.0"
 host: gannet
 hostname: gannet.fish.washington.edu

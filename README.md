@@ -65,6 +65,7 @@ Not yet verified, and flagged where they are written:
 
 - the annotation release strings and the GenBank accession of
   C_virginica-3.0 in `data/reference/genome_assemblies.yaml` (checked by
-  `whale fetch-reference` in Phase 2);
-- the data host directory in `data/data_host.yaml`, which has not been
-  created on gannet.
+  `whale fetch-reference` in Phase 2).
+
+The data host directory in `data/data_host.yaml` exists on gannet; upload
+from klone and the public URL were checked on 2026-12-01.

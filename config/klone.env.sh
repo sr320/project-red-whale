@@ -21,4 +21,16 @@ export WHALE_METHYLOMES="/gscratch/scrubbed/${USER}/red-whale/methylomes"
 export WHALE_APPTAINER_CACHEDIR="/gscratch/scrubbed/${USER}/whale/apptainer-cache"   # shared with White Whale: same images
 export NXF_TEMP="/gscratch/srlab/${USER}/red-whale/tmp"
 
-mkdir -p "$WHALE_REFERENCE" "$WHALE_WORKDIR" "$WHALE_RAW" "$WHALE_METHYLOMES" "$NXF_TEMP"
+# Nextflow comes from a conda environment on srlab (with its own Java), made
+# once with:
+#     mamba create -y -p /gscratch/srlab/$USER/red-whale/nxf -c conda-forge -c bioconda nextflow
+# NXF_VER pins the version the workflows were tested on, whatever conda
+# installed; NXF_HOME keeps Nextflow's downloads off the home quota.
+export NXF_HOME="/gscratch/srlab/${USER}/red-whale/nxf_home"
+export NXF_VER="26.04.6"
+case ":${PATH}:" in
+    *":/gscratch/srlab/${USER}/red-whale/nxf/bin:"*) ;;
+    *) export PATH="/gscratch/srlab/${USER}/red-whale/nxf/bin:${PATH}" ;;
+esac
+
+mkdir -p "$WHALE_REFERENCE" "$WHALE_WORKDIR" "$WHALE_RAW" "$WHALE_METHYLOMES" "$NXF_TEMP" "$NXF_HOME"
