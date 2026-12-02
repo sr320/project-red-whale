@@ -1,0 +1,16 @@
+# Where per-sample methylomes and other large outputs are kept (PLAN.md §5).
+# They are never committed; each study's methylome_manifest.tsv lists every
+# file's URL, SHA-256 and size under `url_base`.
+#
+# NOT YET CREATED OR CHECKED (2026-12-01): make the directory on gannet and
+# confirm the URL and SSH upload before the first `whale record-run`.
+version: "0.1.0"
+host: gannet
+hostname: gannet.fish.washington.edu
+path: /volume1/v1_web/project-red-whale
+url_base: https://gannet.fish.washington.edu/v1_web/project-red-whale
+upload_target: sr320@gannet.fish.washington.edu:/volume1/v1_web/project-red-whale
+layout:
+  methylomes: "methylomes/<STUDY_ID>/<ASSEMBLY>/<sample_id>/"
+  references: "reference/<ASSEMBLY>/"
+  raw: "raw/<ACCESSION>/"   # FASTQ mirrored from NCBI/ENA; ledger raw/<ACCESSION>/mirror_manifest.tsv (docs/fastq_mirror.md)

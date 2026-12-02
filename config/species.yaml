@@ -1,0 +1,21 @@
+# The one place this resource names its species, its assemblies and itself.
+# Read by src/whale/species.py and modules/common/species.nf; nothing else in
+# the code, workflows or schemas may hold these values (tests/test_species.py).
+version: "0.1.0"
+resource: "Red Whale"
+repository: "sr320/project-red-whale"
+
+species: "Crassostrea virginica"
+common_name: "eastern oyster"
+ncbi_taxid: 6565
+# Names a deposit may carry for this taxid (the study schema's `species`).
+deposited_names:
+  - "Crassostrea virginica"
+
+# NCBI RefSeq accessions, lead first (PLAN.md §4.1). Each needs an entry in
+# data/reference/genome_assemblies.yaml: `default: true` on the lead,
+# `check: true` on every other one. Every dataset is processed on all of them;
+# no table, matrix, mask or page holds rows from two.
+assemblies:
+  - "GCF_002022765.2"   # C_virginica-3.0: lead
+  - "GCF_053477285.1"   # ASM5347728v1 (2025): second-assembly check

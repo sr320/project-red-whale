@@ -1,0 +1,16 @@
+# Machines a study can be claimed on. Each id is a Nextflow profile in
+# config/base.config. See docs/compute_profiles.md.
+version: "0.1.0"
+terms:
+  desktop:
+    label: Lab desktop or workstation
+    executor: local
+    suited_for: Studies up to ~150 GB of FASTQ; QC, summaries and analysis notebooks
+  raven:
+    label: Roberts Lab server (raven; 48 threads, 247 GB, Singularity)
+    executor: local
+    suited_for: Mirroring FASTQ from NCBI to gannet; no alignment (PLAN.md §4.4)
+  klone:
+    label: UW Hyak (klone); checkpoint first, then srlab cpu-g2-mem2x, coenv compute, coenv cpu-g2
+    executor: slurm
+    suited_for: Every study (PLAN.md §4.4); FASTQ staged from gannet, outputs kept on gannet

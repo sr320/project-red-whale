@@ -1,0 +1,6 @@
+accession	suggested_study_id	chemistry	runs	fastq_gb	paired_rnaseq	suggested_profile	source	notes
+PRJNA173440	WANG2014_FIRST_METHYLOMES_WGBS	wgbs	4	36	PRJNA146329	desktop	test	claimed in the tests
+PRJNA682817	ROBERTS2022_PH_PLOIDY_WGBS	wgbs	24	145	check	raven	test	mirror unavailable in the tests
+PRJNA562805	WANG2020_TIDAL_HEAT_WGBS	wgbs	12	141	PRJNA407831	raven	test	registered in the tests
+PRJNA807732	(name on claim)	wgbs	24		check	raven	test	backlog only, no name yet
+PRJEB60400	POMS2023_ADAPTATION_WGBS	wgbs	246	475	check	klone	test	claimed in parts in the tests

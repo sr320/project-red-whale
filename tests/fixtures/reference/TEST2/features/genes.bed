@@ -1,0 +1,4 @@
+ctgA	2000	8000	K1	protein_coding	+
+ctgB	2000	5000	K2	protein_coding	-
+ctgC	500	1000	K4	lncRNA	-
+ctgC	4000	9000	K3	protein_coding	-
