@@ -6,11 +6,15 @@
 # and never mixed; lift-over is never used. An entry with neither flag only
 # records an assembly some study's authors used.
 #
-# Accessions, sizes and gene counts are from NCBI as listed in PLAN.md §4.1
-# (2026-12-01). `annotation_release` must be the string in the GTF's
-# `#!annotation-source` header. NOT YET VERIFIED against the GTFs: `whale
-# fetch-reference` checks it and refuses a bundle that does not match
-# (Phase 2).
+# `annotation_release` must be the string in the GTF's `#!annotation-source`
+# header: `whale fetch-reference` checks it and refuses a bundle that does not
+# match. Verified 2026-12-01 (Phase 2): both bundles fetched, every file
+# matching NCBI's MD5, both GTFs naming these releases, and gene counts of
+# 39,505 and 35,738. C_virginica-3.0 has 11 sequences (10 chromosomes and the
+# mitochondrion, NC_007175.2); ASM5347728v1 has the 10 chromosomes only, so it
+# has no mitochondrial sequence for reads to map to. The GenBank accession of
+# C_virginica-3.0 is as two of the study papers cite it; it was not checked
+# against NCBI directly.
 version: "0.1.0"
 assemblies:
   - assembly_id: "C_virginica-3.0"

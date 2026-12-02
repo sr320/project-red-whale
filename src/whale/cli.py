@@ -342,6 +342,32 @@ def build_gene_info_cmd(assembly, gtf):
     click.echo(f"Wrote {out}: {len(rows):,} genes")
 
 
+@main.command("build-gene-map")
+@click.option("--source", "source_file", default=None, type=click.Path(exists=True, dir_okay=False),
+              help="A compare_prev.txt.gz already downloaded (default: fetch it from NCBI and check its MD5).")
+def build_gene_map_cmd(source_file):
+    """Write the gene ID map between the lead and the check assembly from NCBI's own comparison
+    of the two annotations (data/reference/gene_map/); commit it."""
+    from whale.gene_map import GeneMapError, build_gene_map
+
+    repo = _repo()
+    try:
+        res = build_gene_map(repo, source_file=Path(source_file) if source_file else None)
+    except GeneMapError as exc:
+        raise click.ClickException(str(exc)) from None
+    except (OSError, HTTPException) as exc:
+        raise click.ClickException(f"could not read from NCBI (retried): {exc}") from None
+    c = res["counts"]
+    click.echo(f"Wrote {res['table'].relative_to(repo)} and {res['summary'].name}")
+    click.echo(f"  {c['one_to_one']:,} genes pair one to one: {c['one_to_one_pct_of_lead']}% of the lead assembly's "
+               f"{c['lead_genes']:,}, {c['one_to_one_pct_of_check']}% of the check assembly's {c['check_genes']:,}")
+    click.echo("  by support: " + ", ".join(f"{k} {v:,}" for k, v in c["one_to_one_by_support"].items()))
+    click.echo(f"  protein-coding on both sides: {c['one_to_one_protein_coding_both']:,} "
+               f"({c['one_to_one_protein_coding_high_support']:,} with high support)")
+    click.echo(f"  GeneIDs present in both annotations but not paired one to one: "
+               f"{c['gene_ids_in_both_but_not_paired_one_to_one']:,} (never pair by GeneID alone)")
+
+
 @main.command("fetch-fastq")
 @click.option("--study", "study_id", default=None, help="Default: the study of the current study branch.")
 @click.option("--manifest", default=None, type=click.Path(exists=True, dir_okay=False),

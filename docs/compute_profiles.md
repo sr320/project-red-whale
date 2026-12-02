@@ -29,13 +29,29 @@ Space on Hyak is limited. Gannet stages the inputs and keeps every output.
 |---|---|
 | 1. `whale mirror-fastq` (raven) | FASTQ on gannet, `raw/<BioProject>/`, before the study is claimed |
 | 2. `whale fetch-fastq` (klone, as a job) | one study's FASTQ copied from gannet to `$WHALE_RAW/<STUDY_ID>/` |
-| 3. the run | work directory and outputs on the lab fileset, `/gscratch/srlab` |
+| 3. the run | work directory on `/gscratch/srlab`; outputs on `/gscratch/scrubbed`, waiting for upload |
 | 4. `whale record-run`, once per assembly | per-sample outputs on gannet, `methylomes/<STUDY_ID>/<ACCESSION>/`; summaries committed |
 | 5. by hand, after checking the upload | the study's FASTQ, work directory and outputs deleted from klone |
 
 Stage one study at a time unless two are small enough to share the space.
-Reference bundles and indexes for both assemblies stay on klone: every study
-reuses them. Check `hyakstorage /gscratch/srlab` before staging a study.
+
+### Where files live on klone
+
+Set 2026-12-01. `config/klone.env.sh` exports these; source it in every job
+script. The `klone` profile uses the same places when it was not sourced.
+
+| What | Where | Why |
+|---|---|---|
+| Reference bundles and their Bismark and Salmon indexes, both assemblies | `/gscratch/srlab/$USER/red-whale/reference` | Used by every study: on the lab fileset, which is not purged |
+| Nextflow work directory, `NXF_TEMP` | `/gscratch/srlab/$USER/red-whale/work`, `.../tmp` | A run dies if its work directory fills or is purged; clear it once the run is recorded |
+| FASTQ staged from gannet | `/gscratch/scrubbed/$USER/red-whale/raw` | Temporary and only read; the copy of record is on gannet |
+| Outputs waiting to go to gannet | `/gscratch/scrubbed/$USER/red-whale/methylomes` | Temporary: `record-run` uploads them, then they are deleted |
+
+Scrubbed deletes files untouched for 21 days, has no backup, and its quota is
+shared by every Hyak user: when it fills, writes fail for everyone. So
+nothing may exist only there for long. Record and upload a run as soon as it
+ends, and check `hyakstorage /gscratch/scrubbed` and `hyakstorage
+/gscratch/srlab` before staging a study.
 
 Before step 5, confirm that `record-run` reported the upload (the study is at
 `summarized` for that assembly) and that the files listed in
@@ -60,7 +76,7 @@ variables instead.
 | `WHALE_WORKDIR` | Nextflow work directory, on fast local disk | `work` (klone: `/gscratch/srlab/$USER/red-whale/work`) |
 | `WHALE_MAX_CPUS`, `WHALE_MAX_MEMORY` | local executor limits (desktop, raven) | 10 / 28 GB; 36 / 180 GB |
 | `WHALE_SLURM_ACCOUNT`, `WHALE_SLURM_QUEUE` | klone: pin every task to one partition | unset: the [partition order](#choosing-a-partition) |
-| `WHALE_APPTAINER_CACHEDIR` | klone | `/gscratch/scrubbed/$USER/whale/apptainer-cache` |
+| `WHALE_APPTAINER_CACHEDIR` | klone (shared with White Whale: the images are the same) | `/gscratch/scrubbed/$USER/whale/apptainer-cache` |
 
 Alternatively symlink `data/raw`, `data/methylomes` and
 each `data/reference/<ACCESSION>` to the machine's drives; `start-study`
@@ -70,7 +86,8 @@ carries those links into each new worktree. Avoid exFAT and paths with spaces.
 
 ```bash
 whale assemblies          # the assemblies every dataset is processed on, lead first
-whale fetch-reference --assembly <ACCESSION>   # once for each; into $WHALE_REFERENCE/<ACCESSION>
+whale fetch-reference --assembly <ACCESSION> --rnaseq   # once for each; into $WHALE_REFERENCE/<ACCESSION>
+whale fetch-reference --assembly <ACCESSION> --check    # any time: files against the recorded checksums
 ```
 
 ## Where FASTQ comes from, and how fast
@@ -195,12 +212,7 @@ fail there; Apptainer is enabled by the profile. Lessons carried from AREE
 
 ```bash
 #SBATCH --account=srlab --partition=cpu-g2-mem2x --cpus-per-task=2 --mem=8G --time=4-00:00:00
-export NXF_HOME=/gscratch/scrubbed/$USER/whale/nxf-home
-export NXF_TEMP=/gscratch/srlab/$USER/whale/tmp
-export WHALE_WORKDIR=/gscratch/srlab/$USER/red-whale/work
-export WHALE_RAW=/gscratch/scrubbed/$USER/whale/raw
-export WHALE_REFERENCE=/gscratch/scrubbed/$USER/whale/reference
-export WHALE_METHYLOMES=/gscratch/scrubbed/$USER/whale/methylomes
+source config/klone.env.sh     # this project's directories on klone; see "Where files live on klone"
 nextflow run workflows/methylation -c config/<STUDY_ID>.config -profile klone
 ```
 
@@ -209,7 +221,7 @@ partition with room, with `--time` sized from the rate above:
 
 ```bash
 #SBATCH --account=srlab --partition=cpu-g2-mem2x --cpus-per-task=2 --mem=8G --time=1-00:00:00
-export WHALE_RAW=/gscratch/scrubbed/$USER/whale/raw
+source config/klone.env.sh
 whale fetch-fastq --mark-staged
 ```
 

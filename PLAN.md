@@ -251,8 +251,12 @@ stages the inputs and keeps every output:
 4. Once the upload is verified, the study's FASTQ, work directory and
    published outputs are deleted from klone before the next study is staged.
 
-Reference bundles and indexes for both assemblies stay on klone, on the lab
-fileset: they are reused by every study.
+**On klone** (set 2026-12-01; `config/klone.env.sh`): files used again and
+again go on the lab fileset, `/gscratch/srlab`: the reference bundles and
+indexes for both assemblies, and the Nextflow work directory. Files on their
+way somewhere else go on `/gscratch/scrubbed`: FASTQ staged from gannet and
+outputs waiting to be uploaded. Scrubbed is purged after 21 days and has no
+backup, so nothing exists only there for long.
 
 **Raven** mirrors FASTQ from NCBI to gannet, which needs a machine with fast
 access to both and little CPU. It runs no alignment.
@@ -350,11 +354,54 @@ matching in `record-run`, and launching with `-resume`.
 | **5. Remaining studies** | PRJNA594029, PRJNA604121, PRJNA488288 on the lead assembly, PRJNA449904 and PRJNA899931, each with its paper replication report where a paper exists; PRJNA1327452 processed or excluded (§8, decision 8) | All studies `summarized` on the lead assembly, or `excluded` with a reason |
 | **6. Expression** | RNA-seq for the three paired studies against the C_virginica-3.0 annotation; the regulation analyses per study, then pooled | Each result names the studies it rests on |
 | **7. Cross-study views** | On the lead assembly: landscape (WGBS), cross-chemistry concordance by gene, paper replication summary | Pages render from committed tables |
-| **8. Second-assembly check** | Every study and its RNA-seq on the 2025 assembly. Per library: mapping rate, coverage and global CpG methylation on each assembly. Per gene, through the ID map: agreement of methylation level, differential results and the Goal 2 relationships | Every lead-assembly result is marked as holding on the 2025 assembly or as assembly-dependent |
+| **8. Second-assembly check** | Every study and its RNA-seq on the 2025 assembly. Per library: mapping rate, coverage and global CpG methylation on each assembly. Per gene, through the ID map: agreement of methylation level, differential results and the Goal 2 relationships | Every lead-assembly result is marked as holding on the 2025 assembly, as assembly-dependent, or as not comparable (its gene is not one-to-one in the map) |
 
 Phases 5 and 6 run together: each paired study's RNA-seq is processed when its
 methylation is. Phase 8 can begin for a study as soon as its lead-assembly run
 is merged; it does not hold up phases 5 to 7.
+
+---
+
+### Phase 2 results (2026-12-01)
+
+- **Bundles.** Both fetched with `whale fetch-reference --rnaseq`, every file
+  matching NCBI's MD5, both GTFs naming the registered annotation release.
+
+  | Assembly | Sequences | Length | Genes | Transcripts in `tx2gene` |
+  |---|---|---|---|---|
+  | `GCF_002022765.2` (lead) | 11 | 684.7 Mb | 39,505 | 67,189 |
+  | `GCF_053477285.1` (check) | 10 | 529.0 Mb | 35,738 | 63,002 |
+
+- **The check assembly has no mitochondrial sequence.** The lead has the ten
+  chromosomes and the mitochondrion (NC_007175.2); the 2025 assembly has the
+  ten chromosomes only. Mitochondrial reads have nowhere to map on it, so
+  mapping rates will differ between assemblies for that reason alone, and
+  the per-library comparison in phase 8 must allow for it.
+- **The lead's 2017 GTF has no `transcript` lines.** `tx2gene` is now read
+  from exon lines as well.
+- **Gene ID map.** Built from NCBI's own comparison of the two annotations
+  (`Annotation_comparison/*_compare_prev.txt.gz` in the 2025 assembly's
+  folder), which pairs genes through alignments between the assemblies. It is
+  committed in `data/reference/gene_map/` with its counts.
+
+  | | Genes | Share of lead | Share of check |
+  |---|---|---|---|
+  | Pair one to one | 22,165 | 56.1% | 62.0% |
+  | of which high support (NCBI: Identical or Similar) | 13,814 | 35.0% | 38.7% |
+  | of which protein-coding on both sides | 19,349 | | |
+  | Lead genes with no partner | 13,617 | 34.5% | |
+  | Check genes with no partner | 10,915 | | 30.5% |
+
+  7,449 lead genes sit where the lead assembly does not align to the 2025
+  one at all, which fits the retained haplotigs of §4.1. And 4,953 GeneIDs
+  appear in both annotations without being a one-to-one pair, so genes are
+  paired by the map, never by GeneID.
+- **What this means for phase 8.** A gene-level second-assembly check can
+  speak for at most 56% of lead genes, and for 35% with high confidence. A
+  lead-assembly result on a gene outside the map cannot be marked as holding
+  or as assembly-dependent: it is "not comparable", a third outcome.
+- **Not done here:** the bundles are on the Mac that ran this phase, not on
+  klone. Fetch both there before phase 3 (`docs/compute_profiles.md`).
 
 ---
 

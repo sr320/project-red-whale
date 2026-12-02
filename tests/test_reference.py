@@ -245,3 +245,28 @@ def test_committed_gene_info_names_every_gene(repo_root):
         pytest.skip("no gene_info table committed yet (Phase 2)")
     for acc in present:
         assert len(read_gene_info(gene_info_path(repo_root, acc))) == expected[acc]
+
+
+def test_tx2gene_reads_transcripts_from_exon_lines(tmp_path):
+    """NCBI's 2017 annotation of the lead assembly has no `transcript` lines."""
+    from whale.reference import build_tx2gene
+    old = tmp_path / "old.gtf"
+    old.write_text(
+        'c1\tGnomon\tgene\t1\t90\t.\t+\t.\tgene_id "LOC1"; db_xref "GeneID:1";\n'
+        'c1\tGnomon\texon\t1\t20\t.\t+\t.\tgene_id "LOC1"; transcript_id "XM_1.1"; db_xref "GeneID:1";\n'
+        'c1\tGnomon\texon\t40\t90\t.\t+\t.\tgene_id "LOC1"; transcript_id "XM_1.1"; db_xref "GeneID:1";\n'
+        'c1\tGnomon\texon\t1\t20\t.\t+\t.\tgene_id "LOC1"; transcript_id "XM_2.1"; db_xref "GeneID:1";\n'
+        'c1\tGnomon\tCDS\t5\t20\t.\t+\t0\tgene_id "LOC1"; transcript_id "XM_9.1"; db_xref "GeneID:1";\n')
+    assert build_tx2gene(old) == [("XM_1.1", "1"), ("XM_2.1", "1")]
+    new = tmp_path / "new.gtf"       # a gene line with an empty transcript_id, and transcript lines
+    new.write_text(
+        'c1\tGnomon\tgene\t1\t90\t.\t+\t.\tgene_id "LOC1"; transcript_id ""; db_xref "GeneID:1";\n'
+        'c1\tGnomon\ttranscript\t1\t90\t.\t+\t.\tgene_id "LOC1"; transcript_id "XM_1.1"; db_xref "GeneID:1";\n'
+        'c1\tGnomon\texon\t1\t20\t.\t+\t.\tgene_id "LOC1"; transcript_id "XM_1.1"; db_xref "GeneID:1";\n')
+    assert build_tx2gene(new) == [("XM_1.1", "1")]
+    bad = tmp_path / "bad.gtf"
+    bad.write_text(
+        'c1\tGnomon\texon\t1\t20\t.\t+\t.\tgene_id "LOC1"; transcript_id "XM_1.1"; db_xref "GeneID:1";\n'
+        'c1\tGnomon\texon\t1\t20\t.\t+\t.\tgene_id "LOC2"; transcript_id "XM_1.1"; db_xref "GeneID:2";\n')
+    with pytest.raises(ReferenceError, match="more than one gene"):
+        build_tx2gene(bad)
