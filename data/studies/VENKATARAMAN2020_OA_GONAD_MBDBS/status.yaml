@@ -3,9 +3,9 @@
 study_id: VENKATARAMAN2020_OA_GONAD_MBDBS
 accession: PRJNA513384
 part: null
-stage: registered
+stage: fastq_staged
 profile: klone
-machine: Chlo
+machine: klone
 claimed_by: Steven Roberts
 claimed_on: '2026-12-01'
 nextflow_run: null
@@ -19,3 +19,7 @@ history:
   date: '2026-12-01'
   machine: Chlo
   note: null
+- stage: fastq_staged
+  date: '2026-12-02'
+  machine: klone
+  note: 20 files, 26.3 GB, MD5 verified
