@@ -3,9 +3,9 @@
 study_id: VENKATARAMAN2024_PCO2_GONAD_WGBS
 accession: PRJNA1089235
 part: null
-stage: claimed
+stage: registered
 profile: klone
-machine: klone
+machine: Hete
 claimed_by: Steven Roberts
 claimed_on: '2026-12-02'
 nextflow_run: null
@@ -15,3 +15,7 @@ history:
   date: '2026-12-02'
   machine: klone
   note: null
+- stage: registered
+  date: '2026-12-02'
+  machine: Hete
+  note: 26 runs, 408.6 GB; design from BioSample exposure and sex
