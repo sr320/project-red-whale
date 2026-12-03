@@ -1,0 +1,135 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: VENKATARAMAN2020_OA_GONAD_MBDBS
+assembly: GCF_002022765.2
+date: '2026-12-02'
+decided_by: STEVEN
+library_type: non_directional
+bismark_mode_args: --non_directional
+trim_args: --clip_r1 10 --clip_r2 10 --three_prime_clip_r1 10 --three_prime_clip_r2 10
+swap_mates: []
+overrides_suggestion:
+- library_type
+- trim_args
+note: Pilot was run with the 10 bp clip already applied; the suggested further clip is not taken. A mild 5' excess
+  of non-CpG methylation remains on both reads (about 5% against 2%), a long slope consistent with chimeric Pico
+  Methyl-Seq reads. --score_min L,0,-1.2 doubled mapping on SRR8413628 but the added alignments carried about 20%
+  CHH, so L,0,-0.6 is kept. SRR8413628 maps at 15% against 32-37% for the other nine.
+suggestion:
+  library_type: non_directional
+  bismark_mode_args: --non_directional
+  trim_args: --clip_r1 20 --clip_r2 6
+  swap_mates: []
+  reasons:
+  - all 10 pilot libraries are non_directional
+  - 'non-CpG methylation is raised at read ends (pilot_mbias.tsv): SRR8413628 read 1 5'' end, 6.71% against 1.91%;
+    SRR8413628 read 2 5'' end, 6.26% against 1.48%; SRR8413662 read 1 5'' end, 5.23% against 1.99%; SRR8413662 read
+    2 5'' end, 5.76% against 1.86%; SRR8414198 read 1 5'' end, 4.65% against 1.73%; SRR8414198 read 2 5'' end, 5.03%
+    against 1.5%; SRR8416104 read 1 5'' end, 4.97% against 1.81%; SRR8416104 read 2 5'' end, 4.92% against 1.55%;
+    SRR8418850 read 1 5'' end, 4.63% against 1.97%; SRR8418850 read 2 5'' end, 4.41% against 1.83%; SRR8419174 read
+    1 5'' end, 5.09% against 1.73%; SRR8419174 read 2 5'' end, 5.06% against 1.48%; SRR8419175 read 1 5'' end, 4.91%
+    against 2.07%; SRR8419175 read 2 5'' end, 5.43% against 1.88%; SRR8419925 read 1 5'' end, 5.22% against 2.21%;
+    SRR8419925 read 2 5'' end, 5.44% against 2.03%; SRR8420412 read 1 5'' end, 5.03% against 2.05%; SRR8420412 read
+    2 5'' end, 4.81% against 1.88%; SRR8420459 read 1 5'' end, 4.45% against 1.94%; SRR8420459 read 2 5'' end, 5.03%
+    against 1.75%'
+pilot_run:
+  pilot_samples:
+  - SRR8413628
+  - SRR8413662
+  - SRR8414198
+  - SRR8416104
+  - SRR8418850
+  - SRR8419174
+  - SRR8419175
+  - SRR8419925
+  - SRR8420412
+  - SRR8420459
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: ''
+  trim_args: --clip_r1 10 --clip_r2 10 --three_prime_clip_r1 10 --three_prime_clip_r2 10
+  chemistry: mbd_bs
+  nextflow_version: 26.04.6
+  run_name: mad_saha
+libraries:
+  SRR8413628:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 8.0%, non_directional 15.3%, pbat 8.2%'
+    - 50.5% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 20 (CHH 6.71% against 1.91%)'
+    - 'read 2 5'' end: clip 6 (CHH 6.26% against 1.48%)'
+  SRR8413662:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 18.3%, non_directional 33.2%, pbat 18.1%'
+    - 49.8% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 6 (CHH 5.23% against 1.99%)'
+    - 'read 2 5'' end: clip 6 (CHH 5.76% against 1.86%)'
+  SRR8414198:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 19.3%, non_directional 36.4%, pbat 19.6%'
+    - 50.3% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 2 (CHH 4.65% against 1.73%)'
+    - 'read 2 5'' end: clip 6 (CHH 5.03% against 1.5%)'
+  SRR8416104:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 20.6%, non_directional 37.4%, pbat 20.2%'
+    - 49.4% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 6 (CHH 4.97% against 1.81%)'
+    - 'read 2 5'' end: clip 6 (CHH 4.92% against 1.55%)'
+  SRR8418850:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 18.9%, non_directional 34.9%, pbat 18.3%'
+    - 49.1% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 2 (CHH 4.63% against 1.97%)'
+    - 'read 2 5'' end: clip 2 (CHH 4.41% against 1.83%)'
+  SRR8419174:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 20.9%, non_directional 37.2%, pbat 19.5%'
+    - 48.0% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 6 (CHH 5.09% against 1.73%)'
+    - 'read 2 5'' end: clip 6 (CHH 5.06% against 1.48%)'
+  SRR8419175:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 18.7%, non_directional 35.0%, pbat 18.3%'
+    - 49.4% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 2 (CHH 4.91% against 2.07%)'
+    - 'read 2 5'' end: clip 6 (CHH 5.43% against 1.88%)'
+  SRR8419925:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 17.1%, non_directional 31.9%, pbat 16.8%'
+    - 49.5% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 2 (CHH 5.22% against 2.21%)'
+    - 'read 2 5'' end: clip 6 (CHH 5.44% against 2.03%)'
+  SRR8420412:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 18.9%, non_directional 33.7%, pbat 17.0%'
+    - 47.1% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 2 (CHH 5.03% against 2.05%)'
+    - 'read 2 5'' end: clip 6 (CHH 4.81% against 1.88%)'
+  SRR8420459:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 19.5%, non_directional 36.8%, pbat 19.3%'
+    - 49.7% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 2 (CHH 4.45% against 1.94%)'
+    - 'read 2 5'' end: clip 6 (CHH 5.03% against 1.75%)'

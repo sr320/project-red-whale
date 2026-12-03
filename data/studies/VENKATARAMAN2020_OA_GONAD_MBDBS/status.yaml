@@ -1,0 +1,56 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: VENKATARAMAN2020_OA_GONAD_MBDBS
+accession: PRJNA513384
+part: null
+stage: summarized
+profile: klone
+machine: klone
+claimed_by: Steven Roberts
+claimed_on: '2026-12-01'
+nextflow_run: distraught_nightingale
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-01'
+  machine: klone
+  note: null
+- stage: registered
+  date: '2026-12-01'
+  machine: Chlo
+  note: null
+- stage: fastq_staged
+  date: '2026-12-02'
+  machine: klone
+  note: 20 files, 26.3 GB, MD5 verified
+- stage: aligned
+  date: '2026-12-02'
+  machine: klone
+  note: 10 libraries aligned; median mapping 34.8%
+- stage: called
+  date: '2026-12-02'
+  machine: klone
+  note: CpG calls for 10 libraries (run condescending_lagrange)
+- stage: qc_passed
+  date: '2026-12-02'
+  machine: klone
+  note: '9 of 10 libraries pass the QC gate; failed: SRR8413628'
+- stage: summarized
+  date: '2026-12-02'
+  machine: klone
+  note: summaries committed; 60 files on gannet
+assemblies:
+  GCF_002022765.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-02'
+    machine: klone
+    nextflow_run: distraught_nightingale
+    note: summaries committed; 60 files on gannet
+  GCF_053477285.1:
+    role: check
+    stage: summarized
+    date: '2026-12-02'
+    machine: klone
+    nextflow_run: spontaneous_ampere
+    note: summaries committed; 60 files on gannet

@@ -1,0 +1,119 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: VENKATARAMAN2020_OA_GONAD_MBDBS
+part: null
+generated_on: '2026-12-02'
+nextflow_run: spontaneous_ampere
+commit: 9b076456c4410b2a279ac4d4a7e44f6a6a0f94cb
+genome_assembly: GCF_053477285.1
+chemistry: mbd_bs
+snp_mask: null
+libraries: 10
+passed: 9
+failed:
+- sample_id: SRR8413628
+  reasons: mapping 16.8% < 20.0%
+qc:
+  mapping_pct:
+    n: 10
+    median: 38.25
+    mean: 36.55
+    min: 16.8
+    max: 41.5
+    sd: 7.24
+  duplication_pct:
+    n: 10
+    median: 4.65
+    mean: 5.48
+    min: 3.04
+    max: 13.51
+    sd: 3.03
+  conversion_pct:
+    n: 10
+    median: 97.69
+    mean: 97.7
+    min: 97.56
+    max: 97.93
+    sd: 0.12
+  cpgs_5x:
+    n: 10
+    median: 842555.5
+    mean: 818034.6
+    min: 558608.0
+    max: 940433.0
+    sd: 117110.75
+  mean_depth:
+    n: 10
+    median: 6.49
+    mean: 7.38
+    min: 4.09
+    max: 12.84
+    sd: 2.64
+cpg_methylation_pct:
+  n: 9
+  median: 74.65
+  mean: 74.66
+  min: 69.96
+  max: 79.91
+  sd: 3.75
+by_factor:
+- factor_id: pco2_uatm
+  column: pco2_uatm
+  reference_level: '400'
+  levels:
+  - level: '400'
+    n: 4
+    median: 73.09
+    mean: 74.01
+    min: 69.96
+    max: 79.91
+    sd: 4.39
+  - level: '2800'
+    n: 5
+    median: 75.42
+    mean: 75.18
+    min: 70.71
+    max: 79.73
+    sd: 3.59
+by_condition:
+- condition: '2800'
+  n: 5
+  median: 75.42
+  mean: 75.18
+  min: 70.71
+  max: 79.73
+  sd: 3.59
+- condition: '400'
+  n: 4
+  median: 73.09
+  mean: 74.01
+  min: 69.96
+  max: 79.91
+  sd: 4.39
+genes:
+  universe: 35738
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 22452
+    meth_pct:
+      n: 22452
+      median: 63.91
+      mean: 52.52
+      min: 0.0
+      max: 93.47
+      sd: 30.46
+    methylated_ge_50pct: 13109
+  promoter:
+    covered_in_all: 3931
+    meth_pct:
+      n: 3931
+      median: 64.03
+      mean: 57.78
+      min: 0.0
+      max: 94.68
+      sd: 23.87
+    methylated_ge_50pct: 2755
+methylomes:
+  files: 60
+  bytes: 241441724
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-red-whale/methylomes/VENKATARAMAN2020_OA_GONAD_MBDBS/GCF_053477285.1/
