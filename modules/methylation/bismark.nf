@@ -86,6 +86,141 @@ process BISMARK_ALIGN {
     """
 }
 
+// Chunked alignment (params.align_chunk_pairs > 0; the klone profile turns it
+// on). One deep library aligned as one task needs hundreds of GB of temporary
+// files and runs longer than klone's 4.5 h checkpoint limit, so it can neither
+// fit a node's local disk nor finish there. Instead each library's trimmed
+// reads are aligned as chunks of that many read pairs, in parallel, and the
+// chunk BAMs are joined afterwards. The approach follows AREE's
+// modules/methylation/bismark_chunked.nf.
+//
+//   COUNT_READ_PAIRS       trimmed read 1 -> number of pairs (or reads)
+//   BISMARK_ALIGN_CHUNK    records [first, last] of each mate -> Bismark -> chunk BAM
+//   MERGE_ALIGN_CHUNKS     samtools cat in chunk order (mates stay adjacent),
+//                          chunk reports summed into one Bismark report, then
+//                          deduplicate_bismark when the chemistry wants it
+//
+// MERGE_ALIGN_CHUNKS emits what BISMARK_ALIGN (+ BISMARK_DEDUPLICATE) would:
+// <S>.bam or <S>.dedup.bam, <S>_PE_report.txt / <S>_SE_report.txt and
+// <S>.dedup.deduplication_report.txt, so everything downstream is unchanged.
+// The merged, not yet deduplicated BAM exists only in its scratch directory.
+
+process COUNT_READ_PAIRS {
+    tag "${sample_id}"
+    label 'process_low'
+    container 'quay.io/biocontainers/bismark:0.24.2--hdfd78af_0'
+
+    input:
+    tuple val(sample_id), path(reads)
+
+    output:
+    tuple val(sample_id), path(reads), stdout, emit: counted
+
+    script:
+    def r1 = reads instanceof List ? reads[0] : reads
+    """
+    gzip -dc ${r1} | awk 'END { printf "%d", NR / 4 }'
+    """
+
+    stub:
+    """
+    printf '25'
+    """
+}
+
+process BISMARK_ALIGN_CHUNK {
+    tag "${asm}:${sample_id}:${chunk_id}"
+    label 'process_high'
+    container 'quay.io/biocontainers/bismark:0.24.2--hdfd78af_0'
+
+    input:
+    tuple val(asm), val(sample_id), val(chunk_id), val(first), val(last), path(reads), path(genome_dir)
+    val align_args
+
+    output:
+    tuple val(asm), val(sample_id), val(chunk_id), path("${sample_id}.${chunk_id}.bam"), path("${sample_id}.${chunk_id}_*_report.txt"), emit: bam
+    path "versions.yml", emit: versions
+
+    script:
+    def paired = reads instanceof List && reads.size() == 2
+    def mates = paired ? reads : [reads].flatten()
+    def per_instance = align_args.contains('--non_directional') ? 5 : 3
+    def multicore = Math.max(1, (task.cpus as int) / per_instance as int)
+    // Records [first, last] (1-based) of each mate file; the mates list pairs
+    // in the same order, so they stay in step. awk stops reading after the
+    // last record, which ends gzip with SIGPIPE: `|| true` keeps that from
+    // failing the task under pipefail. The count check catches a short file.
+    def first_line = ((first as long) - 1) * 4 + 1
+    def last_line  = (last as long) * 4
+    def n          = (last as long) - (first as long) + 1
+    def chunk_files = mates.withIndex().collect { f, i -> "${sample_id}.${chunk_id}_R${i + 1}.fq.gz" }
+    def extract = [mates, chunk_files].transpose().collect { src, dst ->
+        """extract ${src} ${dst}
+    test \$(( \$(gzip -dc ${dst} | wc -l) / 4 )) -eq ${n} || { echo "${dst}: expected ${n} records" >&2; exit 1; }"""
+    }.join('\n    ')
+    def input = paired ? "-1 ${chunk_files[0]} -2 ${chunk_files[1]}" : "${chunk_files[0]}"
+    """
+    extract() {
+        ( gzip -dc "\$1" || true ) | awk -v s=${first_line} -v e=${last_line} 'NR > e { exit } NR >= s' | gzip -1 > "\$2"
+    }
+    ${extract}
+
+    bismark --genome ${genome_dir} --multicore ${multicore} --temp_dir . ${align_args} \\
+        ${input}
+    rm ${chunk_files.join(' ')}
+    mv *_bismark_bt2*.bam ${sample_id}.${chunk_id}.bam
+    for r in *_bismark_bt2*_report.txt; do mv "\$r" "${sample_id}.${chunk_id}_\${r#*_bismark_bt2_}"; done
+    printf 'BISMARK_ALIGN:\\n  bismark: "%s"\\n' "\$(bismark --version | grep -Eo 'v[0-9.]+' | head -1)" > versions.yml
+    """
+
+    stub:
+    def paired = reads instanceof List && reads.size() == 2
+    """
+    touch ${sample_id}.${chunk_id}.bam
+    printf 'Bismark report for: stub (version: v0.24.2)\\nSequence pairs analysed in total:\\t10\\nNumber of paired-end alignments with a unique best hit:\\t5\\nMapping efficiency:\\t50.0%%\\n' > ${sample_id}.${chunk_id}_${paired ? 'PE' : 'SE'}_report.txt
+    printf 'BISMARK_ALIGN:\\n  bismark: "stub"\\n' > versions.yml
+    """
+}
+
+process MERGE_ALIGN_CHUNKS {
+    tag "${asm}:${sample_id}"
+    label 'process_medium'
+    container 'quay.io/biocontainers/bismark:0.24.2--hdfd78af_0'
+    publishDir path: { "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${asm}/qc" }, mode: params.publish_mode, pattern: "*report.txt"
+    publishDir path: { "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${asm}/bam" }, mode: params.publish_mode, pattern: "*.dedup.bam", enabled: params.publish_bams
+
+    input:
+    tuple val(asm), val(sample_id), val(chunk_ids), path(bams), path(reports)
+    val deduplicate
+
+    output:
+    tuple val(asm), val(sample_id), path("${sample_id}*.bam"), emit: bam
+    tuple val(asm), path("*report.txt"), emit: report
+
+    script:
+    // Chunk order comes from the zero-padded chunk ids, not the order the
+    // tasks finished in, so mates and read order are as in the FASTQ.
+    def order = [chunk_ids, bams].transpose().sort { it[0] }.collect { it[1] }.join(' ')
+    def kind = reports.toString().contains('_PE_report.txt') ? 'PE' : 'SE'
+    def sorted_reports = [chunk_ids, [reports].flatten()].transpose().sort { it[0] }.collect { it[1] }.join(' ')
+    def dedup = deduplicate ? """
+    deduplicate_bismark --bam --output_dir . --outfile ${sample_id}.dedup ${sample_id}.bam
+    mv ${sample_id}.dedup*.bam ${sample_id}.dedup.bam
+    rm ${sample_id}.bam""" : ''
+    """
+    sum_bismark_reports.sh ${sample_id} ${sorted_reports} > ${sample_id}_${kind}_report.txt
+    samtools cat -o ${sample_id}.bam ${order}
+    ${dedup}
+    """
+
+    stub:
+    def kind = reports.toString().contains('_PE_report.txt') ? 'PE' : 'SE'
+    """
+    sum_bismark_reports.sh ${sample_id} ${[reports].flatten().join(' ')} > ${sample_id}_${kind}_report.txt
+    ${deduplicate ? "touch ${sample_id}.dedup.bam ${sample_id}.dedup.deduplication_report.txt" : "touch ${sample_id}.bam"}
+    """
+}
+
 process BISMARK_DEDUPLICATE {
     tag "${asm}:${sample_id}"
     label 'process_medium'
