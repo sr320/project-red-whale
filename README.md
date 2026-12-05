@@ -56,16 +56,24 @@ the SNP mask and enrichment workflows take one assembly per run.
 
 ## Status
 
-Phase 0 (scaffold) is in the working tree. No study is registered, no
-reference bundle has been fetched, and nothing has run on real data. Phase 1
-(the registry) is next: repeat the sweep, confirm each study's paper, library
-type and RNA-seq pairing, and write the backlog.
+As of 2026-12-02, phases 0 to 3 are done ([PLAN.md §7](PLAN.md)):
 
-Not yet verified, and flagged where they are written:
+- **Phase 1, registry.** Studies are registered in `registry/studies/`;
+  `mbd_bs` is its own chemistry tier.
+- **Phase 2, references.** Both assembly bundles are verified against NCBI's
+  checksums, and the gene ID map between the two annotations is committed
+  (56% of lead genes pair one to one).
+- **Phase 3, first study.** `VENKATARAMAN2020_OA_GONAD_MBDBS` (PRJNA513384,
+  MBD-BS) ran through the pilot step and the full pipeline on klone. It is
+  `summarized` on both assemblies, and 9 of 10 libraries pass the QC gate on
+  each. Its paper replication report has 27 claims: 2 replicated,
+  1 inconclusive, 18 not testable and 6 pending. The QC gate has thresholds
+  for each chemistry, and the MBD-BS gate is provisional.
 
-- the annotation release strings and the GenBank accession of
-  C_virginica-3.0 in `data/reference/genome_assemblies.yaml` (checked by
-  `whale fetch-reference` in Phase 2).
+Phase 4 is next: run the WGBS study PRJNA1089235 on klone, call SNP mask v1
+for C_virginica-3.0 from it, and apply the mask to PRJNA513384. That unblocks
+`whale differential` and the six pending differential claims.
 
-The data host directory in `data/data_host.yaml` exists on gannet; upload
-from klone and the public URL were checked on 2026-12-01.
+The data host directory in `data/data_host.yaml` is on gannet. Methylomes
+are uploaded there from klone, and one was downloaded back and checked
+against its manifest's SHA-256.

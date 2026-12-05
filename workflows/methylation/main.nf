@@ -2,12 +2,15 @@
 /*
  * Red Whale :: methylation workflow — FASTQ in, per-sample methylome out.
  *
- * Still to come (PLAN.md §5): the C/T SNP mask, chunked alignment for klone,
- * 1 kb tiles and the study report.
+ * Still to come (PLAN.md §5): 1 kb tiles and the study report.
  *
  *   FASTQC -> TRIM_GALORE -> BISMARK_ALIGN -> BISMARK_DEDUPLICATE (not RRBS)
  *     -> BISMARK_METHYLATION_EXTRACTOR -> CPG_SUMMARY -> QC_GATE
  *                                      -> FEATURE_SUMMARY (genes) -> MANIFEST
+ *
+ * With params.align_chunk_pairs > 0 (the klone profile), alignment and
+ * deduplication run as COUNT_READ_PAIRS -> BISMARK_ALIGN_CHUNK (one task per
+ * chunk of that many read pairs) -> MERGE_ALIGN_CHUNKS; see bismark.nf.
  *
  * When a run on a study branch succeeds, it records itself: `whale
  * record-run` commits qc_summary.tsv, run_manifest.json, the methylome
@@ -35,6 +38,9 @@ include { TRIM_GALORE }                   from '../../modules/methylation/trim_g
 include { BISMARK_GENOME_PREPARATION }    from '../../modules/methylation/bismark.nf'
 include { BISMARK_ALIGN }                 from '../../modules/methylation/bismark.nf'
 include { BISMARK_DEDUPLICATE }           from '../../modules/methylation/bismark.nf'
+include { COUNT_READ_PAIRS }              from '../../modules/methylation/bismark.nf'
+include { BISMARK_ALIGN_CHUNK }           from '../../modules/methylation/bismark.nf'
+include { MERGE_ALIGN_CHUNKS }            from '../../modules/methylation/bismark.nf'
 include { BISMARK_METHYLATION_EXTRACTOR } from '../../modules/methylation/bismark.nf'
 include { CPG_SUMMARY }                   from '../../modules/methylation/qc.nf'
 include { QC_GATE }                       from '../../modules/methylation/qc.nf'
@@ -251,27 +257,64 @@ workflow {
     BISMARK_GENOME_PREPARATION(Channel.fromList(assemblies.collect { asm -> tuple(asm, bundles[asm].fasta) }))
     genome_ch = BISMARK_GENOME_PREPARATION.out.genome_dir                  // (asm, genome_dir)
 
-    align_in = TRIM_GALORE.out.reads
-        .map { sample_id, reads -> tuple(sample_id, [reads].flatten()) }
-        .combine(genome_ch)
-        .map { sample_id, reads, asm, genome_dir -> tuple(asm, sample_id, reads, genome_dir) }
-    BISMARK_ALIGN(align_in, [chem.align, params.bismark_align_args].findAll { it }.join(' '))
-
+    def align_args = [chem.align, params.bismark_align_args].findAll { it }.join(' ')
+    def chunk_pairs = (params.align_chunk_pairs ?: 0) as long
     def bam_ch
+    def align_reports
     def dedup_reports
-    if (chem.deduplicate) {
-        BISMARK_DEDUPLICATE(BISMARK_ALIGN.out.bam)
-        bam_ch = BISMARK_DEDUPLICATE.out.bam
-        dedup_reports = BISMARK_DEDUPLICATE.out.report
-    } else {
-        bam_ch = BISMARK_ALIGN.out.bam
+    def align_versions
+    if (chunk_pairs > 0) {
+        // Each library as chunks of chunk_pairs read pairs, then joined (and
+        // deduplicated) per library; outputs as from the unchunked steps.
+        COUNT_READ_PAIRS(TRIM_GALORE.out.reads.map { sample_id, reads -> tuple(sample_id, [reads].flatten()) })
+        chunks_ch = COUNT_READ_PAIRS.out.counted.flatMap { sample_id, reads, n_text ->
+            def n = n_text.trim() as long
+            if (n < 1) error "no reads counted for ${sample_id} after trimming"
+            def n_chunks = ((n + chunk_pairs - 1) / chunk_pairs) as int
+            (0..<n_chunks).collect { i ->
+                tuple(sample_id, n_chunks, String.format('chunk%04d', i + 1), i * chunk_pairs + 1, Math.min((i + 1) * chunk_pairs, n), reads)
+            }
+        }
+        align_in = chunks_ch
+            .combine(genome_ch)
+            .map { sample_id, n_chunks, chunk_id, first, last, reads, asm, genome_dir ->
+                tuple(asm, sample_id, chunk_id, first, last, reads, genome_dir) }
+        n_chunks_ch = chunks_ch.map { sample_id, n_chunks, chunk_id, first, last, reads -> tuple(sample_id, n_chunks) }.unique()
+        BISMARK_ALIGN_CHUNK(align_in, align_args)
+        // Wait for every chunk of a library (per assembly) before joining.
+        merge_in = BISMARK_ALIGN_CHUNK.out.bam
+            .map { asm, sample_id, chunk_id, bam, report -> tuple(sample_id, asm, chunk_id, bam, report) }
+            .combine(n_chunks_ch, by: 0)
+            .map { sample_id, asm, chunk_id, bam, report, n_chunks -> tuple(groupKey([asm, sample_id], n_chunks), chunk_id, bam, report) }
+            .groupTuple()
+            .map { key, chunk_ids, bams, reports -> def k = key.getGroupTarget(); tuple(k[0], k[1], chunk_ids, bams, reports) }
+        MERGE_ALIGN_CHUNKS(merge_in, chem.deduplicate)
+        bam_ch = MERGE_ALIGN_CHUNKS.out.bam
+        align_reports = MERGE_ALIGN_CHUNKS.out.report
         dedup_reports = Channel.empty()
+        align_versions = BISMARK_ALIGN_CHUNK.out.versions
+    } else {
+        align_in = TRIM_GALORE.out.reads
+            .map { sample_id, reads -> tuple(sample_id, [reads].flatten()) }
+            .combine(genome_ch)
+            .map { sample_id, reads, asm, genome_dir -> tuple(asm, sample_id, reads, genome_dir) }
+        BISMARK_ALIGN(align_in, align_args)
+        align_reports = BISMARK_ALIGN.out.report
+        align_versions = BISMARK_ALIGN.out.versions
+        if (chem.deduplicate) {
+            BISMARK_DEDUPLICATE(BISMARK_ALIGN.out.bam)
+            bam_ch = BISMARK_DEDUPLICATE.out.bam
+            dedup_reports = BISMARK_DEDUPLICATE.out.report
+        } else {
+            bam_ch = BISMARK_ALIGN.out.bam
+            dedup_reports = Channel.empty()
+        }
     }
 
     BISMARK_METHYLATION_EXTRACTOR(bam_ch.combine(genome_ch, by: 0))        // (asm, sample, bam, genome_dir)
 
     CPG_SUMMARY(BISMARK_METHYLATION_EXTRACTOR.out.cpg)
-    qc_inputs = BISMARK_ALIGN.out.report
+    qc_inputs = align_reports
         .mix(dedup_reports,
              BISMARK_METHYLATION_EXTRACTOR.out.qc.map { asm, sid, mbias, splitting -> tuple(asm, splitting) },
              CPG_SUMMARY.out.summary)
@@ -285,7 +328,7 @@ workflow {
     FEATURE_SUMMARY(BISMARK_METHYLATION_EXTRACTOR.out.cpg.combine(features_ch, by: 0))
 
     versions_ch = FASTQC.out.versions
-        .mix(TRIM_GALORE.out.versions, BISMARK_ALIGN.out.versions, BISMARK_METHYLATION_EXTRACTOR.out.versions)
+        .mix(TRIM_GALORE.out.versions, align_versions, BISMARK_METHYLATION_EXTRACTOR.out.versions)
         .collect()
 
     def commit = workflow.commitId ?: gitCommit()
@@ -293,7 +336,7 @@ workflow {
         tuple(asm, bundles[asm].fasta, bundles[asm].features, groovy.json.JsonOutput.toJson([
             study_id: params.study_id, part: params.part, chemistry: params.chemistry,
             genome_assembly: asm, assemblies_in_run: assemblies,
-            bismark_align_args: params.bismark_align_args,
+            bismark_align_args: params.bismark_align_args, align_chunk_pairs: chunk_pairs ?: null,
             chemistry_align_args: chem.align,
             extractor_args: params.extractor_args, ignore_r2: params.ignore_r2, trim_args: params.trim_args,
             swap_mates: params.swap_mates,
