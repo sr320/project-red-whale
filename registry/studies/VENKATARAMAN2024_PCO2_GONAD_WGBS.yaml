@@ -38,7 +38,19 @@ paired_rnaseq:
     or sperm sample. The deposit gives the RNA-seq libraries their own BioSamples (none shared with WGBS);
     library names pair them (WGBS 53F, RNA-seq S53F). Pair by library name when the sample sheets are
     built.
-factors: []
+factors:
+- factor_id: exposure
+  factor_original: 'pCO2 treatment, BioSample attribute exposure: deposited as "control" and "exposed" (elevated
+    pCO2, 30 days). The measured pCO2 of each treatment is in the paper, not the deposit.'
+  factor_standardized: ocean_acidification
+  levels: [control, exposed]
+  reference_level: control
+- factor_id: sex
+  factor_original: 'BioSample attribute sex: "female" (gonad) and "male" (sperm per the paper; the deposit says
+    gonad for both). Groups: control 8 F / 4 M, exposed 8 F / 6 M.'
+  factor_standardized: sex
+  levels: [female, male]
+  reference_level: female
 goals:
 - 1
 - 2
