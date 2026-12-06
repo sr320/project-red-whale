@@ -3,12 +3,12 @@
 study_id: VENKATARAMAN2024_PCO2_GONAD_WGBS
 accession: PRJNA1089235
 part: null
-stage: fastq_staged
+stage: summarized
 profile: klone
 machine: klone
 claimed_by: Steven Roberts
 claimed_on: '2026-12-02'
-nextflow_run: null
+nextflow_run: friendly_nobel
 notes: null
 history:
 - stage: claimed
@@ -23,3 +23,27 @@ history:
   date: '2026-12-04'
   machine: klone
   note: 52 files, 615.9 GB, MD5 verified
+- stage: aligned
+  date: '2026-12-06'
+  machine: klone
+  note: 26 libraries aligned; median mapping 57.25%
+- stage: called
+  date: '2026-12-06'
+  machine: klone
+  note: CpG calls for 26 libraries (run friendly_nobel)
+- stage: qc_passed
+  date: '2026-12-06'
+  machine: klone
+  note: 26 of 26 libraries pass the QC gate
+- stage: summarized
+  date: '2026-12-06'
+  machine: klone
+  note: summaries committed; 156 files on gannet
+assemblies:
+  GCF_002022765.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-06'
+    machine: klone
+    nextflow_run: friendly_nobel
+    note: summaries committed; 156 files on gannet
