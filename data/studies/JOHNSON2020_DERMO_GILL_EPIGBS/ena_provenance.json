@@ -1,0 +1,54 @@
+{
+  "study_id": "JOHNSON2020_DERMO_GILL_EPIGBS",
+  "bioproject": "PRJNA604121",
+  "date_generated": "2026-12-07",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA604121&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "infection"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 40,
+    "RNA-Seq": 40
+  },
+  "n_runs": 40,
+  "n_libraries": 40,
+  "n_biosamples": 40,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "HiSeq X Five"
+  ],
+  "group_sizes_runs": {
+    "A": 16,
+    "B": 8,
+    "C": 8,
+    "D": 8
+  },
+  "group_sizes_libraries": {
+    "A": 16,
+    "B": 8,
+    "C": 8,
+    "D": 8
+  },
+  "min_group_libraries": 8,
+  "total_fastq_bytes": 30120298778,
+  "fastq_sources": {
+    "fastq_ftp": 40,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/JOHNSON2020_DERMO_GILL_EPIGBS/samplesheet.tsv": "d2676bd0e53b61e3808f2cf841849e955e7a5c4d7d79650dd64c45e82e866514",
+    "data/studies/JOHNSON2020_DERMO_GILL_EPIGBS/fastq_manifest.tsv": "65739918a9702e7e252d074d17ea890d6e0307531b82998c501039b3557d4bbc"
+  },
+  "runs_not_kept": {
+    "RNA-Seq": 40
+  }
+}
