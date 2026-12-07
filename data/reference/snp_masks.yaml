@@ -1,4 +1,36 @@
-# C/T SNP masks (PLAN.md §6 lesson 5), written by `whale record-mask`.
-# One mask per assembly, each called on that assembly from pooled WGBS
-# libraries and versioned. None yet: Phase 4.
-masks: []
+# C/T SNP masks (PLAN.md §6.1, docs/snp_mask.md), written by `whale record-mask`.
+# Each lists the reference CpGs on a SNP called from pooled WGBS libraries.
+masks:
+- mask_id: GCF_002022765.2.snpmask.v1
+  genome_assembly: GCF_002022765.2
+  recorded_on: '2026-12-06'
+  studies:
+  - VENKATARAMAN2024_PCO2_GONAD_WGBS
+  libraries: 26
+  thresholds:
+    min_alt_reads: 3
+    min_alt_frac: 0.02
+    min_mapq: 40
+    min_baseq: 20
+  tool_versions:
+    biscuit: 1.10.2
+  commit: 62a924be9f4905e560964e2dce08a641f5d97f43
+  counts:
+    snps: 15680550
+    snps_per_kb: 22.9
+    cpgs: 14458703
+    cpgs_masked: 1112553
+    cpgs_masked_frac: 0.076947
+  files:
+  - file: cpg_mask.bed.gz
+    bytes: 10966488
+    sha256: f9a0f03e0cfac5271a84b456e870b049443b14e348cbd24d43bcf0ddace26793
+    url: https://gannet.fish.washington.edu/v1_web/project-red-whale/reference/GCF_002022765.2/snp_mask/GCF_002022765.2.snpmask.v1/cpg_mask.bed.gz
+  - file: snps.tsv.gz
+    bytes: 162017925
+    sha256: 474606f477629254644ff6bf656b2e84c2c01bd1f64efe9d1105c4a51626824c
+    url: https://gannet.fish.washington.edu/v1_web/project-red-whale/reference/GCF_002022765.2/snp_mask/GCF_002022765.2.snpmask.v1/snps.tsv.gz
+  - file: mask_manifest.json
+    bytes: 7378
+    sha256: 04327898308f9dd5b43dfe7579c003f97aaa1f1019c91f9b376fb340e21ecf3c
+    url: https://gannet.fish.washington.edu/v1_web/project-red-whale/reference/GCF_002022765.2/snp_mask/GCF_002022765.2.snpmask.v1/mask_manifest.json
