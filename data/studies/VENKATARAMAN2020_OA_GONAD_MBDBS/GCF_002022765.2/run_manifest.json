@@ -8,6 +8,7 @@
       "GCF_002022765.2"
     ],
     "bismark_align_args": "--score_min L,0,-0.6 --non_directional",
+    "align_chunk_pairs": 10000000,
     "chemistry_align_args": "",
     "extractor_args": "",
     "ignore_r2": 2,
@@ -16,23 +17,27 @@
     "qc_min_mapping": 20.0,
     "qc_min_conversion": 97.5,
     "qc_min_cpgs_5x": 500000,
-    "snp_mask": null,
+    "snp_mask": {
+      "mask_id": "GCF_002022765.2.snpmask.v1",
+      "sha256": "f9a0f03e0cfac5271a84b456e870b049443b14e348cbd24d43bcf0ddace26793",
+      "cpgs_masked": 1112553
+    },
     "deduplicate": true,
     "profile": "klone",
     "nextflow_version": "26.04.6",
-    "run_name": "distraught_nightingale",
-    "commit": "760a729720d5a251c6b9fdbb795b88bb76be83ed",
-    "session": "2d94b153-29d9-4ac3-9215-a16171bcd9f2"
+    "run_name": "golden_snyder",
+    "commit": "b25501d85bfd7008deab253c30d8f2e1199434d5",
+    "session": "8017df0a-3557-4846-95c6-10f6745dde43"
   },
   "tool_versions": {
     "FASTQC": {
       "fastqc": "0.12.1"
     },
-    "BISMARK_ALIGN": {
-      "bismark": "v0.24.2"
-    },
     "TRIM_GALORE": {
       "trim_galore": "0.6.10"
+    },
+    "BISMARK_ALIGN": {
+      "bismark": "v0.24.2"
     },
     "BISMARK_METHYLATION_EXTRACTOR": {
       "bismark": "v0.24.2"
