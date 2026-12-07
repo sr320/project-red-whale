@@ -1,0 +1,17 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: JOHNSON2020_DERMO_GILL_EPIGBS
+accession: PRJNA604121
+part: null
+stage: claimed
+profile: klone
+machine: klone
+claimed_by: STEVEN
+claimed_on: '2026-12-07'
+nextflow_run: null
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-07'
+  machine: klone
+  note: null
