@@ -1,12 +1,15 @@
 # Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
 study_id: VENKATARAMAN2020_OA_GONAD_MBDBS
 part: null
-generated_on: '2026-12-02'
-nextflow_run: distraught_nightingale
-commit: 760a729720d5a251c6b9fdbb795b88bb76be83ed
+generated_on: '2026-12-07'
+nextflow_run: golden_snyder
+commit: b25501d85bfd7008deab253c30d8f2e1199434d5
 genome_assembly: GCF_002022765.2
 chemistry: mbd_bs
-snp_mask: null
+snp_mask:
+  mask_id: GCF_002022765.2.snpmask.v1
+  sha256: f9a0f03e0cfac5271a84b456e870b049443b14e348cbd24d43bcf0ddace26793
+  cpgs_masked: 1112553
 libraries: 10
 passed: 9
 failed:
@@ -36,11 +39,11 @@ qc:
     sd: 0.13
   cpgs_5x:
     n: 10
-    median: 810892.5
-    mean: 784068.0
-    min: 516119.0
-    max: 911268.0
-    sd: 120175.34
+    median: 810913.5
+    mean: 784150.8
+    min: 516388.0
+    max: 911119.0
+    sd: 120054.21
   mean_depth:
     n: 10
     median: 5.77
@@ -93,27 +96,27 @@ genes:
   universe: 39505
   min_cpgs: 5
   gene_body:
-    covered_in_all: 22670
+    covered_in_all: 22110
     meth_pct:
-      n: 22670
-      median: 70.2
-      mean: 56.16
+      n: 22110
+      median: 72.46
+      mean: 58.34
       min: 0.0
       max: 95.89
-      sd: 29.7
-    methylated_ge_50pct: 14463
+      sd: 30.39
+    methylated_ge_50pct: 14345
   promoter:
-    covered_in_all: 2957
+    covered_in_all: 2455
     meth_pct:
-      n: 2957
-      median: 65.77
-      mean: 58.75
+      n: 2455
+      median: 67.51
+      mean: 60.57
       min: 0.0
-      max: 94.08
-      sd: 24.43
-    methylated_ge_50pct: 2130
+      max: 94.69
+      sd: 24.66
+    methylated_ge_50pct: 1814
 methylomes:
   files: 60
-  bytes: 246841904
+  bytes: 246553970
   on_data_host: true
   url: https://gannet.fish.washington.edu/v1_web/project-red-whale/methylomes/VENKATARAMAN2020_OA_GONAD_MBDBS/GCF_002022765.2/
