@@ -3,12 +3,12 @@
 study_id: JOHNSON2020_DERMO_GILL_EPIGBS
 accession: PRJNA604121
 part: null
-stage: fastq_staged
+stage: called
 profile: klone
 machine: klone
 claimed_by: STEVEN
 claimed_on: '2026-12-07'
-nextflow_run: null
+nextflow_run: sharp_turing
 notes: null
 history:
 - stage: claimed
@@ -23,3 +23,19 @@ history:
   date: '2026-12-07'
   machine: klone
   note: 80 files, 30.1 GB, MD5 verified
+- stage: aligned
+  date: '2026-12-07'
+  machine: klone
+  note: 40 libraries aligned; median mapping 97.15%
+- stage: called
+  date: '2026-12-07'
+  machine: klone
+  note: CpG calls for 40 libraries (run sharp_turing)
+assemblies:
+  GCF_002022765.2:
+    role: lead
+    stage: called
+    date: '2026-12-07'
+    machine: klone
+    nextflow_run: sharp_turing
+    note: CpG calls for 40 libraries (run sharp_turing)
