@@ -16,7 +16,7 @@
     "swap_mates": [],
     "qc_min_mapping": 20.0,
     "qc_min_conversion": 98.0,
-    "qc_min_cpgs_5x": 1000000,
+    "qc_min_cpgs_5x": 100000,
     "snp_mask": {
       "mask_id": "GCF_002022765.2.snpmask.v1",
       "sha256": "f9a0f03e0cfac5271a84b456e870b049443b14e348cbd24d43bcf0ddace26793",
@@ -25,8 +25,8 @@
     "deduplicate": false,
     "profile": "klone",
     "nextflow_version": "26.04.6",
-    "run_name": "sharp_turing",
-    "commit": "bf5e3c6c25f5d64cf44de00c8c769d62adca5c77",
+    "run_name": "fabulous_sax",
+    "commit": "4ecaa1ab8d8838127001f467b8542abbdf1ec80d",
     "session": "6fa867a5-cfa7-48b6-b6b6-be766033dee7"
   },
   "tool_versions": {
@@ -36,11 +36,11 @@
     "BISMARK_ALIGN": {
       "bismark": "v0.24.2"
     },
-    "BISMARK_METHYLATION_EXTRACTOR": {
-      "bismark": "v0.24.2"
-    },
     "FASTQC": {
       "fastqc": "0.12.1"
+    },
+    "BISMARK_METHYLATION_EXTRACTOR": {
+      "bismark": "v0.24.2"
     }
   },
   "inputs": {

@@ -2,8 +2,8 @@
 study_id: JOHNSON2020_DERMO_GILL_EPIGBS
 part: null
 generated_on: '2026-12-07'
-nextflow_run: sharp_turing
-commit: bf5e3c6c25f5d64cf44de00c8c769d62adca5c77
+nextflow_run: fabulous_sax
+commit: 4ecaa1ab8d8838127001f467b8542abbdf1ec80d
 genome_assembly: GCF_002022765.2
 chemistry: epigbs
 snp_mask:
@@ -11,88 +11,32 @@ snp_mask:
   sha256: f9a0f03e0cfac5271a84b456e870b049443b14e348cbd24d43bcf0ddace26793
   cpgs_masked: 1112553
 libraries: 40
-passed: 0
+passed: 28
 failed:
 - sample_id: SRR10993892
-  reasons: 66456 CpGs at >=5x < 1000000
+  reasons: 66456 CpGs at >=5x < 100000
 - sample_id: SRR10993893
-  reasons: 16830 CpGs at >=5x < 1000000
-- sample_id: SRR10993894
-  reasons: 322881 CpGs at >=5x < 1000000
-- sample_id: SRR10993895
-  reasons: 216494 CpGs at >=5x < 1000000
-- sample_id: SRR10993896
-  reasons: 152513 CpGs at >=5x < 1000000
-- sample_id: SRR10993897
-  reasons: 389466 CpGs at >=5x < 1000000
-- sample_id: SRR10993898
-  reasons: 147630 CpGs at >=5x < 1000000
+  reasons: 16830 CpGs at >=5x < 100000
 - sample_id: SRR10993899
-  reasons: conversion 81.262% < 98.0%; 362592 CpGs at >=5x < 1000000
-- sample_id: SRR10993900
-  reasons: 350248 CpGs at >=5x < 1000000
-- sample_id: SRR10993901
-  reasons: 444100 CpGs at >=5x < 1000000
+  reasons: conversion 81.262% < 98.0%
 - sample_id: SRR10993902
-  reasons: conversion 93.765% < 98.0%; 355651 CpGs at >=5x < 1000000
-- sample_id: SRR10993903
-  reasons: 301807 CpGs at >=5x < 1000000
-- sample_id: SRR10993904
-  reasons: 443060 CpGs at >=5x < 1000000
+  reasons: conversion 93.765% < 98.0%
 - sample_id: SRR10993905
-  reasons: 45977 CpGs at >=5x < 1000000
+  reasons: 45977 CpGs at >=5x < 100000
 - sample_id: SRR10993906
-  reasons: conversion 95.119% < 98.0%; 207796 CpGs at >=5x < 1000000
-- sample_id: SRR10993907
-  reasons: 139483 CpGs at >=5x < 1000000
+  reasons: conversion 95.119% < 98.0%
 - sample_id: SRR10993908
-  reasons: conversion 97.361% < 98.0%; 43695 CpGs at >=5x < 1000000
+  reasons: conversion 97.361% < 98.0%; 43695 CpGs at >=5x < 100000
 - sample_id: SRR10993909
-  reasons: conversion 94.857% < 98.0%; 512893 CpGs at >=5x < 1000000
-- sample_id: SRR10993910
-  reasons: 415940 CpGs at >=5x < 1000000
+  reasons: conversion 94.857% < 98.0%
 - sample_id: SRR10993911
-  reasons: conversion 10.157% < 98.0%; 892934 CpGs at >=5x < 1000000
+  reasons: conversion 10.157% < 98.0%
 - sample_id: SRR10993912
-  reasons: conversion 93.046% < 98.0%; 202699 CpGs at >=5x < 1000000
-- sample_id: SRR10993913
-  reasons: 171235 CpGs at >=5x < 1000000
+  reasons: conversion 93.046% < 98.0%
 - sample_id: SRR10993914
-  reasons: conversion 96.465% < 98.0%; 421457 CpGs at >=5x < 1000000
-- sample_id: SRR10993915
-  reasons: 520179 CpGs at >=5x < 1000000
-- sample_id: SRR10993916
-  reasons: 330152 CpGs at >=5x < 1000000
-- sample_id: SRR10993917
-  reasons: 405456 CpGs at >=5x < 1000000
+  reasons: conversion 96.465% < 98.0%
 - sample_id: SRR10993918
-  reasons: conversion 81.082% < 98.0%; 451973 CpGs at >=5x < 1000000
-- sample_id: SRR10993919
-  reasons: 367591 CpGs at >=5x < 1000000
-- sample_id: SRR10993920
-  reasons: 433175 CpGs at >=5x < 1000000
-- sample_id: SRR10993921
-  reasons: 354399 CpGs at >=5x < 1000000
-- sample_id: SRR10993922
-  reasons: 221093 CpGs at >=5x < 1000000
-- sample_id: SRR10993923
-  reasons: 340510 CpGs at >=5x < 1000000
-- sample_id: SRR10993924
-  reasons: 333481 CpGs at >=5x < 1000000
-- sample_id: SRR10993925
-  reasons: 487700 CpGs at >=5x < 1000000
-- sample_id: SRR10993926
-  reasons: 243256 CpGs at >=5x < 1000000
-- sample_id: SRR10993927
-  reasons: 194065 CpGs at >=5x < 1000000
-- sample_id: SRR10993928
-  reasons: 232027 CpGs at >=5x < 1000000
-- sample_id: SRR10993929
-  reasons: 182238 CpGs at >=5x < 1000000
-- sample_id: SRR10993930
-  reasons: 396528 CpGs at >=5x < 1000000
-- sample_id: SRR10993931
-  reasons: 352736 CpGs at >=5x < 1000000
+  reasons: conversion 81.082% < 98.0%
 qc:
   mapping_pct:
     n: 40
@@ -123,29 +67,98 @@ qc:
     min: 3.25
     max: 266.12
     sd: 54.14
-cpg_methylation_pct: null
+cpg_methylation_pct:
+  n: 28
+  median: 15.51
+  mean: 15.68
+  min: 13.07
+  max: 20.3
+  sd: 1.94
 by_factor:
 - factor_id: infection
   column: infection
   reference_level: A
   levels:
   - level: A
-    n: 0
+    n: 11
+    median: 16.24
+    mean: 16.06
+    min: 13.23
+    max: 20.3
+    sd: 2.24
   - level: B
-    n: 0
+    n: 5
+    median: 15.3
+    mean: 15.84
+    min: 13.53
+    max: 19.2
+    sd: 2.09
   - level: C
-    n: 0
+    n: 6
+    median: 15.35
+    mean: 15.76
+    min: 14.14
+    max: 19.47
+    sd: 2.01
   - level: D
-    n: 0
+    n: 6
+    median: 15.18
+    mean: 14.76
+    min: 13.07
+    max: 16.07
+    sd: 1.24
 by_condition:
 - condition: A
-  n: 0
+  n: 11
+  median: 16.24
+  mean: 16.06
+  min: 13.23
+  max: 20.3
+  sd: 2.24
 - condition: B
-  n: 0
+  n: 5
+  median: 15.3
+  mean: 15.84
+  min: 13.53
+  max: 19.2
+  sd: 2.09
 - condition: C
-  n: 0
+  n: 6
+  median: 15.35
+  mean: 15.76
+  min: 14.14
+  max: 19.47
+  sd: 2.01
 - condition: D
-  n: 0
+  n: 6
+  median: 15.18
+  mean: 14.76
+  min: 13.07
+  max: 16.07
+  sd: 1.24
+genes:
+  universe: 39505
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 5539
+    meth_pct:
+      n: 5539
+      median: 7.73
+      mean: 20.21
+      min: 0.08
+      max: 94.67
+      sd: 24.56
+    methylated_ge_50pct: 864
+  promoter:
+    covered_in_all: 506
+    meth_pct:
+      n: 506
+      median: 0.28
+      mean: 4.59
+      min: 0.04
+      max: 84.61
+      sd: 13.95
+    methylated_ge_50pct: 19
 methylomes:
   files: 200
   bytes: 266350868

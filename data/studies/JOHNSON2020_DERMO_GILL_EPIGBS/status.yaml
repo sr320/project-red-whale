@@ -3,12 +3,12 @@
 study_id: JOHNSON2020_DERMO_GILL_EPIGBS
 accession: PRJNA604121
 part: null
-stage: called
+stage: summarized
 profile: klone
 machine: klone
 claimed_by: STEVEN
 claimed_on: '2026-12-07'
-nextflow_run: sharp_turing
+nextflow_run: fabulous_sax
 notes: null
 history:
 - stage: claimed
@@ -31,11 +31,21 @@ history:
   date: '2026-12-07'
   machine: klone
   note: CpG calls for 40 libraries (run sharp_turing)
+- stage: qc_passed
+  date: '2026-12-07'
+  machine: klone
+  note: '28 of 40 libraries pass the QC gate; failed: SRR10993892, SRR10993893, SRR10993899,
+    SRR10993902, SRR10993905, SRR10993906, SRR10993908, SRR10993909, SRR10993911,
+    SRR10993912, SRR10993914, SRR10993918'
+- stage: summarized
+  date: '2026-12-07'
+  machine: klone
+  note: summaries committed; 200 files on gannet
 assemblies:
   GCF_002022765.2:
     role: lead
-    stage: called
+    stage: summarized
     date: '2026-12-07'
     machine: klone
-    nextflow_run: sharp_turing
-    note: CpG calls for 40 libraries (run sharp_turing)
+    nextflow_run: fabulous_sax
+    note: summaries committed; 200 files on gannet
