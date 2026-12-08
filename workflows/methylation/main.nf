@@ -56,7 +56,12 @@ def chemistries() {
         pbat : [deduplicate: true,  trim: '',       align: '--pbat'],
         rrbs : [deduplicate: false, trim: '--rrbs', align: ''],
         // epiGBS: AseI/NsiI digest, not MspI, so no --rrbs end-trimming; duplicates kept.
-        epigbs: [deduplicate: false, trim: '', align: ''],
+        // Reduced representation reads only next to the cut sites, so far fewer
+        // CpGs reach 5x than in whole-genome data. PROVISIONAL: set 2026-12-07
+        // after one study (JOHNSON2020_DERMO_GILL_EPIGBS: 17k-893k CpGs at 5x,
+        // median 337k; 28 of 40 libraries pass). Review when a second epiGBS
+        // study has run.
+        epigbs: [deduplicate: false, trim: '', align: '', qc: [min_cpgs_5x: 100000]],
         // MBD-enriched bisulfite: random-sheared after capture, so duplicates are removed.
         // Its QC gate differs from whole-genome data on two thresholds. Only
         // the methylated part of the genome is captured, so far fewer CpGs
