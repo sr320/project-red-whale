@@ -1,0 +1,51 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: JOHNSON2020_DERMO_GILL_EPIGBS
+accession: PRJNA604121
+part: null
+stage: summarized
+profile: klone
+machine: klone
+claimed_by: STEVEN
+claimed_on: '2026-12-07'
+nextflow_run: fabulous_sax
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-07'
+  machine: klone
+  note: null
+- stage: registered
+  date: '2026-12-07'
+  machine: klone
+  note: 40 runs, 30.1 GB; design from BioSample infection (Perkinsus class A-D)
+- stage: fastq_staged
+  date: '2026-12-07'
+  machine: klone
+  note: 80 files, 30.1 GB, MD5 verified
+- stage: aligned
+  date: '2026-12-07'
+  machine: klone
+  note: 40 libraries aligned; median mapping 97.15%
+- stage: called
+  date: '2026-12-07'
+  machine: klone
+  note: CpG calls for 40 libraries (run sharp_turing)
+- stage: qc_passed
+  date: '2026-12-07'
+  machine: klone
+  note: '28 of 40 libraries pass the QC gate; failed: SRR10993892, SRR10993893, SRR10993899,
+    SRR10993902, SRR10993905, SRR10993906, SRR10993908, SRR10993909, SRR10993911,
+    SRR10993912, SRR10993914, SRR10993918'
+- stage: summarized
+  date: '2026-12-07'
+  machine: klone
+  note: summaries committed; 200 files on gannet
+assemblies:
+  GCF_002022765.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-07'
+    machine: klone
+    nextflow_run: fabulous_sax
+    note: summaries committed; 200 files on gannet

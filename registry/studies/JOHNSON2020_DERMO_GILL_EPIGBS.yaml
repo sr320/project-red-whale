@@ -35,7 +35,16 @@ paired_rnaseq:
   bioproject: PRJNA604121
   notes: '40 Tag-seq (3'' RNA-seq, single-end) runs in the same BioProject; all 40 BioSamples are shared
     with the 40 methylation libraries. 3'' tag libraries: quantify with tag_seq = true.'
-factors: []
+factors:
+- factor_id: infection
+  factor_original: 'Perkinsus marinus (dermo) infection intensity, BioSample attribute infection: deposited as classes A-D. They follow the deposited hypnospores_g_1_oyster_wet_tissue by decade: A 22-704 (16 oysters), B 1,209-9,474 (8), C 13,918-89,174 (8), D 123,168-3,049,972 (8) hypnospores per g wet tissue. Natural infection at a common-garden field site, not a challenge; the hypnospore counts are in the sample sheet.'
+  factor_standardized: pathogen
+  levels:
+  - A
+  - B
+  - C
+  - D
+  reference_level: A
 goals:
 - 1
 - 2

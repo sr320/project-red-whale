@@ -1,0 +1,63 @@
+{
+  "params": {
+    "study_id": "JOHNSON2020_DERMO_GILL_EPIGBS",
+    "part": null,
+    "chemistry": "epigbs",
+    "genome_assembly": "GCF_002022765.2",
+    "assemblies_in_run": [
+      "GCF_002022765.2"
+    ],
+    "bismark_align_args": "--score_min L,0,-0.6",
+    "align_chunk_pairs": 10000000,
+    "chemistry_align_args": "",
+    "extractor_args": "",
+    "ignore_r2": 2,
+    "trim_args": "",
+    "swap_mates": [],
+    "qc_min_mapping": 20.0,
+    "qc_min_conversion": 98.0,
+    "qc_min_cpgs_5x": 100000,
+    "snp_mask": {
+      "mask_id": "GCF_002022765.2.snpmask.v1",
+      "sha256": "f9a0f03e0cfac5271a84b456e870b049443b14e348cbd24d43bcf0ddace26793",
+      "cpgs_masked": 1112553
+    },
+    "deduplicate": false,
+    "profile": "klone",
+    "nextflow_version": "26.04.6",
+    "run_name": "fabulous_sax",
+    "commit": "4ecaa1ab8d8838127001f467b8542abbdf1ec80d",
+    "session": "6fa867a5-cfa7-48b6-b6b6-be766033dee7"
+  },
+  "tool_versions": {
+    "TRIM_GALORE": {
+      "trim_galore": "0.6.10"
+    },
+    "BISMARK_ALIGN": {
+      "bismark": "v0.24.2"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "BISMARK_METHYLATION_EXTRACTOR": {
+      "bismark": "v0.24.2"
+    }
+  },
+  "inputs": {
+    "samplesheet": {
+      "name": "samplesheet.tsv",
+      "sha256": "d2676bd0e53b61e3808f2cf841849e955e7a5c4d7d79650dd64c45e82e866514"
+    },
+    "genome_fasta": {
+      "name": "genomic.fna",
+      "sha256": "e820a2b3360d61c6b12dbdf2c679b4e28952525758e25341238c47220b675560"
+    },
+    "features": {
+      "exons.bed": "cebffc4bce0a7295c2950d6db6fa43d56d4c2afadfe361edef3bd5605f5b405a",
+      "genes.bed": "3c260c59bc02d593fe0b668828861dd971b10b9f0d217e4cee430519a2af1e07",
+      "intergenic.bed": "957c0f0c69688052b3ca906d6627179e223d491aa6617f492572da8ea4bae0ca",
+      "introns.bed": "46932a14d0664ce99e6a8a59b00a0f497cddb294c7fd164c3d56c0dcb6394463",
+      "promoters.bed": "d391f8618e835d8b9067945a3df8918f6795ec9c913a2119a3f1885f6b27526c"
+    }
+  }
+}

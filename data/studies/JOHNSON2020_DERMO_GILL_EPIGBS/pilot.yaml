@@ -1,0 +1,46 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: JOHNSON2020_DERMO_GILL_EPIGBS
+assembly: GCF_002022765.2
+date: '2026-12-07'
+decided_by: STEVEN
+library_type: directional
+bismark_mode_args: ''
+trim_args: ''
+swap_mates: []
+overrides_suggestion: []
+note: Pilot on the two deepest libraries (SRR10993920, SRR10993915); the first two in the sheet have 0.1 M and 0.4
+  M reads. Per-position CpG M-bias is jagged, as expected for epiGBS (fixed restriction-site positions), with no
+  trend at either read end, so no clipping.
+suggestion:
+  library_type: directional
+  bismark_mode_args: ''
+  trim_args: ''
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are directional
+pilot_run:
+  pilot_samples:
+  - SRR10993920
+  - SRR10993915
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: ''
+  trim_args: ''
+  chemistry: epigbs
+  nextflow_version: 26.04.6
+  run_name: grave_mestorf
+libraries:
+  SRR10993915:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 97.9%, non_directional 97.9%, pbat 0.2%'
+    - 0.0% of non-directional alignments on complementary strands
+    biased_ends: []
+  SRR10993920:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 97.9%, non_directional 97.9%, pbat 0.4%'
+    - 0.0% of non-directional alignments on complementary strands
+    biased_ends: []
