@@ -152,8 +152,10 @@
 
    The gate's thresholds depend on the chemistry (`qcGate()` in
    `workflows/methylation/main.nf`). `mbd_bs` has its own conversion (97.5%)
-   and CpG (500,000 at >=5x) thresholds, provisional since 2026-12-02: they
-   were set after one study and are to be reviewed when a second has run. A
+   and CpG (500,000 at >=5x) thresholds, provisional since 2026-12-02, and
+   `epigbs` its own CpG threshold (100,000 at >=5x), provisional since
+   2026-12-07: each was set after one study and is to be reviewed when a
+   second has run. A
    `qc_min_*` value in a study config overrides the chemistry's; say why in
    the study's curation notes.
 
