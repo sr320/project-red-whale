@@ -17,13 +17,17 @@
     "qc_min_mapping": 20.0,
     "qc_min_conversion": 98.0,
     "qc_min_cpgs_5x": 1000000,
-    "snp_mask": null,
+    "snp_mask": {
+      "mask_id": "GCF_002022765.2.snpmask.v1",
+      "sha256": "f9a0f03e0cfac5271a84b456e870b049443b14e348cbd24d43bcf0ddace26793",
+      "cpgs_masked": 1112553
+    },
     "deduplicate": true,
     "profile": "klone",
     "nextflow_version": "26.04.6",
-    "run_name": "friendly_nobel",
-    "commit": "d64f9a4d3cecc24def53ff8d19c8dd40aef4eec3",
-    "session": "e3d3fc0c-78d7-4089-baf6-a6252744956f"
+    "run_name": "disturbed_brahmagupta",
+    "commit": "c30a1a7cd05fc93dbea9a99d813a274eecbfa940",
+    "session": "9b097f12-8ff8-4019-b800-22c3417b49e6"
   },
   "tool_versions": {
     "FASTQC": {
@@ -32,11 +36,11 @@
     "BISMARK_ALIGN": {
       "bismark": "v0.24.2"
     },
-    "TRIM_GALORE": {
-      "trim_galore": "0.6.10"
-    },
     "BISMARK_METHYLATION_EXTRACTOR": {
       "bismark": "v0.24.2"
+    },
+    "TRIM_GALORE": {
+      "trim_galore": "0.6.10"
     }
   },
   "inputs": {
