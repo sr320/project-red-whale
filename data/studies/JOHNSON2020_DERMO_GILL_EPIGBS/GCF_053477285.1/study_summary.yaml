@@ -1,0 +1,168 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: JOHNSON2020_DERMO_GILL_EPIGBS
+part: null
+generated_on: '2026-12-10'
+nextflow_run: festering_galileo
+commit: 3f074abdcfb1f6794fb2dd7652b9e0df81da00bc
+genome_assembly: GCF_053477285.1
+chemistry: epigbs
+snp_mask:
+  mask_id: GCF_053477285.1.snpmask.v1
+  sha256: 40ffda8c4652370f3d39ca6414f378ea84ce918f6773ad2864bbdb157acf9574
+  cpgs_masked: 1189143
+libraries: 40
+passed: 27
+failed:
+- sample_id: SRR10993892
+  reasons: 52567 CpGs at >=5x < 100000
+- sample_id: SRR10993893
+  reasons: 13858 CpGs at >=5x < 100000
+- sample_id: SRR10993899
+  reasons: conversion 80.932% < 98.0%
+- sample_id: SRR10993902
+  reasons: conversion 93.643% < 98.0%
+- sample_id: SRR10993905
+  reasons: 37540 CpGs at >=5x < 100000
+- sample_id: SRR10993906
+  reasons: conversion 95.064% < 98.0%
+- sample_id: SRR10993908
+  reasons: conversion 96.521% < 98.0%; 35702 CpGs at >=5x < 100000
+- sample_id: SRR10993909
+  reasons: conversion 94.735% < 98.0%
+- sample_id: SRR10993911
+  reasons: conversion 9.763% < 98.0%
+- sample_id: SRR10993912
+  reasons: conversion 92.872% < 98.0%
+- sample_id: SRR10993913
+  reasons: conversion 97.985% < 98.0%
+- sample_id: SRR10993914
+  reasons: conversion 96.384% < 98.0%
+- sample_id: SRR10993918
+  reasons: conversion 80.706% < 98.0%
+qc:
+  mapping_pct:
+    n: 40
+    median: 78.0
+    mean: 78.04
+    min: 75.8
+    max: 80.9
+    sd: 0.85
+  duplication_pct: null
+  conversion_pct:
+    n: 40
+    median: 99.48
+    mean: 95.57
+    min: 9.76
+    max: 99.65
+    sd: 14.57
+  cpgs_5x:
+    n: 40
+    median: 270554.5
+    mean: 251032.98
+    min: 13858.0
+    max: 733482.0
+    sd: 133298.22
+  mean_depth:
+    n: 40
+    median: 37.83
+    mean: 55.44
+    min: 3.25
+    max: 266.15
+    sd: 54.45
+cpg_methylation_pct:
+  n: 27
+  median: 16.16
+  mean: 16.12
+  min: 13.67
+  max: 19.77
+  sd: 1.69
+by_factor:
+- factor_id: infection
+  column: infection
+  reference_level: A
+  levels:
+  - level: A
+    n: 10
+    median: 16.49
+    mean: 16.22
+    min: 13.94
+    max: 18.78
+    sd: 1.77
+  - level: B
+    n: 5
+    median: 16.13
+    mean: 16.51
+    min: 14.07
+    max: 19.77
+    sd: 2.07
+  - level: C
+    n: 6
+    median: 16.01
+    mean: 16.38
+    min: 14.89
+    max: 19.74
+    sd: 1.82
+  - level: D
+    n: 6
+    median: 15.8
+    mean: 15.38
+    min: 13.67
+    max: 16.68
+    sd: 1.24
+by_condition:
+- condition: A
+  n: 10
+  median: 16.49
+  mean: 16.22
+  min: 13.94
+  max: 18.78
+  sd: 1.77
+- condition: B
+  n: 5
+  median: 16.13
+  mean: 16.51
+  min: 14.07
+  max: 19.77
+  sd: 2.07
+- condition: C
+  n: 6
+  median: 16.01
+  mean: 16.38
+  min: 14.89
+  max: 19.74
+  sd: 1.82
+- condition: D
+  n: 6
+  median: 15.8
+  mean: 15.38
+  min: 13.67
+  max: 16.68
+  sd: 1.24
+genes:
+  universe: 35738
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 5538
+    meth_pct:
+      n: 5538
+      median: 6.63
+      mean: 19.51
+      min: 0.05
+      max: 94.73
+      sd: 24.33
+    methylated_ge_50pct: 843
+  promoter:
+    covered_in_all: 553
+    meth_pct:
+      n: 553
+      median: 0.27
+      mean: 4.36
+      min: 0.05
+      max: 93.11
+      sd: 13.25
+    methylated_ge_50pct: 15
+methylomes:
+  files: 200
+  bytes: 219553433
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-red-whale/methylomes/JOHNSON2020_DERMO_GILL_EPIGBS/GCF_053477285.1/
