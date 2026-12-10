@@ -34,3 +34,36 @@ masks:
     bytes: 7378
     sha256: 04327898308f9dd5b43dfe7579c003f97aaa1f1019c91f9b376fb340e21ecf3c
     url: https://gannet.fish.washington.edu/v1_web/project-red-whale/reference/GCF_002022765.2/snp_mask/GCF_002022765.2.snpmask.v1/mask_manifest.json
+- mask_id: GCF_053477285.1.snpmask.v1
+  genome_assembly: GCF_053477285.1
+  recorded_on: '2026-12-10'
+  studies:
+  - VENKATARAMAN2024_PCO2_GONAD_WGBS
+  libraries: 26
+  thresholds:
+    min_alt_reads: 3
+    min_alt_frac: 0.02
+    min_mapq: 40
+    min_baseq: 20
+  tool_versions:
+    biscuit: 1.10.2
+  commit: 63aada15d07c029343c260b0609d075601d82daa
+  counts:
+    snps: 16945697
+    snps_per_kb: 32.0319
+    cpgs: 11156899
+    cpgs_masked: 1189143
+    cpgs_masked_frac: 0.106584
+  files:
+  - file: cpg_mask.bed.gz
+    bytes: 11810715
+    sha256: 40ffda8c4652370f3d39ca6414f378ea84ce918f6773ad2864bbdb157acf9574
+    url: https://gannet.fish.washington.edu/v1_web/project-red-whale/reference/GCF_053477285.1/snp_mask/GCF_053477285.1.snpmask.v1/cpg_mask.bed.gz
+  - file: snps.tsv.gz
+    bytes: 178627881
+    sha256: 4851879142991b49a1da9daf3c56865da6483984bdb384f8d2910739295c9257
+    url: https://gannet.fish.washington.edu/v1_web/project-red-whale/reference/GCF_053477285.1/snp_mask/GCF_053477285.1.snpmask.v1/snps.tsv.gz
+  - file: mask_manifest.json
+    bytes: 7252
+    sha256: 5d04718ef3d08263976b59e6bdfb622e238a5657a368039a74a7375a168f686f
+    url: https://gannet.fish.washington.edu/v1_web/project-red-whale/reference/GCF_053477285.1/snp_mask/GCF_053477285.1.snpmask.v1/mask_manifest.json
