@@ -9,7 +9,6 @@ bismark_mode_args: --non_directional
 trim_args: --clip_r1 10 --clip_r2 10 --three_prime_clip_r1 10 --three_prime_clip_r2 10
 swap_mates: []
 overrides_suggestion:
-- library_type
 - trim_args
 note: Pilot was run with the 10 bp clip already applied; the suggested further clip is not taken. A mild 5' excess
   of non-CpG methylation remains on both reads (about 5% against 2%), a long slope consistent with chimeric Pico

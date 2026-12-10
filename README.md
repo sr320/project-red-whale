@@ -56,23 +56,35 @@ the SNP mask and enrichment workflows take one assembly per run.
 
 ## Status
 
-As of 2026-12-02, phases 0 to 3 are done ([PLAN.md §7](PLAN.md)):
+As of 2026-12-10, phases 0 to 4 are done and phase 5 has begun
+([PLAN.md §7](PLAN.md)):
 
-- **Phase 1, registry.** Studies are registered in `registry/studies/`;
-  `mbd_bs` is its own chemistry tier.
+- **Phase 1, registry.** Eight studies are registered in `registry/studies/`;
+  `whale backlog` lists them and how far each has got.
 - **Phase 2, references.** Both assembly bundles are verified against NCBI's
   checksums, and the gene ID map between the two annotations is committed
   (56% of lead genes pair one to one).
 - **Phase 3, first study.** `VENKATARAMAN2020_OA_GONAD_MBDBS` (PRJNA513384,
-  MBD-BS) ran through the pilot step and the full pipeline on klone. It is
-  `summarized` on both assemblies, and 9 of 10 libraries pass the QC gate on
-  each. Its paper replication report has 27 claims: 2 replicated,
-  1 inconclusive, 18 not testable and 6 pending. The QC gate has thresholds
-  for each chemistry, and the MBD-BS gate is provisional.
+  MBD-BS) is `summarized` on both assemblies; 9 of 10 libraries pass the QC
+  gate on each. The QC gate has thresholds for each chemistry; the MBD-BS and
+  epiGBS ones are provisional.
+- **Phase 4, WGBS study and masks.** `VENKATARAMAN2024_PCO2_GONAD_WGBS`
+  (PRJNA1089235) is `summarized` on the lead assembly, with 26 of 26
+  libraries passing. SNP mask v1 is called from it for both assemblies
+  (`data/reference/snp_masks.yaml`): 7.7% of CpGs masked on
+  `GCF_002022765.2`, 10.7% on `GCF_053477285.1`. Both Venkataraman studies
+  are re-run on the lead assembly with its mask.
+- **Phase 5, remaining studies.** `JOHNSON2020_DERMO_GILL_EPIGBS`
+  (PRJNA604121) is `summarized` on the lead assembly; 28 of 40 libraries
+  pass.
 
-Phase 4 is next: run the WGBS study PRJNA1089235 on klone, call SNP mask v1
-for C_virginica-3.0 from it, and apply the mask to PRJNA513384. That unblocks
-`whale differential` and the six pending differential claims.
+Still to do:
+
+- **Phase 5:** PRJNA594029, PRJNA488288, PRJNA449904 and PRJNA899931 on the
+  lead assembly; PRJNA1327452 (MethylRAD) processed or excluded.
+- **Phase 8, second-assembly check:** no study has run on `GCF_053477285.1`
+  with its mask. The 2024 WGBS and 2020 Dermo studies have no recorded run on
+  it at all, and the 2020 MBD-BS run on it predates the mask.
 
 The data host directory in `data/data_host.yaml` is on gannet. Methylomes
 are uploaded there from klone, and one was downloaded back and checked
