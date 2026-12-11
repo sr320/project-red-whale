@@ -1,0 +1,136 @@
+{
+  "study_id": "JOHNSON2020_SALINITY_GILL_EPIGBS",
+  "bioproject": "PRJNA488288",
+  "date_generated": "2026-12-11",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA488288&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "site"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 77
+  },
+  "n_runs": 77,
+  "n_libraries": 77,
+  "n_biosamples": 1,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 4000"
+  ],
+  "group_sizes_runs": {
+    "LC": 19,
+    "LF": 20,
+    "SL": 18,
+    "VB": 20
+  },
+  "group_sizes_libraries": {
+    "LC": 19,
+    "LF": 20,
+    "SL": 18,
+    "VB": 20
+  },
+  "min_group_libraries": 18,
+  "total_fastq_bytes": 2475001742,
+  "fastq_sources": {
+    "fastq_ftp": 77,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/JOHNSON2020_SALINITY_GILL_EPIGBS/samplesheet.tsv": "a1e5fb42a62fae89f0db5d92527430277cf89b17a8a79f2ae61351af47848ba1",
+    "data/studies/JOHNSON2020_SALINITY_GILL_EPIGBS/fastq_manifest.tsv": "4c9812691ae5f7bdef88c7bdbfbcff881aeb89cfdce6b0b2717f37650b77f4bb"
+  },
+  "biosamples_with_several_libraries": {
+    "SAMN09929561": 77
+  },
+  "run_labels": {
+    "field": "experiment_title",
+    "pattern": ": (?P<site>[A-Z]+)_(?P<oyster>[0-9]+)$",
+    "labels": {
+      "SRR7767125": ": LF_1",
+      "SRR7767126": ": LF_18",
+      "SRR7767127": ": LC_17",
+      "SRR7767128": ": LC_18",
+      "SRR7767129": ": LC_4",
+      "SRR7767130": ": LC_6",
+      "SRR7767131": ": LC_8",
+      "SRR7767132": ": LC_10",
+      "SRR7767133": ": LC_12",
+      "SRR7767134": ": LC_9",
+      "SRR7767135": ": LC_7",
+      "SRR7767136": ": LC_5",
+      "SRR7767137": ": LC_3",
+      "SRR7767138": ": LC_11",
+      "SRR7767139": ": VB_10",
+      "SRR7767140": ": VB_4",
+      "SRR7767141": ": VB_6",
+      "SRR7767142": ": LF_11",
+      "SRR7767143": ": VB_7",
+      "SRR7767144": ": VB_5",
+      "SRR7767145": ": VB_8",
+      "SRR7767146": ": LF_10",
+      "SRR7767147": ": LF_9",
+      "SRR7767148": ": LF_7",
+      "SRR7767149": ": LF_5",
+      "SRR7767150": ": VB_16",
+      "SRR7767151": ": LF_12",
+      "SRR7767152": ": LF_13",
+      "SRR7767153": ": LF_4",
+      "SRR7767154": ": LF_6",
+      "SRR7767155": ": LF_8",
+      "SRR7767156": ": VB_9",
+      "SRR7767157": ": VB_13",
+      "SRR7767158": ": SL_2",
+      "SRR7767159": ": SL_4",
+      "SRR7767160": ": SL_5",
+      "SRR7767161": ": SL_3",
+      "SRR7767162": ": SL_1",
+      "SRR7767163": ": VB_17",
+      "SRR7767164": ": SL_6",
+      "SRR7767165": ": SL_7",
+      "SRR7767166": ": SL_9",
+      "SRR7767167": ": VB_19",
+      "SRR7767168": ": SL_16",
+      "SRR7767169": ": SL_18",
+      "SRR7767170": ": SL_17",
+      "SRR7767171": ": SL_15",
+      "SRR7767172": ": SL_10",
+      "SRR7767173": ": SL_8",
+      "SRR7767174": ": SL_11",
+      "SRR7767175": ": SL_13",
+      "SRR7767176": ": VB_20",
+      "SRR7767177": ": LF_3",
+      "SRR7767178": ": LC_1",
+      "SRR7767179": ": LF_2",
+      "SRR7767180": ": SL_14",
+      "SRR7767181": ": SL_12",
+      "SRR7767182": ": LC_2",
+      "SRR7767183": ": VB_14",
+      "SRR7767184": ": LF_14",
+      "SRR7767185": ": LF_16",
+      "SRR7767186": ": LC_15",
+      "SRR7767187": ": LF_20",
+      "SRR7767188": ": LF_19",
+      "SRR7767189": ": LF_17",
+      "SRR7767190": ": LF_15",
+      "SRR7767191": ": VB_15",
+      "SRR7767192": ": VB_1",
+      "SRR7767193": ": VB_3",
+      "SRR7767194": ": VB_11",
+      "SRR7767195": ": LC_14",
+      "SRR7767196": ": VB_12",
+      "SRR7767197": ": LC_13",
+      "SRR7767198": ": LC_16",
+      "SRR7767199": ": VB_2",
+      "SRR7767200": ": LC_19",
+      "SRR7767201": ": VB_18"
+    }
+  }
+}
