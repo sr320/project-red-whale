@@ -3,9 +3,9 @@
 study_id: JOHNSON2020_SALINITY_GILL_EPIGBS
 accession: PRJNA488288
 part: null
-stage: claimed
+stage: registered
 profile: klone
-machine: klone
+machine: Hete
 claimed_by: STEVEN
 claimed_on: '2026-12-11'
 nextflow_run: null
@@ -15,3 +15,7 @@ history:
   date: '2026-12-11'
   machine: klone
   note: null
+- stage: registered
+  date: '2026-12-11'
+  machine: Hete
+  note: sample sheet from ENA; site from experiment titles
