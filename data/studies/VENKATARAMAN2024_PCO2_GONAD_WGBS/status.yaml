@@ -47,3 +47,10 @@ assemblies:
     machine: klone
     nextflow_run: friendly_nobel
     note: summaries committed; 156 files on gannet
+  GCF_053477285.1:
+    role: check
+    stage: summarized
+    date: '2026-12-11'
+    machine: klone
+    nextflow_run: curious_lavoisier
+    note: summaries committed; 156 files on gannet

@@ -1,0 +1,152 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: VENKATARAMAN2024_PCO2_GONAD_WGBS
+part: null
+generated_on: '2026-12-11'
+nextflow_run: curious_lavoisier
+commit: 3f074abdcfb1f6794fb2dd7652b9e0df81da00bc
+genome_assembly: GCF_053477285.1
+chemistry: wgbs
+snp_mask:
+  mask_id: GCF_053477285.1.snpmask.v1
+  sha256: 40ffda8c4652370f3d39ca6414f378ea84ce918f6773ad2864bbdb157acf9574
+  cpgs_masked: 1189143
+libraries: 26
+passed: 26
+failed: []
+qc:
+  mapping_pct:
+    n: 26
+    median: 58.2
+    mean: 58.03
+    min: 53.8
+    max: 60.9
+    sd: 1.68
+  duplication_pct:
+    n: 26
+    median: 8.62
+    mean: 8.81
+    min: 7.19
+    max: 10.55
+    sd: 0.99
+  conversion_pct:
+    n: 26
+    median: 99.57
+    mean: 99.56
+    min: 99.46
+    max: 99.6
+    sd: 0.03
+  cpgs_5x:
+    n: 26
+    median: 8447738.5
+    mean: 8430102.62
+    min: 7998553.0
+    max: 9008350.0
+    sd: 199366.47
+  mean_depth:
+    n: 26
+    median: 30.35
+    mean: 31.83
+    min: 19.27
+    max: 55.94
+    sd: 6.81
+cpg_methylation_pct:
+  n: 26
+  median: 12.32
+  mean: 12.71
+  min: 11.6
+  max: 14.4
+  sd: 0.84
+by_factor:
+- factor_id: exposure
+  column: exposure
+  reference_level: control
+  levels:
+  - level: control
+    n: 12
+    median: 12.31
+    mean: 12.64
+    min: 11.6
+    max: 14.08
+    sd: 0.77
+  - level: exposed
+    n: 14
+    median: 12.36
+    mean: 12.78
+    min: 11.69
+    max: 14.4
+    sd: 0.93
+- factor_id: sex
+  column: sex
+  reference_level: female
+  levels:
+  - level: female
+    n: 16
+    median: 12.18
+    mean: 12.1
+    min: 11.6
+    max: 12.54
+    sd: 0.27
+  - level: male
+    n: 10
+    median: 13.65
+    mean: 13.69
+    min: 13.14
+    max: 14.4
+    sd: 0.37
+by_condition:
+- condition: control_female
+  n: 8
+  median: 12.23
+  mean: 12.16
+  min: 11.6
+  max: 12.54
+  sd: 0.28
+- condition: control_male
+  n: 4
+  median: 13.59
+  mean: 13.6
+  min: 13.14
+  max: 14.08
+  sd: 0.38
+- condition: exposed_female
+  n: 8
+  median: 12.11
+  mean: 12.05
+  min: 11.69
+  max: 12.38
+  sd: 0.27
+- condition: exposed_male
+  n: 6
+  median: 13.7
+  mean: 13.75
+  min: 13.29
+  max: 14.4
+  sd: 0.38
+genes:
+  universe: 35738
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 33283
+    meth_pct:
+      n: 33283
+      median: 3.15
+      mean: 19.25
+      min: 0.05
+      max: 95.64
+      sd: 25.78
+    methylated_ge_50pct: 6580
+  promoter:
+    covered_in_all: 29742
+    meth_pct:
+      n: 29742
+      median: 0.54
+      mean: 5.71
+      min: 0.01
+      max: 95.26
+      sd: 13.34
+    methylated_ge_50pct: 835
+methylomes:
+  files: 156
+  bytes: 2201949619
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-red-whale/methylomes/VENKATARAMAN2024_PCO2_GONAD_WGBS/GCF_053477285.1/
