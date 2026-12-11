@@ -49,3 +49,10 @@ assemblies:
     machine: klone
     nextflow_run: fabulous_sax
     note: summaries committed; 200 files on gannet
+  GCF_053477285.1:
+    role: check
+    stage: summarized
+    date: '2026-12-10'
+    machine: klone
+    nextflow_run: festering_galileo
+    note: summaries committed; 200 files on gannet
