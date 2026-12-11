@@ -33,7 +33,19 @@ paired_rnaseq:
   relationship: none
   bioproject: null
   notes: No RNA-seq. The paper's RADseq of the same animals is genotyping, not expression.
-factors: []
+factors:
+- factor_id: site
+  factor_original: 'Collection site (Louisiana estuary), from the deposited experiment titles (e.g. "LF_1"): Lake
+    Calcasieu (LC), Lake Fortuna (LF), Sister Lake (SL), Vermilion Bay (VB). Ten-year mean salinity ranks LC > LF
+    > SL > VB (paper, Fig. 1); the paper contrasts the high-salinity site (LC) with the other three. Oysters
+    collected from natural reefs, so site is also population: salinity is confounded with population and collection date.'
+  factor_standardized: salinity
+  levels:
+  - LC
+  - LF
+  - SL
+  - VB
+  reference_level: LC
 goals:
 - 1
 data_availability:
@@ -46,6 +58,7 @@ quality_flags:
 - no_spike_in
 - shared_biosample
 - sex_unknown
+- confounded_design
 limitations: Reduced representation and very shallow (2.5 GB for 77 libraries). Life stage and sex not
   recorded; sex could not be determined for two sites.
 provenance:
