@@ -1,6 +1,6 @@
 {
  "study_id": "VENKATARAMAN2020_OA_GONAD_MBDBS",
- "generated_on": "2026-12-02",
+ "generated_on": "2026-12-10",
  "sources": [
   {
    "id": "V2020",
@@ -22,19 +22,19 @@
   "The authors note that the gonad samples mixed sexes and maturation stages and contained both gametic and somatic cells, which may confound the treatment effect."
  ],
  "based_on": {
-  "nextflow_run": "distraught_nightingale",
+  "nextflow_run": "golden_snyder",
   "genome_assembly": "GCF_002022765.2",
-  "snp_mask": null,
-  "differential": null,
+  "snp_mask": "GCF_002022765.2.snpmask.v1",
+  "differential": "2026-12-10",
   "samples": 9
  },
  "counts": {
-  "replicated": 2,
-  "partly": 0,
-  "not_replicated": 0,
+  "replicated": 3,
+  "partly": 2,
+  "not_replicated": 3,
   "inconclusive": 1,
   "not_testable": 18,
-  "pending": 6
+  "pending": 0
  },
  "claims": [
   {
@@ -99,10 +99,10 @@
    "statement": "Methylation was found primarily in gene bodies: 79.2% of methylated CpGs (2,521,653) were in genic regions against 3.3% (106,111) in putative promoters. The paper compares where methylated CpGs lie, not mean levels; tested here as gene-body level above promoter level.",
    "kind": "region_contrast",
    "verdict": "replicated",
-   "re_derived": "gene_body 77.77% vs promoter 56.19% (CpG calls pooled over all genes, mean over samples)",
+   "re_derived": "gene_body 79.89% vs promoter 56.00% (CpG calls pooled over all genes, mean over samples)",
    "rule": "direction only",
-   "higher": 77.77,
-   "lower": 56.19
+   "higher": 79.89,
+   "lower": 56.0
   },
   {
    "id": "C07",
@@ -111,10 +111,10 @@
    "statement": "Methylated CpGs were found in 25,496 genes; that is 77.0% of the 33,126 genes with covered CpGs and 65.5% of the 38,929 annotated genes (both percentages derived here from the paper's counts, not printed in it). A gene counts when it holds at least one methylated CpG.",
    "kind": "methylated_fraction",
    "verdict": "inconclusive",
-   "re_derived": "87.2% of 22670 genes have mean gene_body methylation >= 10%, 63.8% >= 50% (9 samples, all samples); paper 77.0%",
+   "re_derived": "88.1% of 22110 genes have mean gene_body methylation >= 10%, 64.9% >= 50% (9 samples, all samples); paper 77.0%",
    "rule": "the paper's definition has no methylation cut-off to compare with",
-   "ge10": 87.24,
-   "ge50": 63.8
+   "ge10": 88.13,
+   "ge50": 64.88
   },
   {
    "id": "C08",
@@ -156,9 +156,9 @@
    "statement": "There was no overall genome-wide increase in methylation under high pCO2; the changes were at individual CpGs, in both directions. The paper reports no test or per-treatment mean.",
    "kind": "group_difference",
    "verdict": "replicated",
-   "re_derived": "pco2_uatm 2800 75.01% vs 400 73.88% (difference -1.13 points, permutation p = 0.688)",
+   "re_derived": "pco2_uatm 2800 75.01% vs 400 73.88% (difference -1.13 points, permutation p = 0.696)",
    "rule": "the paper reports no difference: p >= 0.05 replicated; inconclusive when the group sizes cannot reach p < 0.05",
-   "p": 0.6877
+   "p": 0.6956
   },
   {
    "id": "C12",
@@ -166,9 +166,10 @@
    "where": "Abstract; Results, differential methylation; Figure 3",
    "statement": "598 CpG loci were differentially methylated between control and high pCO2 (at least 50% methylation difference, q < 0.01).",
    "kind": "dm_count",
-   "verdict": "pending",
-   "re_derived": "the shared differential model has not been run for this study",
-   "rule": ""
+   "verdict": "partly",
+   "re_derived": "job main, pco2_uatm2800: gene_body: 76 genes at FDR < 0.05 (lambda 1.033); promoter: 9 genes at FDR < 0.05 (lambda 1.07); paper 598 DMLs",
+   "rule": "units differ (the paper counts DMLs, we count genes), so only presence is compared: both some partly, both none replicated, otherwise not replicated",
+   "value": 85
   },
   {
    "id": "C13",
@@ -176,9 +177,10 @@
    "where": "Results, DML within genes; Figure 5B",
    "statement": "560 DML lay in 481 genes; 48 genes held 2 DML, 16 held 3, 6 held 4 and 1 held 5, the rest one each (410, derived here by subtraction).",
    "kind": "dm_count",
-   "verdict": "pending",
-   "re_derived": "the shared differential model has not been run for this study",
-   "rule": ""
+   "verdict": "partly",
+   "re_derived": "job main, pco2_uatm2800: gene_body: 76 genes at FDR < 0.05 (lambda 1.033); promoter: 9 genes at FDR < 0.05 (lambda 1.07); paper 481 DMGs",
+   "rule": "genes vs genes: within 3x of the paper's count replicated; fewer or more but some: partly; none: not replicated",
+   "value": 85
   },
   {
    "id": "C14",
@@ -186,9 +188,11 @@
    "where": "Results, differential methylation and DML location",
    "statement": "Of the 598 DML, 310 (51.8%) were hypermethylated and 288 (48.2%) hypomethylated in high pCO2: a near-even split with a slight hypermethylated majority.",
    "kind": "dm_direction",
-   "verdict": "pending",
-   "re_derived": "the shared differential model has not been run for this study",
-   "rule": ""
+   "verdict": "replicated",
+   "re_derived": "job main, pco2_uatm2800: 57 higher and 28 lower in 2800 (FDR < 0.05, both regions)",
+   "rule": "majority direction of >= 5 significant genes",
+   "up": 57,
+   "down": 28
   },
   {
    "id": "C15",
@@ -295,9 +299,31 @@
    "where": "Results, last paragraph; Discussion (biomineralization)",
    "statement": "Four biomineralization genes held DML: calmodulin-regulated spectrin-associated protein (three hypomethylated, one hypermethylated), and EF-hand protein with calcium-binding domain, calmodulin-binding transcription activator and calmodulin-lysine N-methyltransferase (one or two hypermethylated DML each).",
    "kind": "dm_genes",
-   "verdict": "pending",
-   "re_derived": "the shared differential model has not been run for this study",
-   "rule": ""
+   "verdict": "not_replicated",
+   "re_derived": "job main, pco2_uatm2800: 0 replicated, 0 partly, 4 not, of 4 tested (0 not found in the annotation, 0 not tested)",
+   "rule": "per gene: FDR < 0.05 in the claimed direction replicated, p < 0.05 partly (both corrected for the number of matching genes and regions); claim: most tested genes replicated, any replicated or partly: partly",
+   "genes": [
+    {
+     "name": "calmodulin-regulated spectrin-associated protein",
+     "status": "not_replicated",
+     "detail": "LOC111125333 (calmodulin-regulated spectrin-associated protein 1-like), gene_body: diff +1.61 points, p 0.246, FDR 0.983; best of 4 tests (2 matching genes), so p and FDR are multiplied by 4 for the verdict"
+    },
+    {
+     "name": "EF-hand protein with calcium-binding domain / EF-hand calcium-binding domain-containing protein",
+     "status": "not_replicated",
+     "detail": "LOC111119770 (EF-hand calcium-binding domain-containing protein 6-like), gene_body: diff +5.03 points, p 0.0457, FDR 0.776; best of 32 tests (16 matching genes), so p and FDR are multiplied by 32 for the verdict"
+    },
+    {
+     "name": "calmodulin-binding transcription activator",
+     "status": "not_replicated",
+     "detail": "LOC111135253 (calmodulin-binding transcription activator 1-like), gene_body: diff +2.35 points, p 0.254, FDR 0.983; best of 2 tests (1 matching genes), so p and FDR are multiplied by 2 for the verdict"
+    },
+    {
+     "name": "calmodulin-lysine N-methyltransferase",
+     "status": "not_replicated",
+     "detail": "LOC111130847 (calmodulin-lysine N-methyltransferase-like), gene_body: diff +2.04 points, p 0.71, FDR 0.988; best of 2 tests (1 matching genes), so p and FDR are multiplied by 2 for the verdict"
+    }
+   ]
   },
   {
    "id": "C25",
@@ -305,9 +331,31 @@
    "where": "Discussion (protein ubiquitination)",
    "statement": "Genes involved in protein ubiquitination, including those for malate dehydrogenase, ubiquitin-protein ligase, RNA polymerase-associated protein and DNA damage-binding protein, were hypermethylated under high pCO2.",
    "kind": "dm_genes",
-   "verdict": "pending",
-   "re_derived": "the shared differential model has not been run for this study",
-   "rule": ""
+   "verdict": "not_replicated",
+   "re_derived": "job main, pco2_uatm2800: 0 replicated, 0 partly, 4 not, of 4 tested (0 not found in the annotation, 0 not tested)",
+   "rule": "per gene: FDR < 0.05 in the claimed direction replicated, p < 0.05 partly (both corrected for the number of matching genes and regions); claim: most tested genes replicated, any replicated or partly: partly",
+   "genes": [
+    {
+     "name": "malate dehydrogenase",
+     "status": "not_replicated",
+     "detail": "LOC111129934 (malate dehydrogenase, cytoplasmic-like), gene_body: diff -1.17 points, p 0.521, FDR 0.983; best of 6 tests (3 matching genes), so p and FDR are multiplied by 6 for the verdict; opposite to the paper's hyper"
+    },
+    {
+     "name": "ubiquitin-protein ligase",
+     "status": "not_replicated",
+     "detail": "LOC111118271 (E3 ubiquitin-protein ligase MIB1-like), promoter: diff +4.87 points, p 0.0405, FDR 0.625; best of 100 tests (50 matching genes), so p and FDR are multiplied by 100 for the verdict"
+    },
+    {
+     "name": "RNA polymerase-associated protein",
+     "status": "not_replicated",
+     "detail": "LOC111111171 (RNA polymerase-associated protein RTF1 homolog), gene_body: diff +1.06 points, p 0.37, FDR 0.983; best of 6 tests (3 matching genes), so p and FDR are multiplied by 6 for the verdict"
+    },
+    {
+     "name": "DNA damage-binding protein",
+     "status": "not_replicated",
+     "detail": "LOC111133797 (DNA damage-binding protein 2-like), gene_body: diff -1.41 points, p 0.336, FDR 0.983; best of 4 tests (2 matching genes), so p and FDR are multiplied by 4 for the verdict; opposite to the paper's hyper"
+    }
+   ]
   },
   {
    "id": "C26",
@@ -315,9 +363,16 @@
    "where": "Discussion (stress response)",
    "statement": "The heat shock protein 75 kDa gene held a hypomethylated DML.",
    "kind": "dm_genes",
-   "verdict": "pending",
-   "re_derived": "the shared differential model has not been run for this study",
-   "rule": ""
+   "verdict": "not_replicated",
+   "re_derived": "job main, pco2_uatm2800: 0 replicated, 0 partly, 1 not, of 1 tested (0 not found in the annotation, 0 not tested)",
+   "rule": "per gene: FDR < 0.05 in the claimed direction replicated, p < 0.05 partly (both corrected for the number of matching genes and regions); claim: most tested genes replicated, any replicated or partly: partly",
+   "genes": [
+    {
+     "name": "heat shock protein 75 kDa",
+     "status": "not_replicated",
+     "detail": "LOC111123621 (heat shock protein 75 kDa, mitochondrial-like), gene_body: diff -0.57 points, p 0.765, FDR 0.993; best of 2 tests (1 matching genes), so p and FDR are multiplied by 2 for the verdict"
+    }
+   ]
   },
   {
    "id": "C27",

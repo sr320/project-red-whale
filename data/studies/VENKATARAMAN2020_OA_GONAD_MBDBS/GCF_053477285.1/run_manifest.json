@@ -8,6 +8,7 @@
       "GCF_053477285.1"
     ],
     "bismark_align_args": "--score_min L,0,-0.6 --non_directional",
+    "align_chunk_pairs": 10000000,
     "chemistry_align_args": "",
     "extractor_args": "",
     "ignore_r2": 2,
@@ -16,13 +17,17 @@
     "qc_min_mapping": 20.0,
     "qc_min_conversion": 97.5,
     "qc_min_cpgs_5x": 500000,
-    "snp_mask": null,
+    "snp_mask": {
+      "mask_id": "GCF_053477285.1.snpmask.v1",
+      "sha256": "40ffda8c4652370f3d39ca6414f378ea84ce918f6773ad2864bbdb157acf9574",
+      "cpgs_masked": 1189143
+    },
     "deduplicate": true,
     "profile": "klone",
     "nextflow_version": "26.04.6",
-    "run_name": "spontaneous_ampere",
-    "commit": "9b076456c4410b2a279ac4d4a7e44f6a6a0f94cb",
-    "session": "2d94b153-29d9-4ac3-9215-a16171bcd9f2"
+    "run_name": "kickass_minsky",
+    "commit": "3f074abdcfb1f6794fb2dd7652b9e0df81da00bc",
+    "session": "20ac8e0e-10e3-450a-9cff-b246f78c95d0"
   },
   "tool_versions": {
     "FASTQC": {
