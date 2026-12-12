@@ -23,3 +23,7 @@ history:
   date: '2026-12-12'
   machine: klone
   note: 6 files, 12.5 GB, MD5 verified
+- stage: fastq_staged
+  date: '2026-12-12'
+  machine: klone
+  note: 6 files, 12.5 GB, MD5 verified
