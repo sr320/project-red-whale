@@ -1,0 +1,52 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: JOHNSON2020_SALINITY_GILL_EPIGBS
+assembly: GCF_002022765.2
+date: '2026-12-11'
+decided_by: STEVEN
+library_type: directional
+bismark_mode_args: ''
+trim_args: --clip_r1 3
+swap_mates: []
+overrides_suggestion:
+- trim_args
+note: Pilot on the two deepest libraries (SRR7767132 LC, SRR7767183 VB; 1.5 M pairs each). Directional, 52% mapping
+  in every mode except PBAT. Read 1 position 2 carries a C in nearly every read at ~97% non-CpG methylation (restriction
+  overhang filled in at end repair) and position 3 is ~80% on little coverage, so clip 3 rather than the suggested
+  2. Read 2 positions 1-4 are 1.5-10% on <1% of coverage; the workflow already ignores its first 2 bases.
+suggestion:
+  library_type: directional
+  bismark_mode_args: ''
+  trim_args: --clip_r1 2
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are directional
+  - 'non-CpG methylation is raised at read ends (pilot_mbias.tsv): SRR7767132 read 1 5'' end, 97.41% against 0.36%;
+    SRR7767183 read 1 5'' end, 97.61% against 0.39%'
+pilot_run:
+  pilot_samples:
+  - SRR7767132
+  - SRR7767183
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: ''
+  trim_args: ''
+  chemistry: epigbs
+  nextflow_version: 26.04.6
+  run_name: elegant_celsius
+libraries:
+  SRR7767132:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 52.0%, non_directional 52.0%, pbat 0.4%'
+    - 0.1% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 2 (CHH 97.41% against 0.36%)'
+  SRR7767183:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 52.0%, non_directional 52.0%, pbat 0.6%'
+    - 0.1% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 2 (CHH 97.61% against 0.39%)'
