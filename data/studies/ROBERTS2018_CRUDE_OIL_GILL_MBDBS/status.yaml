@@ -3,9 +3,9 @@
 study_id: ROBERTS2018_CRUDE_OIL_GILL_MBDBS
 accession: PRJNA449904
 part: null
-stage: registered
+stage: fastq_staged
 profile: klone
-machine: Hete
+machine: klone
 claimed_by: Steven Roberts
 claimed_on: '2026-12-12'
 nextflow_run: null
@@ -19,3 +19,7 @@ history:
   date: '2026-12-12'
   machine: Hete
   note: null
+- stage: fastq_staged
+  date: '2026-12-12'
+  machine: klone
+  note: 6 files, 12.5 GB, MD5 verified
