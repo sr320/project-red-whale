@@ -3,7 +3,7 @@
 study_id: DOWNEYWALL2020_OA_MANTLE_MBDBS
 accession: PRJNA594029
 part: null
-stage: claimed
+stage: registered
 profile: klone
 machine: Hete
 claimed_by: Steven Roberts
@@ -12,6 +12,10 @@ nextflow_run: null
 notes: null
 history:
 - stage: claimed
+  date: '2026-12-12'
+  machine: Hete
+  note: null
+- stage: registered
   date: '2026-12-12'
   machine: Hete
   note: null
