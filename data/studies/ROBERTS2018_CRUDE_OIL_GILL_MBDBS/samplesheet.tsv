@@ -1,0 +1,7 @@
+sample_id	run_accession	fastq_1	fastq_2	library_id	label	sample_accession	sample_alias	condition	isolation_source	isolate	library_strategy	library_layout	instrument_model	read_count
+SRR6995993	SRR6995993	SRR6995993.fastq.gz		SRX3930715	HB16	SAMN08919921	HB16	oil_25_000ppm	oil 25,000ppm	HB16	Bisulfite-Seq	SINGLE	Illumina HiSeq 2500	25752634
+SRR6995994	SRR6995994	SRR6995994.fastq.gz		SRX3930714	HB30	SAMN08919953	HB30	oil_25_000ppm	oil 25,000ppm	HB30	Bisulfite-Seq	SINGLE	Illumina HiSeq 2500	9188940
+SRR6995995	SRR6995995	SRR6995995.fastq.gz		SRX3930713	NB11	SAMN08919772	NB11	unexposed	unexposed	NB11	Bisulfite-Seq	SINGLE	Illumina HiSeq 2500	39780221
+SRR6995996	SRR6995996	SRR6995996.fastq.gz		SRX3930712	HB2	SAMN08919868	HB2	oil_25_000ppm	oil 25,000ppm	HB2	Bisulfite-Seq	SINGLE	Illumina HiSeq 2500	33409414
+SRR6995997	SRR6995997	SRR6995997.fastq.gz		SRX3930711	NB3	SAMN08919461	NB3	unexposed	unexposed	NB3	Bisulfite-Seq	SINGLE	Illumina HiSeq 2500	17327210
+SRR6995998	SRR6995998	SRR6995998.fastq.gz		SRX3930710	NB6	SAMN08919577	NB6	unexposed	unexposed	NB6	Bisulfite-Seq	SINGLE	Illumina HiSeq 2500	24792684

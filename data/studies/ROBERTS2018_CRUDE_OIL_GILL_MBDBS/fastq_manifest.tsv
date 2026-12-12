@@ -1,0 +1,7 @@
+run_accession	mate	file	url	md5	bytes	source
+SRR6995993	1	SRR6995993.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR699/003/SRR6995993/SRR6995993.fastq.gz	477b94a59f291348b644633338689a08	2166262218	fastq_ftp
+SRR6995994	1	SRR6995994.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR699/004/SRR6995994/SRR6995994.fastq.gz	872f8d51dcb2e63b344bc76d68fe6155	647556399	fastq_ftp
+SRR6995995	1	SRR6995995.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR699/005/SRR6995995/SRR6995995.fastq.gz	7a4fb3d5965b872d870c9f029217272f	3306565582	fastq_ftp
+SRR6995996	1	SRR6995996.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR699/006/SRR6995996/SRR6995996.fastq.gz	94ff98441dc7171afd88cc21fc1a73e9	2866403625	fastq_ftp
+SRR6995997	1	SRR6995997.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR699/007/SRR6995997/SRR6995997.fastq.gz	ff646f003da86db82e463dec8964b21d	1416549257	fastq_ftp
+SRR6995998	1	SRR6995998.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR699/008/SRR6995998/SRR6995998.fastq.gz	742cf6f85a964c9270bf970fbffb68ee	2093362003	fastq_ftp
