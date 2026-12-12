@@ -12,7 +12,7 @@ accessions:
   doi: null
   pmid: null
   other: null
-citation: null
+citation: Unpublished. Roberts Lab, University of Washington (2018), NCBI BioProject PRJNA449904
 species: Crassostrea virginica
 population: null
 original_assembly: null
@@ -22,7 +22,7 @@ platform: Illumina HiSeq 2500
 samples:
   n_runs: 6
   n_libraries: 6
-  sample_unit: unknown
+  sample_unit: individual
   pool_size: null
   tissues:
   - gill
@@ -33,7 +33,13 @@ paired_rnaseq:
   relationship: none
   bioproject: null
   notes: No RNA-seq in the BioProject.
-factors: []
+factors:
+- factor_id: oil_exposure
+  factor_original: 'BioSample attribute isolation_source: "oil 25,000ppm" (isolates HB2, HB16, HB30) or
+    "unexposed" (NB3, NB6, NB11). Sample titles say exposed (oil 25,000ppm) or unexposed ctenidia.'
+  factor_standardized: pesticide_or_pollutant
+  levels: ['unexposed', 'oil_25_000ppm']
+  reference_level: unexposed
 goals:
 - 1
 data_availability:
@@ -56,6 +62,10 @@ provenance:
     the deposit''s library_selection says ''5-methylcytidine antibody'', which would be MeDIP. Registered
     as mbd_bs on the titles and the BioProject text: CONFIRM with the lab before the pilot. A web search
     summary of a lab notebook entry lists three oil-exposed and two control oysters, but the deposit has
-    six runs; the page itself could not be read. Life stage and sample unit not stated.'
+    six runs; the page itself could not be read. Life stage and sample unit not stated.
+    Claimed 2026-12-12: the deposit has one BioSample per oyster (isolates HB2, HB16, HB30 exposed; NB3, NB6,
+    NB11 unexposed), 3 per group, so six runs are six oysters. Biomaterial from Jerome La Peyre (Louisiana
+    State University), collected 2014-03-05. Library_selection still says 5-methylcytidine antibody: the
+    pilot will show whether the reads are bisulfite-converted (MBD-BS) or not (MeDIP).'
   source_links:
   - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA449904
