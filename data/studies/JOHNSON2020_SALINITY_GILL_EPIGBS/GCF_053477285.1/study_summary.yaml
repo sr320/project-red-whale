@@ -1,0 +1,206 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: JOHNSON2020_SALINITY_GILL_EPIGBS
+part: null
+generated_on: '2026-12-11'
+nextflow_run: deadly_chandrasekhar
+commit: 7982401c9b71bb8c151466d1a0e023b16c5776ac
+genome_assembly: GCF_053477285.1
+chemistry: epigbs
+snp_mask:
+  mask_id: GCF_053477285.1.snpmask.v1
+  sha256: 40ffda8c4652370f3d39ca6414f378ea84ce918f6773ad2864bbdb157acf9574
+  cpgs_masked: 1189143
+libraries: 77
+passed: 45
+failed:
+- sample_id: SRR7767125
+  reasons: conversion 97.661% < 98.0%; 18633 CpGs at >=5x < 20000
+- sample_id: SRR7767126
+  reasons: 2087 CpGs at >=5x < 20000
+- sample_id: SRR7767128
+  reasons: 6290 CpGs at >=5x < 20000
+- sample_id: SRR7767130
+  reasons: 10286 CpGs at >=5x < 20000
+- sample_id: SRR7767133
+  reasons: 1004 CpGs at >=5x < 20000
+- sample_id: SRR7767134
+  reasons: 13424 CpGs at >=5x < 20000
+- sample_id: SRR7767135
+  reasons: 13984 CpGs at >=5x < 20000
+- sample_id: SRR7767136
+  reasons: 2276 CpGs at >=5x < 20000
+- sample_id: SRR7767137
+  reasons: 12306 CpGs at >=5x < 20000
+- sample_id: SRR7767142
+  reasons: 5478 CpGs at >=5x < 20000
+- sample_id: SRR7767147
+  reasons: 11380 CpGs at >=5x < 20000
+- sample_id: SRR7767148
+  reasons: 3723 CpGs at >=5x < 20000
+- sample_id: SRR7767152
+  reasons: 18949 CpGs at >=5x < 20000
+- sample_id: SRR7767153
+  reasons: 4397 CpGs at >=5x < 20000
+- sample_id: SRR7767155
+  reasons: 1280 CpGs at >=5x < 20000
+- sample_id: SRR7767158
+  reasons: 1850 CpGs at >=5x < 20000
+- sample_id: SRR7767159
+  reasons: 1903 CpGs at >=5x < 20000
+- sample_id: SRR7767160
+  reasons: 3888 CpGs at >=5x < 20000
+- sample_id: SRR7767162
+  reasons: 18479 CpGs at >=5x < 20000
+- sample_id: SRR7767166
+  reasons: 10889 CpGs at >=5x < 20000
+- sample_id: SRR7767168
+  reasons: 6480 CpGs at >=5x < 20000
+- sample_id: SRR7767169
+  reasons: 19778 CpGs at >=5x < 20000
+- sample_id: SRR7767170
+  reasons: 742 CpGs at >=5x < 20000
+- sample_id: SRR7767172
+  reasons: 1840 CpGs at >=5x < 20000
+- sample_id: SRR7767173
+  reasons: 6904 CpGs at >=5x < 20000
+- sample_id: SRR7767179
+  reasons: 1026 CpGs at >=5x < 20000
+- sample_id: SRR7767182
+  reasons: 10199 CpGs at >=5x < 20000
+- sample_id: SRR7767189
+  reasons: 5134 CpGs at >=5x < 20000
+- sample_id: SRR7767192
+  reasons: 13170 CpGs at >=5x < 20000
+- sample_id: SRR7767194
+  reasons: 9315 CpGs at >=5x < 20000
+- sample_id: SRR7767197
+  reasons: 5430 CpGs at >=5x < 20000
+- sample_id: SRR7767200
+  reasons: 16109 CpGs at >=5x < 20000
+qc:
+  mapping_pct:
+    n: 77
+    median: 44.3
+    mean: 43.6
+    min: 34.1
+    max: 47.6
+    sd: 2.19
+  duplication_pct: null
+  conversion_pct:
+    n: 77
+    median: 99.52
+    mean: 99.49
+    min: 97.66
+    max: 99.61
+    sd: 0.22
+  cpgs_5x:
+    n: 77
+    median: 24975.0
+    mean: 25403.58
+    min: 742.0
+    max: 66466.0
+    sd: 17851.67
+  mean_depth:
+    n: 77
+    median: 4.61
+    mean: 4.88
+    min: 1.71
+    max: 11.37
+    sd: 2.43
+cpg_methylation_pct:
+  n: 45
+  median: 14.34
+  mean: 14.47
+  min: 12.75
+  max: 17.71
+  sd: 1.18
+by_factor:
+- factor_id: site
+  column: site
+  reference_level: LC
+  levels:
+  - level: LC
+    n: 9
+    median: 13.79
+    mean: 14.12
+    min: 12.92
+    max: 16.17
+    sd: 1.12
+  - level: LF
+    n: 10
+    median: 13.67
+    mean: 13.71
+    min: 12.75
+    max: 14.45
+    sd: 0.6
+  - level: SL
+    n: 8
+    median: 15.06
+    mean: 15.16
+    min: 13.31
+    max: 17.54
+    sd: 1.55
+  - level: VB
+    n: 18
+    median: 14.51
+    mean: 14.76
+    min: 13.41
+    max: 17.71
+    sd: 1.04
+by_condition:
+- condition: LC
+  n: 9
+  median: 13.79
+  mean: 14.12
+  min: 12.92
+  max: 16.17
+  sd: 1.12
+- condition: LF
+  n: 10
+  median: 13.67
+  mean: 13.71
+  min: 12.75
+  max: 14.45
+  sd: 0.6
+- condition: SL
+  n: 8
+  median: 15.06
+  mean: 15.16
+  min: 13.31
+  max: 17.54
+  sd: 1.55
+- condition: VB
+  n: 18
+  median: 14.51
+  mean: 14.76
+  min: 13.41
+  max: 17.71
+  sd: 1.04
+genes:
+  universe: 35738
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 547
+    meth_pct:
+      n: 547
+      median: 7.77
+      mean: 20.77
+      min: 0.07
+      max: 92.14
+      sd: 24.64
+    methylated_ge_50pct: 95
+  promoter:
+    covered_in_all: 19
+    meth_pct:
+      n: 19
+      median: 0.32
+      mean: 6.76
+      min: 0.11
+      max: 92.19
+      sd: 21.59
+    methylated_ge_50pct: 1
+methylomes:
+  files: 385
+  bytes: 84845771
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-red-whale/methylomes/JOHNSON2020_SALINITY_GILL_EPIGBS/GCF_053477285.1/
