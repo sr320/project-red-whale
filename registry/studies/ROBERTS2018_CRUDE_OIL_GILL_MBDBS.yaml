@@ -52,7 +52,7 @@ quality_flags:
 - no_spike_in
 - unpublished
 - low_replication
-limitations: Unpublished, single-end, six libraries, library type not certain.
+limitations: Unpublished, single-end, six libraries; a large unconverted read fraction in every library; HB30 very low depth.
 provenance:
   registered_by: Phase 1 sweep (Claude, for S. Roberts)
   date_registered: '2026-12-01'
@@ -66,6 +66,16 @@ provenance:
     Claimed 2026-12-12: the deposit has one BioSample per oyster (isolates HB2, HB16, HB30 exposed; NB3, NB6,
     NB11 unexposed), 3 per group, so six runs are six oysters. Biomaterial from Jerome La Peyre (Louisiana
     State University), collected 2014-03-05. Library_selection still says 5-methylcytidine antibody: the
-    pilot will show whether the reads are bisulfite-converted (MBD-BS) or not (MeDIP).'
+    pilot will show whether the reads are bisulfite-converted (MBD-BS) or not (MeDIP).
+    2026-12-12, from the lab notebook (Tumbling Oysters post 91, S. Roberts; companion repo
+    sr320/project-gulf): the reads are MBD-BS (bisulfite-converted after MBD enrichment), so the
+    library_selection term in the deposit is wrong. Single-end 101 bp, HiSeq 2500. The strand pattern looked
+    like a post-bisulfite adapter tagging kit rather than fully non-directional; that analysis aligned with
+    --non_directional. A large unconverted read population (first-pass CHH 22-73%) was removed with
+    filter_non_conversion (19-53% of reads per library); conversion after filtering 97.8-99.0%. HB30 had
+    0.19 M final reads and was dropped there. No oil effect was detected with 3 control vs 2 oil oysters.
+    Oil type, dispersant, exposure duration, life stage and sex are not recorded in the post.'
   source_links:
   - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA449904
+  - https://sr320.github.io/tumbling-oysters/posts/91-gulf-oil-methylation/index.html
+  - https://github.com/sr320/project-gulf
