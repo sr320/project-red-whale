@@ -78,7 +78,15 @@ provenance:
     BioProject PRJNA594029 stated in the paper. Sex not stated.
     Checked against the article PDF (supplied by S. Roberts, 2026-12-12): all of the above confirmed
     verbatim. The PDF does not include the supplementary tables (1.1 seawater chemistry, 3.1-3.2 per-sample
-    coverage); Table 3.2 would identify the removed oyster.'
+    coverage); Table 3.2 would identify the removed oyster.
+    Supplementary Data Sheet 1 (supplied by S. Roberts, 2026-12-12): Table S1.1 water chemistry, control vs
+    high OA, day 9 pH(total) 7.99 vs 7.31, pCO2 546.0 vs 2,705.7 uatm, calcite saturation 2.82 vs 0.74; day 80
+    pH(total) 8.00 vs 7.27, pCO2 579.1 vs 2,728.6 uatm, calcite saturation 3.00 vs 0.91; 17-18.4 C, salinity
+    about 30-31. Method S3: Trim Galore clipping 10 bp from both 5-prime and 3-prime ends of both reads,
+    Bismark --non_directional, --score_min L,0,-0.8, deduplicated; consistent with a Zymo Pico-type
+    non-directional library. Table S3.1: 1,409.8 M reads, 37.6-71.6 M per sample, 39.4-46.0% mapped. The
+    supplement gives totals only, not per-sample rows, so it does not say which oyster was removed; the
+    removed library is not in the deposit (23 runs).'
   source_links:
   - https://doi.org/10.3389/fmars.2020.566419
   - https://doi.org/10.5061/dryad.8cz8w9gnk
