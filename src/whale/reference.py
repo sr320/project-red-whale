@@ -351,25 +351,39 @@ def build_tx2gene(gtf: Path) -> list[tuple[str, str]]:
 GENE_INFO_COLUMNS = ["gene_id", "symbol", "description", "biotype", "chrom", "start", "end", "strand"]
 
 
+_VARIANT_RE = re.compile(r",? (?:transcript variant|isoform) X?\d+$")
+
+
 def build_gene_info(gtf: Path) -> list[dict]:
     """One row per GTF `gene`, keyed like features/genes.bed (NCBI GeneID): symbol,
-    description and biotype for people reading gene tables. Positions are 0-based."""
-    rows, seen = [], set()
+    description and biotype for people reading gene tables. Positions are 0-based.
+
+    A gene line without a `description` (the 2017 C_virginica-3.0 GTF has none) takes the
+    `product` of the gene's first transcript line that has one, without its
+    "transcript variant" or "isoform" suffix."""
+    rows, by_gene, products = [], {}, {}
     with open(gtf) as fh:
         for line in fh:
             if line.startswith("#"):
                 continue
             f = line.rstrip("\n").split("\t")
-            if len(f) < 9 or f[2] != "gene":
+            if len(f) < 9:
                 continue
             a = _attrs(f[8])
             gene = a.get("GeneID") or a.get("gene_id", "")
-            if gene in seen:
+            if f[2] != "gene":
+                if a.get("product") and gene not in products:
+                    products[gene] = _VARIANT_RE.sub("", a["product"])
                 continue
-            seen.add(gene)
-            rows.append({"gene_id": gene, "symbol": a.get("gene") or a.get("gene_id", ""),
-                         "description": a.get("description", ""), "biotype": a.get("gene_biotype", ""),
-                         "chrom": f[0], "start": int(f[3]) - 1, "end": int(f[4]), "strand": f[6]})
+            if gene in by_gene:
+                continue
+            by_gene[gene] = {"gene_id": gene, "symbol": a.get("gene") or a.get("gene_id", ""),
+                             "description": a.get("description", ""), "biotype": a.get("gene_biotype", ""),
+                             "chrom": f[0], "start": int(f[3]) - 1, "end": int(f[4]), "strand": f[6]}
+            rows.append(by_gene[gene])
+    for r in rows:
+        if not r["description"]:
+            r["description"] = products.get(r["gene_id"], "")
     return rows
 
 

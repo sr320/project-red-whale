@@ -43,11 +43,15 @@ def build_record(pilot: dict, *, library_type: str | None = None, trim_args: str
     mode_args = LIBRARY_TYPES[library_type] if library_type is not None else s["bismark_mode_args"]
     if library_type == "pbat" and params.get("chemistry") == "pbat":
         mode_args = ""          # the chemistry preset adds --pbat
-    chosen_trim = trim_args if trim_args is not None else " ".join(
-        x for x in (params.get("trim_args"), s.get("trim_args")) if x)
-    chosen_swap = sorted(swap_mates if swap_mates is not None else s.get("swap_mates") or [])
-    overridden = [k for k, given in (("library_type", library_type), ("trim_args", trim_args),
-                                     ("swap_mates", swap_mates)) if given is not None]
+    default_trim = " ".join(x for x in (params.get("trim_args"), s.get("trim_args")) if x)
+    default_swap = sorted(s.get("swap_mates") or [])
+    chosen_trim = trim_args if trim_args is not None else default_trim
+    chosen_swap = sorted(swap_mates) if swap_mates is not None else default_swap
+    # An override is a choice that differs from the suggestion, not an option that was merely passed.
+    overridden = [k for k, differs in (
+        ("library_type", library_type is not None and library_type != s.get("library_type")),
+        ("trim_args", chosen_trim.split() != default_trim.split()),
+        ("swap_mates", chosen_swap != default_swap)) if differs]
     libraries = {
         sid: {"library_type": lib["library_type"], "evidence": lib["evidence"],
               "biased_ends": [f"read {e['read']} {e['end']} end: clip {e['clip']} "

@@ -222,10 +222,17 @@ def test_gene_info(tmp_path):
         'c1\tGnomon\tgene\t11\t50\t.\t-\t.\tgene_id "LOC1"; db_xref "GeneID:1"; description "heat shock protein 70"; '
         'gene "LOC1"; gene_biotype "protein_coding";\n'
         'c1\tGnomon\texon\t11\t20\t.\t-\t.\tgene_id "LOC1"; transcript_id "XM_1"; db_xref "GeneID:1";\n'
-        'c2\tGnomon\tgene\t1\t9\t.\t+\t.\tgene_id "trnaa"; db_xref "GeneID:2"; gene_biotype "tRNA";\n')
+        'c2\tGnomon\tgene\t1\t9\t.\t+\t.\tgene_id "trnaa"; db_xref "GeneID:2"; gene_biotype "tRNA";\n'
+        # no description on the gene line (C_virginica-3.0): the first transcript product is used
+        'c2\tGnomon\tgene\t21\t90\t.\t+\t.\tgene_id "LOC3"; db_xref "GeneID:3"; gene "LOC3";\n'
+        'c2\tGnomon\texon\t21\t30\t.\t+\t.\tgene_id "LOC3"; transcript_id "XM_3"; db_xref "GeneID:3"; '
+        'product "putative malate dehydrogenase 1B, transcript variant X2";\n'
+        'c2\tGnomon\tCDS\t21\t30\t.\t+\t.\tgene_id "LOC3"; transcript_id "XM_3"; db_xref "GeneID:3"; '
+        'product "putative malate dehydrogenase 1B isoform X2";\n')
     rows = build_gene_info(gtf)
     assert [(r["gene_id"], r["symbol"], r["description"], r["start"], r["strand"]) for r in rows] == [
-        ("1", "LOC1", "heat shock protein 70", 10, "-"), ("2", "trnaa", "", 0, "+")]
+        ("1", "LOC1", "heat shock protein 70", 10, "-"), ("2", "trnaa", "", 0, "+"),
+        ("3", "LOC3", "putative malate dehydrogenase 1B", 20, "+")]
     out = tmp_path / "info.tsv.gz"
     write_gene_info(rows, out)
     first = out.read_bytes()

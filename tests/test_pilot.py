@@ -153,4 +153,11 @@ def test_record_pilot_overrides_and_refuses_no_suggestion(tmp_path):
         build_record(pilot, decided_by="T")
     rec = build_record(pilot, decided_by="T", library_type="non_directional", trim_args="", swap_mates=[])
     assert rec["bismark_mode_args"] == "--non_directional"
-    assert rec["overrides_suggestion"] == ["library_type", "trim_args", "swap_mates"]
+    # only the library type differs from the (absent) suggestion; "" and [] are what it suggested
+    assert rec["overrides_suggestion"] == ["library_type"]
+    (tmp_path / "agreed").mkdir()
+    agreed = run(tmp_path / "agreed", {"A": "non_directional"}, r2_head=30.0)[0]
+    same = build_record(agreed, decided_by="T", library_type="non_directional", trim_args="--clip_r2 12", swap_mates=[])
+    assert same["overrides_suggestion"] == []
+    other = build_record(agreed, decided_by="T", library_type="non_directional", trim_args="", swap_mates=["A"])
+    assert other["overrides_suggestion"] == ["trim_args", "swap_mates"]
