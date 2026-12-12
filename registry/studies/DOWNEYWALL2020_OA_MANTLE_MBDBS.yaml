@@ -75,7 +75,10 @@ provenance:
     and 80, control and high OA only, 6 per group; one control day-9 oyster removed for poor depth and
     duplication, leaving 23 (the deposit has 23, 5 in 500 uatm day 80 and 6 in each other group, so the
     deposit disagrees with the paper on which group lost one). RNA-seq from the same mantle tissue.
-    BioProject PRJNA594029 stated in the paper. Sex not stated.'
+    BioProject PRJNA594029 stated in the paper. Sex not stated.
+    Checked against the article PDF (supplied by S. Roberts, 2026-12-12): all of the above confirmed
+    verbatim. The PDF does not include the supplementary tables (1.1 seawater chemistry, 3.1-3.2 per-sample
+    coverage); Table 3.2 would identify the removed oyster.'
   source_links:
   - https://doi.org/10.3389/fmars.2020.566419
   - https://doi.org/10.5061/dryad.8cz8w9gnk
