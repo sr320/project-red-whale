@@ -362,6 +362,26 @@ is merged; it does not hold up phases 5 to 7.
 
 ---
 
+### Phase 8 results, methylation level (2026-12-12)
+
+`whale assembly-check` compares every study's two runs per library and, through
+the gene map, per gene; the report is `docs/assembly_check.md`.
+
+- Global CpG methylation agrees within 1 point on both assemblies in every
+  library. QC verdicts agree except for two borderline epiGBS libraries.
+- Of the lead genes that can be compared, 80–90% of gene bodies hold within
+  10 points. Assembly-dependent genes show no direction, and they are more
+  common where NCBI changed the gene model.
+- 17,340 lead genes (44%) are not comparable because they have no one-to-one
+  partner. In the shallow epiGBS studies, coverage limits the comparison
+  further.
+- DERMO epiGBS maps 19 points lower on the 2025 assembly. The cause is not
+  established.
+- The lead stays C_virginica-3.0. Differential results and Goal 2 are still to
+  be checked.
+
+---
+
 ### Phase 2 results (2026-12-01)
 
 - **Bundles.** Both fetched with `whale fetch-reference --rnaseq`, every file

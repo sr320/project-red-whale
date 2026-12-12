@@ -368,6 +368,41 @@ def build_gene_map_cmd(source_file):
                f"{c['gene_ids_in_both_but_not_paired_one_to_one']:,} (never pair by GeneID alone)")
 
 
+@main.command("assembly-check")
+@click.option("--study", "study_ids", multiple=True, help="Study ID (repeatable).")
+@click.option("--all", "all_studies", is_flag=True, help="Every study with results on both assemblies.")
+def assembly_check_cmd(study_ids, all_studies):
+    """Second-assembly check of methylation level (PLAN.md §7, phase 8): per library and,
+    through the gene ID map, per gene. Writes data/studies/<ID>/assembly_check/; commit it."""
+    from whale.assembly_check import AssemblyCheckError, check_study, studies_with_both
+
+    repo = _repo()
+    if all_studies:
+        study_ids = studies_with_both(repo)
+    if not study_ids:
+        raise click.ClickException("pass --study or --all")
+    failed = []
+    for sid in study_ids:
+        try:
+            s = check_study(repo, sid)
+        except AssemblyCheckError as exc:
+            click.echo(click.style(str(exc), fg="yellow"))
+            failed.append(sid)
+            continue
+        lib = s["libraries"]
+        click.echo(click.style(sid, bold=True) + f": {lib['pass_both']} of {lib['compared']} libraries pass on both"
+                   f" (lead only {len(lib['pass_lead_only'])}, check only {len(lib['pass_check_only'])})")
+        for region, r in s["regions"].items():
+            if "skipped" in r:
+                click.echo(f"  {region}: skipped, {r['skipped']}")
+                continue
+            o = r["outcomes"]
+            click.echo(f"  {region}: holds {o['holds']:,}, assembly-dependent {o['assembly_dependent']:,}, "
+                       f"not comparable {o['not_comparable']:,}; r = {r['pearson_r']}")
+    if failed:
+        raise click.ClickException(f"no check for: {', '.join(failed)}")
+
+
 @main.command("fetch-fastq")
 @click.option("--study", "study_id", default=None, help="Default: the study of the current study branch.")
 @click.option("--manifest", default=None, type=click.Path(exists=True, dir_okay=False),
