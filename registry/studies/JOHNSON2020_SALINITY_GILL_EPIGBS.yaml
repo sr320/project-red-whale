@@ -33,7 +33,19 @@ paired_rnaseq:
   relationship: none
   bioproject: null
   notes: No RNA-seq. The paper's RADseq of the same animals is genotyping, not expression.
-factors: []
+factors:
+- factor_id: site
+  factor_original: 'Collection site (Louisiana estuary), from the deposited experiment titles (e.g. "LF_1"): Lake
+    Calcasieu (LC), Lake Fortuna (LF), Sister Lake (SL), Vermilion Bay (VB). Ten-year mean salinity ranks LC > LF
+    > SL > VB (paper, Fig. 1); the paper contrasts the high-salinity site (LC) with the other three. Oysters
+    collected from natural reefs, so site is also population: salinity is confounded with population and collection date.'
+  factor_standardized: salinity
+  levels:
+  - LC
+  - LF
+  - SL
+  - VB
+  reference_level: LC
 goals:
 - 1
 data_availability:
@@ -46,6 +58,7 @@ quality_flags:
 - no_spike_in
 - shared_biosample
 - sex_unknown
+- confounded_design
 limitations: Reduced representation and very shallow (2.5 GB for 77 libraries). Life stage and sex not
   recorded; sex could not be determined for two sites.
 provenance:
@@ -56,7 +69,10 @@ provenance:
     estuaries that differ in salinity, gill; 77 runs deposited, all under one BioSample, so the design
     must come from run-level fields or the paper. About 32 MB of FASTQ per library: expect few CpGs at
     5x. The paper says HiSeq 2500, the deposit HiSeq 4000. This settles PLAN.md §8, decision 6: it is
-    a real study, but very shallow.'
+    a real study, but very shallow. QC gate override (2026-12-11, S. Roberts): qc_min_cpgs_5x = 20,000
+    instead of the epiGBS default of 100,000, which was set from DERMO alone. On the lead assembly no library
+    reached 100,000 CpGs at >=5x (median 26,530, max 70,237; DERMO median 333,481); 20,000 keeps 46 of 77
+    (LC 9, LF 10, SL 9, VB 18). Mapping (median 47%) and conversion (median 99.5%) are unaffected.'
   source_links:
   - https://doi.org/10.1111/eva.12912
   - https://doi.org/10.5281/zenodo.3551408

@@ -1,0 +1,60 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: JOHNSON2020_SALINITY_GILL_EPIGBS
+accession: PRJNA488288
+part: null
+stage: summarized
+profile: klone
+machine: klone
+claimed_by: STEVEN
+claimed_on: '2026-12-11'
+nextflow_run: admiring_coulomb
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-11'
+  machine: klone
+  note: null
+- stage: registered
+  date: '2026-12-11'
+  machine: Hete
+  note: sample sheet from ENA; site from experiment titles
+- stage: fastq_staged
+  date: '2026-12-11'
+  machine: klone
+  note: 154 files, 2.5 GB, MD5 verified
+- stage: aligned
+  date: '2026-12-11'
+  machine: klone
+  note: 77 libraries aligned; median mapping 46.9%
+- stage: called
+  date: '2026-12-11'
+  machine: klone
+  note: CpG calls for 77 libraries (run admiring_coulomb)
+- stage: qc_passed
+  date: '2026-12-11'
+  machine: klone
+  note: '46 of 77 libraries pass the QC gate; failed: SRR7767125, SRR7767126, SRR7767128,
+    SRR7767130, SRR7767133, SRR7767134, SRR7767135, SRR7767136, SRR7767137, SRR7767142,
+    SRR7767147, SRR7767148, SRR7767152, SRR7767153, SRR7767155, SRR7767158, SRR7767159,
+    SRR7767160, SRR7767162, SRR7767166, SRR7767168, SRR7767170, SRR7767172, SRR7767173,
+    SRR7767179, SRR7767182, SRR7767189, SRR7767192, SRR7767194, SRR7767197, SRR7767200'
+- stage: summarized
+  date: '2026-12-11'
+  machine: klone
+  note: summaries committed; 385 files on gannet
+assemblies:
+  GCF_002022765.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-11'
+    machine: klone
+    nextflow_run: admiring_coulomb
+    note: summaries committed; 385 files on gannet
+  GCF_053477285.1:
+    role: check
+    stage: summarized
+    date: '2026-12-11'
+    machine: klone
+    nextflow_run: deadly_chandrasekhar
+    note: summaries committed; 385 files on gannet

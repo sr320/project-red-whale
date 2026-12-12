@@ -1,0 +1,63 @@
+{
+  "params": {
+    "study_id": "JOHNSON2020_SALINITY_GILL_EPIGBS",
+    "part": null,
+    "chemistry": "epigbs",
+    "genome_assembly": "GCF_053477285.1",
+    "assemblies_in_run": [
+      "GCF_053477285.1"
+    ],
+    "bismark_align_args": "--score_min L,0,-0.6",
+    "align_chunk_pairs": 10000000,
+    "chemistry_align_args": "",
+    "extractor_args": "",
+    "ignore_r2": 2,
+    "trim_args": "--clip_r1 3",
+    "swap_mates": [],
+    "qc_min_mapping": 20.0,
+    "qc_min_conversion": 98.0,
+    "qc_min_cpgs_5x": 20000,
+    "snp_mask": {
+      "mask_id": "GCF_053477285.1.snpmask.v1",
+      "sha256": "40ffda8c4652370f3d39ca6414f378ea84ce918f6773ad2864bbdb157acf9574",
+      "cpgs_masked": 1189143
+    },
+    "deduplicate": false,
+    "profile": "klone",
+    "nextflow_version": "26.04.6",
+    "run_name": "deadly_chandrasekhar",
+    "commit": "7982401c9b71bb8c151466d1a0e023b16c5776ac",
+    "session": "5d6f9949-886c-4aa2-bcae-2a20375b2bb9"
+  },
+  "tool_versions": {
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "TRIM_GALORE": {
+      "trim_galore": "0.6.10"
+    },
+    "BISMARK_ALIGN": {
+      "bismark": "v0.24.2"
+    },
+    "BISMARK_METHYLATION_EXTRACTOR": {
+      "bismark": "v0.24.2"
+    }
+  },
+  "inputs": {
+    "samplesheet": {
+      "name": "samplesheet.tsv",
+      "sha256": "a1e5fb42a62fae89f0db5d92527430277cf89b17a8a79f2ae61351af47848ba1"
+    },
+    "genome_fasta": {
+      "name": "genomic.fna",
+      "sha256": "683a647ca8cffcb6e0ac50a407df17a397c3a812fc0d9b41d7fe920382cecf65"
+    },
+    "features": {
+      "exons.bed": "a5adb267a6dbcd8b9206611019b589f2038637f73c24bde3089a6fd9c84b941f",
+      "genes.bed": "c711489a81ea95d2e4565d36d91f610d9c1e423e3ded675e4d8161a40a708508",
+      "intergenic.bed": "7c78099a58534eaef0b53e822a3c620686b438b115b22bdec369907f1036d227",
+      "introns.bed": "5d4e8fb554d6c1c5eac6b10553e7d9e7a3bc07a0e35ec4f6cc1105d6c49a843a",
+      "promoters.bed": "e4a42fe13498ee08be5a2feb22e3a09ef8d1e6d65dbd88dd51e9b61267ea5ac7"
+    }
+  }
+}
