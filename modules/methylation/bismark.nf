@@ -247,6 +247,44 @@ process BISMARK_DEDUPLICATE {
     """
 }
 
+// Optional (params.filter_non_conversion): drops reads, or whole pairs, with
+// params.non_conversion_args methylated non-CpG calls, which in oyster mark
+// DNA that bisulfite never converted. Runs on the deduplicated BAM (Bismark's
+// read order, which the filter needs for pairs); the filtered BAM keeps the
+// input's name, so the extractor's reports are named as without the filter.
+process BISMARK_FILTER_NON_CONVERSION {
+    tag "${asm}:${sample_id}"
+    label 'process_medium'
+    container 'quay.io/biocontainers/bismark:0.24.2--hdfd78af_0'
+    publishDir path: { "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${asm}/qc" }, mode: params.publish_mode, pattern: "*.non-conversion_filtering.txt"
+
+    input:
+    tuple val(asm), val(sample_id), path(bam, stageAs: 'unfiltered/*')
+    val filter_args
+
+    output:
+    tuple val(asm), val(sample_id), path("${bam.name}"), emit: bam
+    tuple val(asm), path("${sample_id}.non-conversion_filtering.txt"), emit: report
+
+    script:
+    def stem = bam.name.replaceAll(/\.bam$/, '')
+    """
+    FLAG=\$(samtools view ${bam} 2>/dev/null | head -1 | cut -f2)
+    MODE="--single"
+    if [ -n "\$FLAG" ] && [ \$(( FLAG & 1 )) -eq 1 ]; then MODE="--paired"; fi
+    filter_non_conversion \$MODE ${filter_args} ${bam}
+    mv unfiltered/${stem}.nonCG_filtered.bam ${bam.name}
+    mv unfiltered/${stem}.non-conversion_filtering.txt ${sample_id}.non-conversion_filtering.txt
+    rm -f unfiltered/${stem}.nonCG_removed_seqs.bam
+    """
+
+    stub:
+    """
+    touch ${bam.name}
+    printf 'Analysed sequences (single-end) in file >> %s <<  in total:\t100\nSequences removed because of apparent non-bisulfite conversion (at least 3 non-CG calls per read):\t10 (10.00%%)\n' ${bam} > ${sample_id}.non-conversion_filtering.txt
+    """
+}
+
 process BISMARK_METHYLATION_EXTRACTOR {
     tag "${asm}:${sample_id}"
     label 'process_high'

@@ -87,3 +87,28 @@ def test_qc_table_gate(tmp_path):
     assert rows["S1"]["mapping_pct"] == "30.2" and rows["S1"]["cpgs_5x"] == "3" and rows["S1"]["condition"] == "A"
     assert rows["S10"]["qc_pass"] == "false" and rows["S10"]["qc_reasons"].startswith("mapping 12.0%")
     assert rows["S2"]["qc_pass"] == "false" and "no alignment report" in rows["S2"]["qc_reasons"]
+
+
+# Bismark 0.24.2 filter_non_conversion report (format from its source).
+FILTER_REPORT = """Analysed read pairs (paired-end) in file >> S1.dedup.bam <<  in total:\t1000
+Sequences removed because of apparent non-bisulfite conversion (at least 3 non-CG calls in one of the reads):\t331 (33.1%)
+
+"""
+
+
+def test_non_conversion_filter_report(tmp_path):
+    assert qc.parse_filter_report(FILTER_REPORT) == {"non_conversion_removed_pct": 33.1}
+    assert qc.parse_filter_report(FILTER_REPORT.replace("(33.1%)", "(N/A)")) == {"non_conversion_removed_pct": None}
+    sheet = tmp_path / "samplesheet.tsv"
+    sheet.write_text("sample_id\tcondition\nS1\tA\nS2\tA\n")
+    for sid in ("S1", "S2"):
+        (tmp_path / f"{sid}_PE_report.txt").write_text(PE_REPORT)
+        (tmp_path / f"{sid}.dedup_splitting_report.txt").write_text(SPLITTING)
+    (tmp_path / "S1.non-conversion_filtering.txt").write_text(FILTER_REPORT)
+    out = tmp_path / "qc_summary.tsv"
+    qc.main(["qc-table", "--samplesheet", str(sheet), "--out", str(out), "--min-cpgs-5x", "0",
+             *map(str, sorted(tmp_path.glob("S*")))])
+    with open(out) as fh:
+        rows = {r["sample_id"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    assert rows["S1"]["non_conversion_removed_pct"] == "33.1"
+    assert rows["S2"]["non_conversion_removed_pct"] == ""      # study without the filter: column left empty

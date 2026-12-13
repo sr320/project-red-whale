@@ -70,8 +70,8 @@ def build_record(pilot: dict, *, library_type: str | None = None, trim_args: str
         "note": note,
         "suggestion": {k: s.get(k) for k in ("library_type", "bismark_mode_args", "trim_args", "swap_mates", "reasons")},
         "pilot_run": {k: params.get(k) for k in ("pilot_samples", "pilot_reads", "pilot_skip", "bismark_align_args",
-                                                 "trim_preset", "trim_args", "chemistry", "nextflow_version",
-                                                 "run_name")},
+                                                 "trim_preset", "trim_args", "non_conversion_filter", "chemistry",
+                                                 "nextflow_version", "run_name")},
         "libraries": libraries,
     }
 

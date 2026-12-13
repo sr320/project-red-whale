@@ -5,6 +5,7 @@
  * Still to come (PLAN.md §5): 1 kb tiles and the study report.
  *
  *   FASTQC -> TRIM_GALORE -> BISMARK_ALIGN -> BISMARK_DEDUPLICATE (not RRBS)
+ *     -> BISMARK_FILTER_NON_CONVERSION (only with params.filter_non_conversion)
  *     -> BISMARK_METHYLATION_EXTRACTOR -> CPG_SUMMARY -> QC_GATE
  *                                      -> FEATURE_SUMMARY (genes) -> MANIFEST
  *
@@ -42,6 +43,7 @@ include { COUNT_READ_PAIRS }              from '../../modules/methylation/bismar
 include { BISMARK_ALIGN_CHUNK }           from '../../modules/methylation/bismark.nf'
 include { MERGE_ALIGN_CHUNKS }            from '../../modules/methylation/bismark.nf'
 include { BISMARK_METHYLATION_EXTRACTOR } from '../../modules/methylation/bismark.nf'
+include { BISMARK_FILTER_NON_CONVERSION } from '../../modules/methylation/bismark.nf'
 include { CPG_SUMMARY }                   from '../../modules/methylation/qc.nf'
 include { QC_GATE }                       from '../../modules/methylation/qc.nf'
 include { FEATURE_SUMMARY }               from '../../modules/methylation/features.nf'
@@ -316,11 +318,19 @@ workflow {
         }
     }
 
+    def filter_reports = Channel.empty()
+    if (params.filter_non_conversion) {
+        log.info "Non-conversion filter: filter_non_conversion ${params.non_conversion_args}"
+        BISMARK_FILTER_NON_CONVERSION(bam_ch, params.non_conversion_args)
+        bam_ch = BISMARK_FILTER_NON_CONVERSION.out.bam
+        filter_reports = BISMARK_FILTER_NON_CONVERSION.out.report
+    }
+
     BISMARK_METHYLATION_EXTRACTOR(bam_ch.combine(genome_ch, by: 0))        // (asm, sample, bam, genome_dir)
 
     CPG_SUMMARY(BISMARK_METHYLATION_EXTRACTOR.out.cpg)
     qc_inputs = align_reports
-        .mix(dedup_reports,
+        .mix(dedup_reports, filter_reports,
              BISMARK_METHYLATION_EXTRACTOR.out.qc.map { asm, sid, mbias, splitting -> tuple(asm, splitting) },
              CPG_SUMMARY.out.summary)
         .groupTuple()
@@ -345,6 +355,7 @@ workflow {
             chemistry_align_args: chem.align,
             extractor_args: params.extractor_args, ignore_r2: params.ignore_r2, trim_args: params.trim_args,
             swap_mates: params.swap_mates,
+            non_conversion_filter: params.filter_non_conversion ? params.non_conversion_args : null,
             qc_min_mapping: gate.min_mapping, qc_min_conversion: gate.min_conversion,
             qc_min_cpgs_5x: gate.min_cpgs_5x, snp_mask: masks[asm]?.info,
             deduplicate: chem.deduplicate, profile: workflow.profile,

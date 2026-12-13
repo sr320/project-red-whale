@@ -159,6 +159,16 @@
    `qc_min_*` value in a study config overrides the chemistry's; say why in
    the study's curation notes.
 
+   - *Unconverted reads* (ROBERTS2018). Non-CpG methylation far above the
+     1-2% of a converted library in every mode of `pilot.tsv` (ROBERTS2018:
+     CHH 23-72%), with CpG methylation pushed up with it, means part of the
+     DNA was never bisulfite-converted. Set `filter_non_conversion = true` in
+     the study config (Bismark's `filter_non_conversion`, `--threshold 3` by
+     default, `non_conversion_args` to change it) and run the pilot again:
+     it then judges the library type on converted reads only. The full run
+     filters after deduplication, and `qc_summary.tsv` reports the share
+     removed (`non_conversion_removed_pct`). Say why in the curation notes.
+
    Every paired library also reads low at the first two bases of read 2
    (end repair); the workflow leaves them out of the calls
    (`params.ignore_r2 = 2`).
