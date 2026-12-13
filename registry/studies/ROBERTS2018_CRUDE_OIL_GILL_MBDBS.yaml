@@ -52,7 +52,8 @@ quality_flags:
 - no_spike_in
 - unpublished
 - low_replication
-limitations: Unpublished, single-end, six libraries; a large unconverted read fraction in every library; HB30 very low depth.
+limitations: Unpublished, single-end, six libraries; a large unconverted read fraction in every library (filtered out);
+  HB30 and NB3 fail the QC gate, leaving 2 oil-exposed and 2 unexposed oysters.
 provenance:
   registered_by: Phase 1 sweep (Claude, for S. Roberts)
   date_registered: '2026-12-01'
@@ -74,7 +75,11 @@ provenance:
     --non_directional. A large unconverted read population (first-pass CHH 22-73%) was removed with
     filter_non_conversion (19-53% of reads per library); conversion after filtering 97.8-99.0%. HB30 had
     0.19 M final reads and was dropped there. No oil effect was detected with 3 control vs 2 oil oysters.
-    Oil type, dispersant, exposure duration, life stage and sex are not recorded in the post.'
+    Oil type, dispersant, exposure duration, life stage and sex are not recorded in the post.
+    2026-12-13, Red Whale run (filter_non_conversion --threshold 3 after deduplication, --non_directional,
+    --clip_r1 6): 24-61% of deduplicated reads removed as unconverted; conversion 97.6-98.7%; CpG
+    methylation 32-78%. On GCF_002022765.2, HB30 (42k CpGs at >=5x) and NB3 (274k) fail the 500k gate;
+    GCF_053477285.1 agrees (48k, 290k). HB2, HB16, NB6 and NB11 pass (0.80-0.96 M CpGs at >=5x).'
   source_links:
   - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA449904
   - https://sr320.github.io/tumbling-oysters/posts/91-gulf-oil-methylation/index.html
