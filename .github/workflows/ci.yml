@@ -104,6 +104,14 @@ jobs:
           python3 -c "import json,sys; m=json.load(open('results/test/TEST2026_FIXTURE_WGBS/TEST/run_manifest.json'))['params']['snp_mask']; sys.exit(0 if m and m['mask_id']=='TEST.snpmask' else 1)"
           # A mask is only ever applied to its own assembly.
           python3 -c "import json,sys; m=json.load(open('results/test/TEST2026_FIXTURE_WGBS/TEST2/run_manifest.json'))['params']['snp_mask']; sys.exit(0 if m is None else 1)"
+      - name: Run the DAG with the non-conversion filter on
+        run: |
+          nextflow run workflows/methylation -profile test -stub --filter_non_conversion true --outdir results/filter
+          nextflow log last -f name | sort | uniq -c | tee filter_tasks.txt
+          test "$(grep -c '^ *1 BISMARK_FILTER_NON_CONVERSION' filter_tasks.txt)" = 6
+          test -s results/filter/TEST2026_FIXTURE_WGBS/TEST/qc/S1.non-conversion_filtering.txt
+          head -1 results/filter/TEST2026_FIXTURE_WGBS/TEST/qc_summary.tsv | grep -q non_conversion_removed_pct
+          python3 -c "import json,sys; p=json.load(open('results/filter/TEST2026_FIXTURE_WGBS/TEST/run_manifest.json'))['params']; sys.exit(0 if p['non_conversion_filter']=='--threshold 3' else 1)"
       # Last: these runs replace the session that `nextflow log last` and -resume read.
       - name: Run the pilot DAG, and check a full run needs a recorded pilot
         run: |
