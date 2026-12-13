@@ -1,0 +1,54 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: DOWNEYWALL2020_OA_MANTLE_MBDBS
+assembly: GCF_002022765.2
+date: '2026-12-12'
+decided_by: Claude (for S. Roberts)
+library_type: non_directional
+bismark_mode_args: --non_directional
+trim_args: --clip_r1 8 --clip_r2 8
+swap_mates: []
+overrides_suggestion:
+- trim_args
+note: 'Second pilot, already clipped 8/8: read-end non-CpG fell from 16-23% to 3.4-4.1% against a 1.0-1.2% body,
+  at scattered positions; kept 8/8 rather than clipping further (16 bp of read 2). First pilot found 5-prime bias
+  to position 8 on both reads and no 3-prime bias; the paper clipped 10 bp at both ends.'
+suggestion:
+  library_type: non_directional
+  bismark_mode_args: --non_directional
+  trim_args: --clip_r1 4 --clip_r2 8
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are non_directional
+  - 'non-CpG methylation is raised at read ends (pilot_mbias.tsv): SRR10609399 read 1 5'' end, 3.48% against 1.21%;
+    SRR10609399 read 2 5'' end, 4.1% against 0.99%; SRR10609400 read 1 5'' end, 3.37% against 1.23%; SRR10609400
+    read 2 5'' end, 3.94% against 1.07%'
+pilot_run:
+  pilot_samples:
+  - SRR10609399
+  - SRR10609400
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: ''
+  trim_args: --clip_r1 8 --clip_r2 8
+  chemistry: mbd_bs
+  nextflow_version: 26.04.6
+  run_name: mighty_curry
+libraries:
+  SRR10609399:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 19.2%, non_directional 37.3%, pbat 18.9%'
+    - 49.6% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 4 (CHH 3.48% against 1.21%)'
+    - 'read 2 5'' end: clip 8 (CHH 4.1% against 0.99%)'
+  SRR10609400:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 19.5%, non_directional 38.5%, pbat 19.7%'
+    - 50.3% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 3 (CHH 3.37% against 1.23%)'
+    - 'read 2 5'' end: clip 8 (CHH 3.94% against 1.07%)'

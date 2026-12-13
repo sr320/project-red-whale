@@ -35,7 +35,20 @@ paired_rnaseq:
   bioproject: PRJNA594029
   notes: 24 RNA-seq runs in the same BioProject; 23 BioSamples are shared with the 23 MBD-BS libraries.
     The paper says RNA came from the same mantle tissue.
-factors: []
+factors:
+- factor_id: pco2
+  factor_original: 'pCO2 treatment, BioSample attribute pCO2: deposited as "500 uatm" and "2600 uatm". The paper
+    gives nominal 580 (control) and 2,800 uatm (high OA), measured means 579.1 and 2,728.6 ppm; the moderate
+    1,000 uatm treatment was not sequenced. The deposited values are labels for these two treatments.'
+  factor_standardized: ocean_acidification
+  levels: ['500 uatm', '2600 uatm']
+  reference_level: '500 uatm'
+- factor_id: exposure_day
+  factor_original: 'Days of exposure at sampling, BioSample attribute Exposure_Day: 9 or 80. Different oysters
+    were sampled at each time point (paper: 6 per treatment per time point).'
+  factor_standardized: other
+  levels: ['9', '80']
+  reference_level: '9'
 goals:
 - 1
 - 2
@@ -55,7 +68,25 @@ provenance:
     statement itself came from a summarised part of the page, so re-read it on claim). MBD enrichment
     with MethylMiner, then bisulfite; three pCO2 treatments, sampled at several times; 24 sampled, one
     control removed. Deposited as Bisulfite-Seq with selection ''MBD2 protein methyl-CpG binding domain''.
-    Library kit not confirmed: check directionality in the pilot.'
+    Library kit not confirmed: check directionality in the pilot.
+    Re-read on claim (2026-12-12, Frontiers full text): MethylMiner (Invitrogen) enrichment; bisulfite
+    conversion, libraries and sequencing by Zymo Research, kit not named; HiSeq 1500, read length given as
+    100 bp in the methods and 80 bp in the results. Mantle edge, adults from Plum Island Sound, MA. Days 9
+    and 80, control and high OA only, 6 per group; one control day-9 oyster removed for poor depth and
+    duplication, leaving 23 (the deposit has 23, 5 in 500 uatm day 80 and 6 in each other group, so the
+    deposit disagrees with the paper on which group lost one). RNA-seq from the same mantle tissue.
+    BioProject PRJNA594029 stated in the paper. Sex not stated.
+    Checked against the article PDF (supplied by S. Roberts, 2026-12-12): all of the above confirmed
+    verbatim. The PDF does not include the supplementary tables (1.1 seawater chemistry, 3.1-3.2 per-sample
+    coverage); Table 3.2 would identify the removed oyster.
+    Supplementary Data Sheet 1 (supplied by S. Roberts, 2026-12-12): Table S1.1 water chemistry, control vs
+    high OA, day 9 pH(total) 7.99 vs 7.31, pCO2 546.0 vs 2,705.7 uatm, calcite saturation 2.82 vs 0.74; day 80
+    pH(total) 8.00 vs 7.27, pCO2 579.1 vs 2,728.6 uatm, calcite saturation 3.00 vs 0.91; 17-18.4 C, salinity
+    about 30-31. Method S3: Trim Galore clipping 10 bp from both 5-prime and 3-prime ends of both reads,
+    Bismark --non_directional, --score_min L,0,-0.8, deduplicated; consistent with a Zymo Pico-type
+    non-directional library. Table S3.1: 1,409.8 M reads, 37.6-71.6 M per sample, 39.4-46.0% mapped. The
+    supplement gives totals only, not per-sample rows, so it does not say which oyster was removed; the
+    removed library is not in the deposit (23 runs).'
   source_links:
   - https://doi.org/10.3389/fmars.2020.566419
   - https://doi.org/10.5061/dryad.8cz8w9gnk

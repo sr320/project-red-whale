@@ -1,0 +1,152 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: DOWNEYWALL2020_OA_MANTLE_MBDBS
+part: null
+generated_on: '2026-12-13'
+nextflow_run: reverent_engelbart
+commit: 63583e47e344c14403120195fef463fbd2679b1b
+genome_assembly: GCF_053477285.1
+chemistry: mbd_bs
+snp_mask:
+  mask_id: GCF_053477285.1.snpmask.v1
+  sha256: 40ffda8c4652370f3d39ca6414f378ea84ce918f6773ad2864bbdb157acf9574
+  cpgs_masked: 1189143
+libraries: 23
+passed: 23
+failed: []
+qc:
+  mapping_pct:
+    n: 23
+    median: 41.7
+    mean: 42.17
+    min: 40.4
+    max: 45.6
+    sd: 1.48
+  duplication_pct:
+    n: 23
+    median: 8.03
+    mean: 9.02
+    min: 5.65
+    max: 22.51
+    sd: 3.58
+  conversion_pct:
+    n: 23
+    median: 98.42
+    mean: 98.41
+    min: 98.19
+    max: 98.58
+    sd: 0.1
+  cpgs_5x:
+    n: 23
+    median: 1422802.0
+    mean: 1456138.61
+    min: 1146717.0
+    max: 1934603.0
+    sd: 179983.38
+  mean_depth:
+    n: 23
+    median: 13.47
+    mean: 13.63
+    min: 7.38
+    max: 22.09
+    sd: 3.04
+cpg_methylation_pct:
+  n: 23
+  median: 72.91
+  mean: 72.38
+  min: 63.06
+  max: 79.93
+  sd: 3.96
+by_factor:
+- factor_id: pco2
+  column: pco2
+  reference_level: 500 uatm
+  levels:
+  - level: 500 uatm
+    n: 11
+    median: 73.78
+    mean: 73.89
+    min: 67.75
+    max: 79.93
+    sd: 3.22
+  - level: 2600 uatm
+    n: 12
+    median: 71.3
+    mean: 70.99
+    min: 63.06
+    max: 76.03
+    sd: 4.18
+- factor_id: exposure_day
+  column: exposure_day
+  reference_level: '9'
+  levels:
+  - level: '9'
+    n: 12
+    median: 72.9
+    mean: 71.83
+    min: 63.06
+    max: 76.26
+    sd: 4.46
+  - level: '80'
+    n: 11
+    median: 72.91
+    mean: 72.98
+    min: 68.17
+    max: 79.93
+    sd: 3.44
+by_condition:
+- condition: 2600_uatm_80
+  n: 6
+  median: 70.67
+  mean: 71.54
+  min: 68.17
+  max: 76.03
+  sd: 3.33
+- condition: 2600_uatm_9
+  n: 6
+  median: 71.87
+  mean: 70.44
+  min: 63.06
+  max: 75.53
+  sd: 5.16
+- condition: 500_uatm_80
+  n: 5
+  median: 73.78
+  mean: 74.71
+  min: 72.77
+  max: 79.93
+  sd: 2.98
+- condition: 500_uatm_9
+  n: 6
+  median: 74.26
+  mean: 73.22
+  min: 67.75
+  max: 76.26
+  sd: 3.53
+genes:
+  universe: 35738
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 25310
+    meth_pct:
+      n: 25310
+      median: 55.25
+      mean: 48.32
+      min: 0.11
+      max: 93.28
+      sd: 32.28
+    methylated_ge_50pct: 13451
+  promoter:
+    covered_in_all: 6215
+    meth_pct:
+      n: 6215
+      median: 50.94
+      mean: 44.43
+      min: 0.0
+      max: 92.69
+      sd: 28.69
+    methylated_ge_50pct: 3186
+methylomes:
+  files: 138
+  bytes: 894276294
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-red-whale/methylomes/DOWNEYWALL2020_OA_MANTLE_MBDBS/GCF_053477285.1/
