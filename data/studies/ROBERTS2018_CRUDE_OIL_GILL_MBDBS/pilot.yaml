@@ -1,0 +1,88 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: ROBERTS2018_CRUDE_OIL_GILL_MBDBS
+assembly: GCF_002022765.2
+date: '2026-12-12'
+decided_by: Claude (for S. Roberts)
+library_type: non_directional
+bismark_mode_args: --non_directional
+trim_args: --clip_r1 6
+swap_mates: []
+overrides_suggestion:
+- library_type
+- trim_args
+note: 'Pilot run with filter_non_conversion (--threshold 3) on all 6 libraries; 19-53% of reads removed as unconverted.
+  After filtering, 4 libraries are PBAT-like (90-97% complementary strands) but SRR6995994 (HB30, 77%) and SRR6995997
+  (90%) fall short, so non-directional, as in the original analysis. Read-1 5-prime positions 1-6 keep raised CHH
+  (14-34% vs 1-3%) after filtering: clip 6.'
+suggestion:
+  library_type: null
+  bismark_mode_args: null
+  trim_args: --clip_r1 6
+  swap_mates: []
+  reasons:
+  - 'the pilot libraries disagree: SRR6995993 complementary, SRR6995994 non_directional, SRR6995995 complementary,
+    SRR6995996 complementary, SRR6995997 non_directional, SRR6995998 complementary'
+  - 'non-CpG methylation is raised at read ends (pilot_mbias.tsv): SRR6995993 read 1 5'' end, 19.63% against 1.25%;
+    SRR6995994 read 1 5'' end, 34.49% against 2.77%; SRR6995995 read 1 5'' end, 20.63% against 1.23%; SRR6995996
+    read 1 5'' end, 16.03% against 1.0%; SRR6995997 read 1 5'' end, 26.02% against 1.88%; SRR6995998 read 1 5''
+    end, 13.92% against 0.8%'
+pilot_run:
+  pilot_samples:
+  - SRR6995993
+  - SRR6995994
+  - SRR6995995
+  - SRR6995996
+  - SRR6995997
+  - SRR6995998
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: ''
+  trim_args: ''
+  chemistry: mbd_bs
+  nextflow_version: 26.04.6
+  run_name: astonishing_wilson
+libraries:
+  SRR6995993:
+    library_type: complementary
+    evidence:
+    - 'mapping: directional 11.5%, non_directional 49.5%, pbat 46.7%'
+    - 93.2% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 6 (CHH 19.63% against 1.25%)'
+  SRR6995994:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 21.1%, non_directional 30.8%, pbat 27.7%'
+    - 77.1% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 6 (CHH 34.49% against 2.77%)'
+  SRR6995995:
+    library_type: complementary
+    evidence:
+    - 'mapping: directional 14.5%, non_directional 49.0%, pbat 47.0%'
+    - 94.8% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 6 (CHH 20.63% against 1.23%)'
+  SRR6995996:
+    library_type: complementary
+    evidence:
+    - 'mapping: directional 17.7%, non_directional 47.2%, pbat 44.1%'
+    - 90.6% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 6 (CHH 16.03% against 1.0%)'
+  SRR6995997:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 17.8%, non_directional 46.2%, pbat 42.9%'
+    - 89.8% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 6 (CHH 26.02% against 1.88%)'
+  SRR6995998:
+    library_type: complementary
+    evidence:
+    - 'mapping: directional 7.6%, non_directional 37.8%, pbat 36.7%'
+    - 96.8% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 6 (CHH 13.92% against 0.8%)'
