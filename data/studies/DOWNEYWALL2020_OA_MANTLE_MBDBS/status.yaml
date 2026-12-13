@@ -51,3 +51,10 @@ assemblies:
     machine: klone
     nextflow_run: happy_bartik
     note: summaries committed; 138 files on gannet
+  GCF_053477285.1:
+    role: check
+    stage: summarized
+    date: '2026-12-13'
+    machine: klone
+    nextflow_run: reverent_engelbart
+    note: summaries committed; 138 files on gannet
