@@ -272,7 +272,8 @@ process BISMARK_FILTER_NON_CONVERSION {
     FLAG=\$(samtools view ${bam} 2>/dev/null | head -1 | cut -f2)
     MODE="--single"
     if [ -n "\$FLAG" ] && [ \$(( FLAG & 1 )) -eq 1 ]; then MODE="--paired"; fi
-    filter_non_conversion \$MODE ${filter_args} ${bam}
+    # The biocontainer's script starts #!/usr/bin/perl, which the image lacks.
+    perl \$(command -v filter_non_conversion) \$MODE ${filter_args} ${bam}
     mv unfiltered/${stem}.nonCG_filtered.bam ${bam.name}
     mv unfiltered/${stem}.non-conversion_filtering.txt ${sample_id}.non-conversion_filtering.txt
     rm -f unfiltered/${stem}.nonCG_removed_seqs.bam

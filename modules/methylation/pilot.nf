@@ -68,7 +68,7 @@ process PILOT_ALIGN {
     // recounted from the filtered BAM (first read of a pair decides its
     // strand), so the library type is judged on converted reads only.
     def filter = !params.filter_non_conversion ? '' : """
-        filter_non_conversion ${paired ? '--paired' : '--single'} ${params.non_conversion_args} ${stem}.bam
+        perl \$(command -v filter_non_conversion) ${paired ? '--paired' : '--single'} ${params.non_conversion_args} ${stem}.bam
         mv ${stem}.nonCG_filtered.bam ${stem}.bam
         rm -f ${stem}.nonCG_removed_seqs.bam
         grep -Ev '^((CT|GA)/){1,2}(CT|GA):|^C methylated in' ${stem}.align_report.txt > report.tmp
