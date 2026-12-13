@@ -101,6 +101,7 @@ workflow {
         pilot_reads: params.pilot_reads as int, pilot_skip: params.pilot_skip as int,
         bismark_align_args: baseAlignArgs(), trim_preset: trimPreset(params.chemistry),
         trim_args: (params.trim_args ?: '').toString().trim(),
+        non_conversion_filter: params.filter_non_conversion ? params.non_conversion_args : null,
         nextflow_version: nextflow.version.toString(), run_name: workflow.runName,
     ]))
 

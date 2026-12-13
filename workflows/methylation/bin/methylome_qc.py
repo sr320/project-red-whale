@@ -14,8 +14,9 @@ methylation of all calls pooled, and the mean per-CpG methylation at >= 5x.
 
 `qc-table` joins, per sample in the sample sheet, the Bismark alignment
 report (<S>_PE_report.txt or <S>_SE_report.txt), the deduplication report
-(<S>.dedup.deduplication_report.txt; none for RRBS), the extractor's
-splitting report and the CpG summary, and applies the gate:
+(<S>.dedup.deduplication_report.txt; none for RRBS), the non-conversion
+filter's report when the study uses it (<S>.non-conversion_filtering.txt),
+the extractor's splitting report and the CpG summary, and applies the gate:
 
 * mapping efficiency >= --min-mapping (%)
 * bisulfite conversion >= --min-conversion (%), estimated as 100 minus the
@@ -38,6 +39,7 @@ from pathlib import Path
 CPG_COLUMNS = ["sample_id", "cpgs_1x", "cpgs_5x", "cpgs_10x", "mean_depth",
                "cpg_meth_pooled_pct", "cpg_meth_mean_5x_pct"]
 QC_COLUMNS = ["sample_id", "condition", "pairs_or_reads", "mapping_pct", "duplication_pct",
+              "non_conversion_removed_pct",
               "cpg_meth_pct", "non_cpg_meth_pct", "conversion_pct",
               "cpgs_1x", "cpgs_5x", "cpgs_10x", "mean_depth", "cpg_meth_mean_5x_pct",
               "qc_pass", "qc_reasons"]
@@ -62,6 +64,14 @@ def parse_alignment_report(text: str) -> dict:
 def parse_dedup_report(text: str) -> dict:
     m = re.search(r"Total number duplicated alignments removed:\s+\d+\s+\(([\d.]+)%\)", text)
     return {"duplication_pct": float(m.group(1)) if m else None}
+
+
+def parse_filter_report(text: str) -> dict:
+    """Bismark filter_non_conversion's <S>.non-conversion_filtering.txt: the share of
+    reads (or pairs) removed as never bisulfite-converted."""
+    m = re.search(r"^Sequences removed because of apparent non-bisulfite conversion[^:]*:\s+\d+\s+\(([\d.]+)%\)",
+                  text, re.MULTILINE)
+    return {"non_conversion_removed_pct": float(m.group(1)) if m else None}
 
 
 def parse_splitting_report(text: str) -> dict:
@@ -143,6 +153,8 @@ def qc_table(samplesheet: Path, paths: list[Path], *, min_mapping: float, min_co
             missing.append("alignment report")
         dedup = _find(files, f"{sid}.dedup.deduplication_report.txt")
         row.update(parse_dedup_report(dedup.read_text()) if dedup else {"duplication_pct": None})
+        filt = _find(files, f"{sid}.non-conversion_filtering.txt")
+        row.update(parse_filter_report(filt.read_text()) if filt else {"non_conversion_removed_pct": None})
         split = _find(files, f"{sid}.dedup_splitting_report.txt", f"{sid}_splitting_report.txt")
         if split:
             row.update(parse_splitting_report(split.read_text()))
