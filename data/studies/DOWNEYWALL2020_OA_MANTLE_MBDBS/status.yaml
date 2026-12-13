@@ -1,0 +1,60 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: DOWNEYWALL2020_OA_MANTLE_MBDBS
+accession: PRJNA594029
+part: null
+stage: summarized
+profile: klone
+machine: klone
+claimed_by: Steven Roberts
+claimed_on: '2026-12-12'
+nextflow_run: happy_bartik
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-12'
+  machine: Hete
+  note: null
+- stage: registered
+  date: '2026-12-12'
+  machine: Hete
+  note: null
+- stage: fastq_staged
+  date: '2026-12-12'
+  machine: klone
+  note: 46 files, 127.7 GB, MD5 verified
+- stage: fastq_staged
+  date: '2026-12-12'
+  machine: klone
+  note: 46 files, 127.7 GB, MD5 verified
+- stage: aligned
+  date: '2026-12-12'
+  machine: klone
+  note: 23 libraries aligned; median mapping 38.4%
+- stage: called
+  date: '2026-12-12'
+  machine: klone
+  note: CpG calls for 23 libraries (run happy_bartik)
+- stage: qc_passed
+  date: '2026-12-12'
+  machine: klone
+  note: 23 of 23 libraries pass the QC gate
+- stage: summarized
+  date: '2026-12-12'
+  machine: klone
+  note: summaries committed; 138 files on gannet
+assemblies:
+  GCF_002022765.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-12'
+    machine: klone
+    nextflow_run: happy_bartik
+    note: summaries committed; 138 files on gannet
+  GCF_053477285.1:
+    role: check
+    stage: summarized
+    date: '2026-12-13'
+    machine: klone
+    nextflow_run: reverent_engelbart
+    note: summaries committed; 138 files on gannet
