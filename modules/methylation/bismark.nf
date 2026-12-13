@@ -259,11 +259,14 @@ process BISMARK_FILTER_NON_CONVERSION {
     publishDir path: { "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${asm}/qc" }, mode: params.publish_mode, pattern: "*.non-conversion_filtering.txt"
 
     input:
-    tuple val(asm), val(sample_id), path(bam, stageAs: 'unfiltered/*')
+    tuple val(asm), val(sample_id), path(bam)
     val filter_args
 
+    // The filtered BAM keeps the input's name, in filtered/ so it does not
+    // collide with the staged input. filter_non_conversion writes its outputs
+    // next to its input, here the task directory.
     output:
-    tuple val(asm), val(sample_id), path("${bam.name}"), emit: bam
+    tuple val(asm), val(sample_id), path("filtered/${bam.name}"), emit: bam
     tuple val(asm), path("${sample_id}.non-conversion_filtering.txt"), emit: report
 
     script:
@@ -274,14 +277,16 @@ process BISMARK_FILTER_NON_CONVERSION {
     if [ -n "\$FLAG" ] && [ \$(( FLAG & 1 )) -eq 1 ]; then MODE="--paired"; fi
     # The biocontainer's script starts #!/usr/bin/perl, which the image lacks.
     perl \$(command -v filter_non_conversion) \$MODE ${filter_args} ${bam}
-    mv unfiltered/${stem}.nonCG_filtered.bam ${bam.name}
-    mv unfiltered/${stem}.non-conversion_filtering.txt ${sample_id}.non-conversion_filtering.txt
-    rm -f unfiltered/${stem}.nonCG_removed_seqs.bam
+    mkdir -p filtered
+    mv ${stem}.nonCG_filtered.bam filtered/${bam.name}
+    mv ${stem}.non-conversion_filtering.txt ${sample_id}.non-conversion_filtering.txt
+    rm -f ${stem}.nonCG_removed_seqs.bam
     """
 
     stub:
     """
-    touch ${bam.name}
+    mkdir -p filtered
+    touch filtered/${bam.name}
     printf 'Analysed sequences (single-end) in file >> %s <<  in total:\t100\nSequences removed because of apparent non-bisulfite conversion (at least 3 non-CG calls per read):\t10 (10.00%%)\n' ${bam} > ${sample_id}.non-conversion_filtering.txt
     """
 }
