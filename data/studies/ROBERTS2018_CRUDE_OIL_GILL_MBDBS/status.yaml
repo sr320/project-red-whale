@@ -55,3 +55,10 @@ assemblies:
     machine: klone
     nextflow_run: lonely_yalow
     note: summaries committed; 42 files on gannet
+  GCF_053477285.1:
+    role: check
+    stage: summarized
+    date: '2026-12-13'
+    machine: klone
+    nextflow_run: spontaneous_moriondo
+    note: summaries committed; 42 files on gannet

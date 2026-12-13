@@ -1,0 +1,124 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: ROBERTS2018_CRUDE_OIL_GILL_MBDBS
+part: null
+generated_on: '2026-12-13'
+nextflow_run: spontaneous_moriondo
+commit: fbc72ec8ac805a07e7ee589c6a26ac40f1490a8b
+genome_assembly: GCF_053477285.1
+chemistry: mbd_bs
+snp_mask:
+  mask_id: GCF_053477285.1.snpmask.v1
+  sha256: 40ffda8c4652370f3d39ca6414f378ea84ce918f6773ad2864bbdb157acf9574
+  cpgs_masked: 1189143
+libraries: 6
+passed: 4
+failed:
+- sample_id: SRR6995994
+  reasons: 48047 CpGs at >=5x < 500000
+- sample_id: SRR6995997
+  reasons: 290169 CpGs at >=5x < 500000
+qc:
+  mapping_pct:
+    n: 6
+    median: 51.2
+    mean: 47.9
+    min: 30.7
+    max: 55.8
+    sd: 9.68
+  duplication_pct:
+    n: 6
+    median: 53.88
+    mean: 50.9
+    min: 36.19
+    max: 61.45
+    sd: 10.11
+  conversion_pct:
+    n: 6
+    median: 98.42
+    mean: 98.24
+    min: 97.61
+    max: 98.66
+    sd: 0.42
+  cpgs_5x:
+    n: 6
+    median: 911511.0
+    mean: 700057.33
+    min: 48047.0
+    max: 1026502.0
+    sd: 421953.18
+  mean_depth:
+    n: 6
+    median: 5.09
+    mean: 4.98
+    min: 2.88
+    max: 6.75
+    sd: 1.42
+cpg_methylation_pct:
+  n: 4
+  median: 51.55
+  mean: 47.19
+  min: 32.72
+  max: 52.93
+  sd: 9.67
+by_factor:
+- factor_id: oil_exposure
+  column: condition
+  reference_level: unexposed
+  levels:
+  - level: unexposed
+    n: 2
+    median: 42.37
+    mean: 42.37
+    min: 32.72
+    max: 52.02
+    sd: 13.65
+  - level: oil_25_000ppm
+    n: 2
+    median: 52.01
+    mean: 52.01
+    min: 51.09
+    max: 52.93
+    sd: 1.3
+by_condition:
+- condition: oil_25_000ppm
+  n: 2
+  median: 52.01
+  mean: 52.01
+  min: 51.09
+  max: 52.93
+  sd: 1.3
+- condition: unexposed
+  n: 2
+  median: 42.37
+  mean: 42.37
+  min: 32.72
+  max: 52.02
+  sd: 13.65
+genes:
+  universe: 35738
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 27783
+    meth_pct:
+      n: 27783
+      median: 22.22
+      mean: 35.41
+      min: 0.0
+      max: 97.9
+      sd: 33.55
+    methylated_ge_50pct: 10202
+  promoter:
+    covered_in_all: 11524
+    meth_pct:
+      n: 11524
+      median: 3.31
+      mean: 16.74
+      min: 0.0
+      max: 97.9
+      sd: 24.73
+    methylated_ge_50pct: 1590
+methylomes:
+  files: 42
+  bytes: 111610081
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-red-whale/methylomes/ROBERTS2018_CRUDE_OIL_GILL_MBDBS/GCF_053477285.1/
