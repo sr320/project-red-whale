@@ -56,35 +56,51 @@ the SNP mask and enrichment workflows take one assembly per run.
 
 ## Status
 
-As of 2026-12-10, phases 0 to 4 are done and phase 5 has begun
-([PLAN.md §7](PLAN.md)):
+As of 2026-12-13, phases 0 to 4 are done, phase 5 has one study left, and
+phase 8 has begun ([PLAN.md §7](PLAN.md)):
 
 - **Phase 1, registry.** Eight studies are registered in `registry/studies/`;
   `whale backlog` lists them and how far each has got.
 - **Phase 2, references.** Both assembly bundles are verified against NCBI's
   checksums, and the gene ID map between the two annotations is committed
   (56% of lead genes pair one to one).
-- **Phase 3, first study.** `VENKATARAMAN2020_OA_GONAD_MBDBS` (PRJNA513384,
-  MBD-BS) is `summarized` on both assemblies; 9 of 10 libraries pass the QC
-  gate on each. The QC gate has thresholds for each chemistry; the MBD-BS and
-  epiGBS ones are provisional.
-- **Phase 4, WGBS study and masks.** `VENKATARAMAN2024_PCO2_GONAD_WGBS`
-  (PRJNA1089235) is `summarized` on the lead assembly, with 26 of 26
-  libraries passing. SNP mask v1 is called from it for both assemblies
-  (`data/reference/snp_masks.yaml`): 7.7% of CpGs masked on
-  `GCF_002022765.2`, 10.7% on `GCF_053477285.1`. Both Venkataraman studies
-  are re-run on the lead assembly with its mask.
-- **Phase 5, remaining studies.** `JOHNSON2020_DERMO_GILL_EPIGBS`
-  (PRJNA604121) is `summarized` on the lead assembly; 28 of 40 libraries
-  pass.
+- **Phases 3 to 5, studies.** Six studies are `summarized` on both
+  assemblies, each with SNP mask v1 for that assembly
+  (`data/reference/snp_masks.yaml`: 7.7% of CpGs masked on
+  `GCF_002022765.2`, 10.7% on `GCF_053477285.1`, called from the 2024 WGBS
+  study). Libraries passing the QC gate, lead / check assembly:
+
+  | Study | Chemistry | Pass |
+  |---|---|---|
+  | `VENKATARAMAN2020_OA_GONAD_MBDBS` (PRJNA513384) | MBD-BS | 9 / 9 of 10 |
+  | `VENKATARAMAN2024_PCO2_GONAD_WGBS` (PRJNA1089235) | WGBS | 26 / 26 of 26 |
+  | `JOHNSON2020_DERMO_GILL_EPIGBS` (PRJNA604121) | epiGBS | 28 / 27 of 40 |
+  | `JOHNSON2020_SALINITY_GILL_EPIGBS` (PRJNA488288) | epiGBS | 46 / 45 of 77 |
+  | `DOWNEYWALL2020_OA_MANTLE_MBDBS` (PRJNA594029) | MBD-BS | 23 / 23 of 23 |
+  | `ROBERTS2018_CRUDE_OIL_GILL_MBDBS` (PRJNA449904) | MBD-BS | 4 / 4 of 6 |
+
+  The QC gate has thresholds for each chemistry; the MBD-BS and epiGBS ones
+  are provisional. `ROBERTS2018_CRUDE_OIL_GILL_MBDBS` runs with Bismark's
+  `filter_non_conversion` (`filter_non_conversion = true` in its config),
+  which removes its large unconverted read fraction.
+  `MCDONOUGH2026_HYPOXIA_METHYLRAD` (PRJNA1327452) is `excluded`: MethylRAD
+  gives tag counts, not methylation proportions, no workflow handles it, and
+  it has about 0.68 M usable reads per sample.
+- **Phase 8, second-assembly check, part 1.** `whale assembly-check`
+  compares methylation level per library and per gene between the two
+  assemblies for the first four studies ([docs/assembly_check.md](docs/assembly_check.md)).
 
 Still to do:
 
-- **Phase 5:** PRJNA594029, PRJNA488288, PRJNA449904 and PRJNA899931 on the
-  lead assembly; PRJNA1327452 (MethylRAD) processed or excluded.
-- **Phase 8, second-assembly check:** no study has run on `GCF_053477285.1`
-  with its mask. The 2024 WGBS and 2020 Dermo studies have no recorded run on
-  it at all, and the 2020 MBD-BS run on it predates the mask.
+- **Phase 5:** `URI2022_NUTRIENT_GUT_MBDBS` (PRJNA899931). Its runs are filed
+  under "oyster metagenome", the deposit does not label the treatment
+  groups, and its libraries have about 1 M read pairs each; waiting on the
+  submitters for the design and whether deeper data exist.
+- **Phase 5:** paper replication reports for the studies with a paper.
+- **Phase 6, expression,** and **phase 7, cross-study views:** not started.
+- **Phase 8:** the assembly check for `DOWNEYWALL2020_OA_MANTLE_MBDBS` and
+  `ROBERTS2018_CRUDE_OIL_GILL_MBDBS`; differential results and RNA-seq on
+  both assemblies.
 
 The data host directory in `data/data_host.yaml` is on gannet. Methylomes
 are uploaded there from klone, and one was downloaded back and checked
