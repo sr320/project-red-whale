@@ -1,32 +1,16 @@
 # Written by `whale record-rnaseq` from this study's RNA-seq run (workflows/rnaseq).
 study_id: JOHNSON2020_DERMO_GILL_EPIGBS
-generated_on: '2026-12-13'
-nextflow_run: chaotic_golick
-commit: 54f7b7c7fa77f1a05bb3b13f849dbb07bc0a164c
+generated_on: '2026-12-14'
+nextflow_run: romantic_linnaeus
+commit: 3e35d6284cf0512cfa27fcf3856a46ff4c6dd3ba
 genome_assembly: GCF_053477285.1
 quantifier:
   salmon: 1.10.3
   decoys: true
   kmer: 31
 libraries: 40
-passed: 32
-failed:
-- sample_id: SRR10995873
-  reasons: mapped fragments 929076 < 1000000
-- sample_id: SRR10995876
-  reasons: mapped fragments 848689 < 1000000
-- sample_id: SRR10995886
-  reasons: mapped fragments 990148 < 1000000
-- sample_id: SRR10995896
-  reasons: mapped fragments 872430 < 1000000
-- sample_id: SRR10995898
-  reasons: mapped fragments 956870 < 1000000
-- sample_id: SRR10995902
-  reasons: mapped fragments 698355 < 1000000
-- sample_id: SRR10995903
-  reasons: mapped fragments 964342 < 1000000
-- sample_id: SRR10995910
-  reasons: mapped fragments 879585 < 1000000
+passed: 40
+failed: []
 layouts:
 - SE
 strandedness:
@@ -70,7 +54,7 @@ qc:
     sd: 837.0
 genes:
   universe: 33982
-  tpm_ge1_in_every_passing_library: 10898
+  tpm_ge1_in_every_passing_library: 10617
   matrices:
   - gene_tpm.tsv.gz
   - gene_counts.tsv.gz
