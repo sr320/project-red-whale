@@ -1,0 +1,87 @@
+# Written by `whale record-rnaseq` from this study's RNA-seq run (workflows/rnaseq).
+study_id: VENKATARAMAN2024_PCO2_GONAD_WGBS
+generated_on: '2026-12-14'
+nextflow_run: suspicious_meitner
+commit: b2d129799dab62d99be000d6917a61ffa1d7c9b8
+genome_assembly: GCF_002022765.2
+quantifier:
+  salmon: 1.10.3
+  decoys: true
+  kmer: 31
+libraries: 26
+passed: 16
+failed:
+- sample_id: SRR28381274
+  reasons: mapping 14.146% < 30.0%
+- sample_id: SRR28381275
+  reasons: mapping 26.49% < 30.0%
+- sample_id: SRR28381280
+  reasons: mapping 10.452% < 30.0%
+- sample_id: SRR28381287
+  reasons: mapping 7.957% < 30.0%
+- sample_id: SRR28381289
+  reasons: mapping 11.292% < 30.0%
+- sample_id: SRR28381293
+  reasons: mapping 11.036% < 30.0%
+- sample_id: SRR28381294
+  reasons: mapping 10.627% < 30.0%
+- sample_id: SRR28381296
+  reasons: mapping 10.502% < 30.0%
+- sample_id: SRR28381297
+  reasons: mapping 10.892% < 30.0%
+- sample_id: SRR28381298
+  reasons: mapping 10.624% < 30.0%
+layouts:
+- PE
+strandedness:
+  reverse: 18
+  unstranded: 8
+mixed_strandedness: true
+qc:
+  reads_in:
+    n: 26
+    median: 24260754.5
+    mean: 28026860.73
+    min: 20255295.0
+    max: 67430692.0
+    sd: 10153544.73
+  mapping_pct:
+    n: 26
+    median: 44.98
+    mean: 34.59
+    min: 7.96
+    max: 52.97
+    sd: 18.37
+  decoy_pct:
+    n: 26
+    median: 7.43
+    mean: 9.9
+    min: 5.39
+    max: 19.18
+    sd: 4.38
+  fragments_mapped:
+    n: 26
+    median: 10179820.5
+    mean: 8486246.12
+    min: 1612822.0
+    max: 14848445.0
+    sd: 4138590.61
+  genes_tpm_ge1:
+    n: 26
+    median: 23469.0
+    mean: 26058.42
+    min: 18972.0
+    max: 35315.0
+    sd: 6603.74
+genes:
+  universe: 38166
+  tpm_ge1_in_every_passing_library: 13228
+  matrices:
+  - gene_tpm.tsv.gz
+  - gene_counts.tsv.gz
+  - gene_length.tsv.gz
+files:
+  files: 290
+  bytes: 160288107
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-red-whale/rnaseq/VENKATARAMAN2024_PCO2_GONAD_WGBS/GCF_002022765.2/
