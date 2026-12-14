@@ -64,7 +64,7 @@
    "id": "C03",
    "source": "JK2020",
    "where": "Results 3.3; Discussion 4.2 (\"approximately 14%\")",
-   "statement": "13.9% of genomic cytosines were identified as methylated from the Bismark mapping results; the Discussion rounds this to about 14% of the genome being methylated and likens it to 15% in C. gigas. Read here as Bismark's whole-library CpG methylation percentage (non-deduplicated reads); the sentence could also mean the share of cytosines called methylated.",
+   "statement": "13.9% of genomic cytosines were identified as methylated from the Bismark mapping results; the Discussion rounds this to about 14% of the genome being methylated and likens it to 15% in a congeneric oyster species. Read here as Bismark's whole-library CpG methylation percentage (non-deduplicated reads); the sentence could also mean the share of cytosines called methylated.",
    "kind": "global_level",
    "verdict": "replicated",
    "re_derived": "14.60% (mean over 46 samples, all samples; CpG calls pooled per library); paper 13.9%",

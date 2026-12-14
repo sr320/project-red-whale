@@ -110,7 +110,7 @@ claims:
     statement: >-
       13.9% of genomic cytosines were identified as methylated from the Bismark mapping results;
       the Discussion rounds this to about 14% of the genome being methylated and likens it to 15%
-      in C. gigas. Read here as Bismark's whole-library CpG methylation percentage (non-deduplicated
+      in a congeneric oyster species. Read here as Bismark's whole-library CpG methylation percentage (non-deduplicated
       reads); the sentence could also mean the share of cytosines called methylated.
     kind: global_level
     check:
