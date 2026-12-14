@@ -62,7 +62,15 @@ data_availability:
 quality_flags:
 - no_spike_in
 limitations: 'One WGBS study: no cross-study statement about the whole genome rests on more than this
-  (PLAN.md §2).'
+  (PLAN.md §2). The male (sperm) RNA-seq is mostly genomic DNA: all 10 male libraries fail the RNA-seq
+  QC gate on the lead assembly (mapping 8-26%, against 40-53% for females). 8 of the 10 are unstranded
+  (45-50% of reads on the gene strand, against under 1% for the 16 reverse-stranded female libraries).
+  A read check (1M pairs a library, minimap2 to GCF_002022765.2, 2026-12-14) put 3 of those 8 at 18-22%
+  exon, 44-47% intron, 34-35% intergenic and 0.1% mitochondrial, close to the genome itself (12.7%
+  exon, 46% intron, 41% intergenic): roughly three quarters genomic DNA. The 2 stranded male libraries
+  were partly contaminated (21-26% intergenic). Likely cause: DNA and RNA were extracted together, and
+  sperm holds little RNA. Kept out of expression analysis by the default gate (user decision,
+  2026-12-14); expression here rests on the 16 female libraries (8 control, 8 exposed).'
 provenance:
   registered_by: Phase 1 sweep (Claude, for S. Roberts)
   date_registered: '2026-12-01'
