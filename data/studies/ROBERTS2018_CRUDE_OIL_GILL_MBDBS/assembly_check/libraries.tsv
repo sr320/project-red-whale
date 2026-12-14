@@ -1,0 +1,7 @@
+sample_id	condition	mapping_pct_lead	mapping_pct_check	mapping_pct_diff	cpgs_5x_lead	cpgs_5x_check	cpgs_5x_ratio	cpg_meth_pct_lead	cpg_meth_pct_check	cpg_meth_pct_diff	qc_pass_lead	qc_pass_check	gene_r
+SRR6995993	oil_25_000ppm	50.0	55.8	5.8	802295.0	870161.0	1.085	52.543	52.93	0.387	true	true	0.9376
+SRR6995994	oil_25_000ppm	28.0	30.7	2.7	42457.0	48047.0	1.132	77.614	77.98	0.366	false	false	
+SRR6995995	unexposed	49.9	55.6	5.7	958258.0	1026502.0	1.071	51.554	52.018	0.464	true	true	0.939
+SRR6995996	oil_25_000ppm	47.4	52.7	5.3	867381.0	952861.0	1.099	50.515	51.088	0.573	true	true	0.9437
+SRR6995997	unexposed	44.8	49.7	4.9	273863.0	290169.0	1.06	71.716	72.078	0.362	false	false	
+SRR6995998	unexposed	38.9	42.9	4.0	903167.0	1012604.0	1.121	32.054	32.721	0.667	true	true	0.9483
