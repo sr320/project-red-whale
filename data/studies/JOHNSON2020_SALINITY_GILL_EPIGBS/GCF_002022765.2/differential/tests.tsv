@@ -1,0 +1,13 @@
+job_id	analysis	units	outliers	region	genes_tested	coef	n_sig	up	down	large	lambda	note
+main	all_units	46		gene_body	327	siteLF	0	0	0	0	1.112	
+main	all_units	46		gene_body	327	siteSL	3	3	0	2	1.359	
+main	all_units	46		gene_body	327	siteVB	1	1	0	1	1.368	
+main	all_units	46		promoter	10	siteLF	0	0	0	0	0.099	
+main	all_units	46		promoter	10	siteSL	0	0	0	0	0.133	
+main	all_units	46		promoter	10	siteVB	0	0	0	0	0.847	
+main	without_pca_outliers	44	SRR7767127,SRR7767169	gene_body	383	siteLF	0	0	0	0	1.062	
+main	without_pca_outliers	44	SRR7767127,SRR7767169	gene_body	383	siteSL	2	2	0	1	1.299	
+main	without_pca_outliers	44	SRR7767127,SRR7767169	gene_body	383	siteVB	1	1	0	1	1.547	
+main	without_pca_outliers	44	SRR7767127,SRR7767169	promoter	11	siteLF	0	0	0	0	0.124	
+main	without_pca_outliers	44	SRR7767127,SRR7767169	promoter	11	siteSL	0	0	0	0	0.243	
+main	without_pca_outliers	44	SRR7767127,SRR7767169	promoter	11	siteVB	0	0	0	0	1.144	

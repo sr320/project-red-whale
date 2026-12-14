@@ -1,0 +1,13 @@
+job_id	analysis	units	outliers	region	genes_tested	coef	n_sig	up	down	large	lambda	note
+main	all_units	28		gene_body	5088	infectionB	20	10	10	10	1.323	
+main	all_units	28		gene_body	5088	infectionC	4	3	1	4	1.419	
+main	all_units	28		gene_body	5088	infectionD	11	2	9	7	1.473	
+main	all_units	28		promoter	403	infectionB	1	1	0	0	0.783	
+main	all_units	28		promoter	403	infectionC	0	0	0	0	0.919	
+main	all_units	28		promoter	403	infectionD	1	1	0	1	0.97	
+main	without_pca_outliers	27	SAMN13955532	gene_body	5238	infectionB	20	12	8	12	1.209	
+main	without_pca_outliers	27	SAMN13955532	gene_body	5238	infectionC	13	8	5	9	1.291	
+main	without_pca_outliers	27	SAMN13955532	gene_body	5238	infectionD	16	4	12	11	1.365	
+main	without_pca_outliers	27	SAMN13955532	promoter	426	infectionB	1	1	0	0	0.802	
+main	without_pca_outliers	27	SAMN13955532	promoter	426	infectionC	0	0	0	0	0.884	
+main	without_pca_outliers	27	SAMN13955532	promoter	426	infectionD	1	1	0	1	1.003	
