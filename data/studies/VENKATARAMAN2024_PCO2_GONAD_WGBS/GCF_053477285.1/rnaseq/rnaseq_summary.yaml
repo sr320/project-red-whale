@@ -1,0 +1,83 @@
+# Written by `whale record-rnaseq` from this study's RNA-seq run (workflows/rnaseq).
+study_id: VENKATARAMAN2024_PCO2_GONAD_WGBS
+generated_on: '2026-12-14'
+nextflow_run: suspicious_meitner
+commit: b2d129799dab62d99be000d6917a61ffa1d7c9b8
+genome_assembly: GCF_053477285.1
+quantifier:
+  salmon: 1.10.3
+  decoys: true
+  kmer: 31
+libraries: 26
+passed: 18
+failed:
+- sample_id: SRR28381280
+  reasons: mapping 13.53% < 30.0%
+- sample_id: SRR28381287
+  reasons: mapping 11.458% < 30.0%
+- sample_id: SRR28381289
+  reasons: mapping 14.351% < 30.0%
+- sample_id: SRR28381293
+  reasons: mapping 14.245% < 30.0%
+- sample_id: SRR28381294
+  reasons: mapping 13.76% < 30.0%
+- sample_id: SRR28381296
+  reasons: mapping 13.419% < 30.0%
+- sample_id: SRR28381297
+  reasons: mapping 14.323% < 30.0%
+- sample_id: SRR28381298
+  reasons: mapping 13.596% < 30.0%
+layouts:
+- PE
+strandedness:
+  reverse: 18
+  unstranded: 8
+mixed_strandedness: true
+qc:
+  reads_in:
+    n: 26
+    median: 24260754.5
+    mean: 28026860.73
+    min: 20255295.0
+    max: 67430692.0
+    sd: 10153544.73
+  mapping_pct:
+    n: 26
+    median: 49.47
+    mean: 39.18
+    min: 11.46
+    max: 58.28
+    sd: 18.63
+  decoy_pct:
+    n: 26
+    median: 8.33
+    mean: 11.47
+    min: 5.78
+    max: 23.41
+    sd: 5.85
+  fragments_mapped:
+    n: 26
+    median: 11192048.5
+    mean: 9657304.23
+    min: 2322649.0
+    max: 16128550.0
+    sd: 4112413.49
+  genes_tpm_ge1:
+    n: 26
+    median: 20910.0
+    mean: 23632.62
+    min: 16494.0
+    max: 32563.0
+    sd: 6522.35
+genes:
+  universe: 33982
+  tpm_ge1_in_every_passing_library: 11791
+  matrices:
+  - gene_tpm.tsv.gz
+  - gene_counts.tsv.gz
+  - gene_length.tsv.gz
+files:
+  files: 290
+  bytes: 155464663
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-red-whale/rnaseq/VENKATARAMAN2024_PCO2_GONAD_WGBS/GCF_053477285.1/
