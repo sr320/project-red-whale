@@ -14,24 +14,24 @@
     "fastp_args": "",
     "se_adapter": "AGATCGGAAGAGCACACGTCTGAACTCCAGTCA",
     "tag_seq": true,
-    "rnaseq_min_mapping": 30.0,
-    "rnaseq_min_mapped": 1000000,
+    "rnaseq_min_mapping": 20.0,
+    "rnaseq_min_mapped": 500000,
     "rnaseq_min_genes": 1000,
     "profile": "klone",
     "nextflow_version": "26.04.6",
-    "run_name": "chaotic_golick",
-    "commit": "54f7b7c7fa77f1a05bb3b13f849dbb07bc0a164c",
+    "run_name": "romantic_linnaeus",
+    "commit": "3e35d6284cf0512cfa27fcf3856a46ff4c6dd3ba",
     "session": "d8b92ec8-9275-4984-86a0-f3ee741ac4c5"
   },
   "tool_versions": {
     "FASTQC": {
       "fastqc": "0.12.1"
     },
-    "FASTP": {
-      "fastp": "0.23.4"
-    },
     "SALMON_QUANT": {
       "salmon": "1.10.3"
+    },
+    "FASTP": {
+      "fastp": "0.23.4"
     },
     "MULTIQC": {
       "multiqc": "1.33"
