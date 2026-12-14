@@ -1,0 +1,23 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: MCDONOUGH2026_HYPOXIA_METHYLRAD
+accession: PRJNA1327452
+part: null
+stage: excluded
+profile: desktop
+machine: Hete
+claimed_by: Steven Roberts
+claimed_on: '2026-12-13'
+nextflow_run: null
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-13'
+  machine: Hete
+  note: null
+- stage: excluded
+  date: '2026-12-13'
+  machine: Hete
+  note: MethylRAD tag counts (no methylation proportion, enrichment tier, never pooled);
+    no workflow handles site tags; about 0.68 M usable reads per sample. Reasons in
+    the study YAML curation notes.
