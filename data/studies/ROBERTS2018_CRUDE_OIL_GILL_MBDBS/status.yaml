@@ -1,0 +1,64 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: ROBERTS2018_CRUDE_OIL_GILL_MBDBS
+accession: PRJNA449904
+part: null
+stage: summarized
+profile: klone
+machine: klone
+claimed_by: Steven Roberts
+claimed_on: '2026-12-12'
+nextflow_run: lonely_yalow
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-12'
+  machine: Hete
+  note: null
+- stage: registered
+  date: '2026-12-12'
+  machine: Hete
+  note: null
+- stage: fastq_staged
+  date: '2026-12-12'
+  machine: klone
+  note: 6 files, 12.5 GB, MD5 verified
+- stage: fastq_staged
+  date: '2026-12-12'
+  machine: klone
+  note: 6 files, 12.5 GB, MD5 verified
+- stage: fastq_staged
+  date: '2026-12-12'
+  machine: klone
+  note: 6 files, 12.5 GB, MD5 verified
+- stage: aligned
+  date: '2026-12-13'
+  machine: klone
+  note: 6 libraries aligned; median mapping 46.1%
+- stage: called
+  date: '2026-12-13'
+  machine: klone
+  note: CpG calls for 6 libraries (run lonely_yalow)
+- stage: qc_passed
+  date: '2026-12-13'
+  machine: klone
+  note: '4 of 6 libraries pass the QC gate; failed: SRR6995994, SRR6995997'
+- stage: summarized
+  date: '2026-12-13'
+  machine: klone
+  note: summaries committed; 42 files on gannet
+assemblies:
+  GCF_002022765.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-13'
+    machine: klone
+    nextflow_run: lonely_yalow
+    note: summaries committed; 42 files on gannet
+  GCF_053477285.1:
+    role: check
+    stage: summarized
+    date: '2026-12-13'
+    machine: klone
+    nextflow_run: spontaneous_moriondo
+    note: summaries committed; 42 files on gannet

@@ -1,0 +1,46 @@
+{
+  "study_id": "ROBERTS2018_CRUDE_OIL_GILL_MBDBS",
+  "bioproject": "PRJNA449904",
+  "date_generated": "2026-12-12",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA449904&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "isolation_source"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 6
+  },
+  "n_runs": 6,
+  "n_libraries": 6,
+  "n_biosamples": 6,
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 2500"
+  ],
+  "group_sizes_runs": {
+    "oil_25_000ppm": 3,
+    "unexposed": 3
+  },
+  "group_sizes_libraries": {
+    "oil_25_000ppm": 3,
+    "unexposed": 3
+  },
+  "min_group_libraries": 3,
+  "total_fastq_bytes": 12496699084,
+  "fastq_sources": {
+    "fastq_ftp": 6,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/ROBERTS2018_CRUDE_OIL_GILL_MBDBS/samplesheet.tsv": "0c4d872f17770b28f746c7c1101dc548559d3784f348ab342cf37646e9aae76c",
+    "data/studies/ROBERTS2018_CRUDE_OIL_GILL_MBDBS/fastq_manifest.tsv": "80615ed8d96db08ac1aa3770019252e77b9bf7677781496d55ad2bfe5f33fb9d"
+  }
+}
