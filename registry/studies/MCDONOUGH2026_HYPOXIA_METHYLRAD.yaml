@@ -34,7 +34,19 @@ paired_rnaseq:
   relationship: none
   bioproject: null
   notes: No RNA-seq.
-factors: []
+factors:
+- factor_id: phase1_oxygen
+  factor_original: 'Phase 1 treatment (August 2018, 18 days, 13 days of diel-cycling hypoxia to 0.5 mg/L O2), from
+    the paper; the deposit does not label samples. First letter of the paper''s CC/CH/HC/HH.'
+  factor_standardized: hypoxia
+  levels: ['control', 'hypoxia']
+  reference_level: 'control'
+- factor_id: phase2_oxygen
+  factor_original: 'Phase 2 treatment (October-November 2018, 18 days, 14 days of diel-cycling hypoxia), 60 days
+    after Phase 1, fully crossed with it; n = 5 per combination. Second letter of CC/CH/HC/HH.'
+  factor_standardized: hypoxia
+  levels: ['control', 'hypoxia']
+  reference_level: 'control'
 goals:
 - 1
 data_availability:
@@ -46,6 +58,8 @@ data_availability:
     comparisons); Supplementary Table 1 gives reads per sample.'
 quality_flags:
 - enrichment_assay
+- design_from_paper
+- sex_unknown
 limitations: 'EXCLUDED (2026-12-13). Not bisulfite: tag counts, not methylation proportions, so it
   cannot be pooled with any other study here; no workflow handles MethylRAD site tags; about 0.68 M usable
   reads per sample.'
