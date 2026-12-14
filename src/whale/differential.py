@@ -269,7 +269,11 @@ def command(repo: Path, study_id: str, engine: str, assembly: str | None = None)
         return ["docker", "run", "--rm", "--platform", "linux/amd64", "-v", f"{Path(repo).resolve()}:/repo",
                 "-w", "/repo", DSS_IMAGE, *args]
     if engine == "apptainer":
-        return ["apptainer", "exec", "--bind", f"{Path(repo).resolve()}:/repo", "--pwd", "/repo",
+        # R in the container must not read the user's ~/.Renviron or ~/.Rprofile: on klone they
+        # point at packages built for the host, and the home folder is mounted even with
+        # --no-home (/mmfs1 is a system bind). Seen 2026-12-13: bsseq failed to load (GLIBC).
+        return ["apptainer", "exec", "--env", "R_ENVIRON_USER=/dev/null", "--env", "R_PROFILE_USER=/dev/null",
+                "--bind", f"{Path(repo).resolve()}:/repo", "--pwd", "/repo",
                 f"docker://{DSS_IMAGE}", *args]
     if engine == "local":
         return args

@@ -220,7 +220,9 @@ def test_command_engines(repo):
                                             f"data/studies/S/{LEAD}/differential"]
     assert command(repo, "S", "local", CHECK)[-1] == f"data/studies/S/{CHECK}/differential"
     assert command(repo, "S", "docker")[:3] == ["docker", "run", "--rm"]
-    assert command(repo, "S", "apptainer")[0] == "apptainer"
+    apptainer = command(repo, "S", "apptainer")
+    assert apptainer[:2] == ["apptainer", "exec"]
+    assert "R_ENVIRON_USER=/dev/null" in apptainer and "R_PROFILE_USER=/dev/null" in apptainer
     with pytest.raises(DifferentialError):
         command(repo, "S", "conda")
 
