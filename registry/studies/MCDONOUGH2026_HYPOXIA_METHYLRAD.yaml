@@ -22,7 +22,7 @@ platform: Illumina HiSeq 2500
 samples:
   n_runs: 20
   n_libraries: 20
-  sample_unit: unknown
+  sample_unit: individual
   pool_size: null
   tissues:
   - whole_body
@@ -40,12 +40,15 @@ goals:
 data_availability:
   raw_data_available: true
   fastq_size_gb: 0.6
-  published_dml_dmr_tables: null
-  access_notes: 'Run counts and sizes: ENA portal API, read_run, 2026-12-01.'
+  published_dml_dmr_tables: true
+  access_notes: 'Run counts and sizes: ENA portal API, read_run, 2026-12-01. Published tables: the paper''s
+    Supplementary Table 2 lists differentially methylated genes (DESeq2 on tag counts per gene, six pairwise
+    comparisons); Supplementary Table 1 gives reads per sample.'
 quality_flags:
 - enrichment_assay
-limitations: 'Not bisulfite: tag counts, not methylation proportions. Cannot be pooled with any other
-  study here.'
+limitations: 'EXCLUDED (2026-12-13). Not bisulfite: tag counts, not methylation proportions, so it
+  cannot be pooled with any other study here; no workflow handles MethylRAD site tags; about 0.68 M usable
+  reads per sample.'
 provenance:
   registered_by: Phase 1 sweep (Claude, for S. Roberts)
   date_registered: '2026-12-01'
@@ -53,7 +56,23 @@ provenance:
     strategies misses it. Paper names this BioProject (Europe PMC full text). MethylRAD: tags at methylated
     sites, no bisulfite. Juvenile oysters, whole body, two-phase hypoxia design (four treatment combinations,
     five each). NO WORKFLOW handles MethylRAD yet (assay_chemistry.yaml). Whether each sample is one animal
-    was not confirmed.'
+    was not confirmed.
+    2026-12-13, from the paper (Europe PMC full text, PMC13182035): one juvenile oyster per library (whole
+    body, 3-4 months old at the start, Horn Point Hatchery stock held at SERC, Rhode River, Chesapeake Bay);
+    a subset of the ambient-temperature oysters of Donelan et al. 2021. Phase 1 (August 2018, 18 days, 13
+    days of diel-cycling hypoxia to 0.5 mg/L) and Phase 2 (October-November 2018, 18 days, 14 days of
+    hypoxia) 60 days apart, fully crossed: CC, CH, HC, HH, n = 5 each, from 12 tanks. FspEI digestion,
+    one HiSeq 2500 lane, PE150. The authors kept 20-40 bp reads with a central methylation site, aligned
+    with Bowtie2 (--very-sensitive --local) to GCF_002022765.2, counted tags per gene with featureCounts and
+    tested with DESeq2. Of 802 M raw reads, 13 M remained after trimming, filtering and proper pairing
+    (mean 0.675 M per sample). Main result: HC differs most (196 DMGs CH vs HC, 77 HH vs HC, 12 CC vs HC).
+    DECISION 2026-12-13 (PLAN.md section 8, decision 8): excluded for now. (1) MethylRAD counts tags at
+    methylated FspEI sites; it gives no methylation proportion and sits in the enrichment tier, never pooled.
+    (2) No workflow handles it: workflows/enrichment counts fragments in 1 kb tiles and was not written for
+    32 bp site tags. (3) About 0.68 M usable reads per sample leaves too little for any per-CpG use.
+    Its value to this resource would be the published within-study result (Supplementary Table 2), not a
+    re-processed methylome. Reopen with `whale set-status --stage claimed --force` if a site-tag workflow
+    is added.'
   source_links:
   - https://doi.org/10.1186/s12864-026-12808-6
   - https://doi.org/10.5281/zenodo.17902787
