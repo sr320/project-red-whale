@@ -1,0 +1,102 @@
+# Written by `whale record-rnaseq` from this study's RNA-seq run (workflows/rnaseq).
+study_id: JOHNSON2020_DERMO_GILL_EPIGBS
+generated_on: '2026-12-13'
+nextflow_run: chaotic_golick
+commit: 54f7b7c7fa77f1a05bb3b13f849dbb07bc0a164c
+genome_assembly: GCF_002022765.2
+quantifier:
+  salmon: 1.10.3
+  decoys: true
+  kmer: 31
+libraries: 40
+passed: 22
+failed:
+- sample_id: SRR10995873
+  reasons: mapped fragments 690929 < 1000000
+- sample_id: SRR10995874
+  reasons: mapped fragments 786593 < 1000000
+- sample_id: SRR10995876
+  reasons: mapping 28.506% < 30.0%; mapped fragments 621013 < 1000000
+- sample_id: SRR10995877
+  reasons: mapped fragments 950283 < 1000000
+- sample_id: SRR10995884
+  reasons: mapped fragments 981769 < 1000000
+- sample_id: SRR10995885
+  reasons: mapped fragments 947206 < 1000000
+- sample_id: SRR10995886
+  reasons: mapping 28.276% < 30.0%; mapped fragments 780543 < 1000000
+- sample_id: SRR10995896
+  reasons: mapped fragments 663354 < 1000000
+- sample_id: SRR10995898
+  reasons: mapping 27.761% < 30.0%; mapped fragments 666379 < 1000000
+- sample_id: SRR10995901
+  reasons: mapped fragments 930668 < 1000000
+- sample_id: SRR10995902
+  reasons: mapping 25.052% < 30.0%; mapped fragments 477005 < 1000000
+- sample_id: SRR10995903
+  reasons: mapped fragments 743495 < 1000000
+- sample_id: SRR10995904
+  reasons: mapped fragments 961781 < 1000000
+- sample_id: SRR10995905
+  reasons: mapped fragments 951896 < 1000000
+- sample_id: SRR10995906
+  reasons: mapped fragments 949915 < 1000000
+- sample_id: SRR10995907
+  reasons: mapped fragments 894610 < 1000000
+- sample_id: SRR10995910
+  reasons: mapping 28.718% < 30.0%; mapped fragments 677016 < 1000000
+- sample_id: SRR10995911
+  reasons: mapping 29.933% < 30.0%; mapped fragments 869182 < 1000000
+layouts:
+- SE
+strandedness:
+  forward: 40
+mixed_strandedness: false
+qc:
+  reads_in:
+    n: 40
+    median: 3544566.5
+    mean: 3634100.45
+    min: 2459822.0
+    max: 6414956.0
+    sd: 724232.52
+  mapping_pct:
+    n: 40
+    median: 36.19
+    mean: 36.09
+    min: 25.05
+    max: 46.24
+    sd: 4.86
+  decoy_pct:
+    n: 40
+    median: 7.46
+    mean: 7.34
+    min: 5.18
+    max: 9.28
+    sd: 1.06
+  fragments_mapped:
+    n: 40
+    median: 1063428.0
+    mean: 1064194.05
+    min: 477005.0
+    max: 1747387.0
+    sd: 294894.03
+  genes_tpm_ge1:
+    n: 40
+    median: 19859.5
+    mean: 20013.03
+    min: 18570.0
+    max: 21611.0
+    sd: 927.38
+genes:
+  universe: 38166
+  tpm_ge1_in_every_passing_library: 11402
+  matrices:
+  - gene_tpm.tsv.gz
+  - gene_counts.tsv.gz
+  - gene_length.tsv.gz
+files:
+  files: 364
+  bytes: 179411211
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-red-whale/rnaseq/JOHNSON2020_DERMO_GILL_EPIGBS/GCF_002022765.2/

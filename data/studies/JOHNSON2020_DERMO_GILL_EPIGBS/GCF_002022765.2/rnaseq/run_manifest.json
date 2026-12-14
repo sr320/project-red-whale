@@ -1,0 +1,118 @@
+{
+  "params": {
+    "study_id": "JOHNSON2020_DERMO_GILL_EPIGBS",
+    "workflow": "rnaseq",
+    "genome_assembly": "GCF_002022765.2",
+    "assemblies_in_run": [
+      "GCF_002022765.2",
+      "GCF_053477285.1"
+    ],
+    "salmon_decoys": true,
+    "salmon_kmer": 31,
+    "salmon_index_args": "",
+    "salmon_quant_args": "",
+    "fastp_args": "",
+    "se_adapter": "AGATCGGAAGAGCACACGTCTGAACTCCAGTCA",
+    "tag_seq": true,
+    "rnaseq_min_mapping": 30.0,
+    "rnaseq_min_mapped": 1000000,
+    "rnaseq_min_genes": 1000,
+    "profile": "klone",
+    "nextflow_version": "26.04.6",
+    "run_name": "chaotic_golick",
+    "commit": "54f7b7c7fa77f1a05bb3b13f849dbb07bc0a164c",
+    "session": "d8b92ec8-9275-4984-86a0-f3ee741ac4c5"
+  },
+  "tool_versions": {
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "FASTP": {
+      "fastp": "0.23.4"
+    },
+    "SALMON_QUANT": {
+      "salmon": "1.10.3"
+    },
+    "MULTIQC": {
+      "multiqc": "1.33"
+    },
+    "SALMON_INDEX": {
+      "salmon": "1.10.3"
+    }
+  },
+  "salmon_index": {
+    "salmon": "1.10.3",
+    "kmer": 31,
+    "decoys": true,
+    "index_args": "",
+    "transcripts": "rna.fna",
+    "transcripts_sha256": "1ff16a9d81e7e62d38e5e070c047f81e1245f83d8c3535fd79c5fe0f6d938116",
+    "genome_sha256": "e820a2b3360d61c6b12dbdf2c679b4e28952525758e25341238c47220b675560",
+    "decoy_sequences": 11
+  },
+  "matrices": {
+    "samples": [
+      "SRR10995873",
+      "SRR10995874",
+      "SRR10995875",
+      "SRR10995876",
+      "SRR10995877",
+      "SRR10995878",
+      "SRR10995879",
+      "SRR10995880",
+      "SRR10995881",
+      "SRR10995882",
+      "SRR10995883",
+      "SRR10995884",
+      "SRR10995885",
+      "SRR10995886",
+      "SRR10995887",
+      "SRR10995888",
+      "SRR10995889",
+      "SRR10995890",
+      "SRR10995891",
+      "SRR10995892",
+      "SRR10995893",
+      "SRR10995894",
+      "SRR10995895",
+      "SRR10995896",
+      "SRR10995897",
+      "SRR10995898",
+      "SRR10995899",
+      "SRR10995900",
+      "SRR10995901",
+      "SRR10995902",
+      "SRR10995903",
+      "SRR10995904",
+      "SRR10995905",
+      "SRR10995906",
+      "SRR10995907",
+      "SRR10995908",
+      "SRR10995909",
+      "SRR10995910",
+      "SRR10995911",
+      "SRR10995912"
+    ],
+    "transcripts_quantified": 66451,
+    "transcripts_in_tx2gene": 66451,
+    "transcripts_not_in_tx2gene": 0,
+    "transcripts_not_in_tx2gene_examples": [],
+    "genes": 38166,
+    "tx2gene_genes_without_quantified_transcript": 662,
+    "aggregation": "tximport countsFromAbundance='no': TPM and counts summed per gene; length = TPM-weighted mean effective length (plain mean when TPM is 0)"
+  },
+  "inputs": {
+    "samplesheet": {
+      "name": "samplesheet.tsv",
+      "sha256": "68a870c0df4fdc6995c275f22e45638e1398d1f1d12c9ee3f36bcc0ca82d28a7"
+    },
+    "transcripts": {
+      "name": "rna.fna",
+      "sha256": "1ff16a9d81e7e62d38e5e070c047f81e1245f83d8c3535fd79c5fe0f6d938116"
+    },
+    "tx2gene": {
+      "name": "tx2gene.tsv",
+      "sha256": "d7dc07a4bf5f63e5462b66807cfd415d74891e2376b94a65b7ea7458886776a0"
+    }
+  }
+}
