@@ -1,0 +1,104 @@
+{
+  "params": {
+    "study_id": "VENKATARAMAN2024_PCO2_GONAD_WGBS",
+    "workflow": "rnaseq",
+    "genome_assembly": "GCF_053477285.1",
+    "assemblies_in_run": [
+      "GCF_002022765.2",
+      "GCF_053477285.1"
+    ],
+    "salmon_decoys": true,
+    "salmon_kmer": 31,
+    "salmon_index_args": "",
+    "salmon_quant_args": "",
+    "fastp_args": "",
+    "se_adapter": "AGATCGGAAGAGCACACGTCTGAACTCCAGTCA",
+    "tag_seq": false,
+    "rnaseq_min_mapping": 30.0,
+    "rnaseq_min_mapped": 1000000,
+    "rnaseq_min_genes": 1000,
+    "profile": "klone",
+    "nextflow_version": "26.04.6",
+    "run_name": "suspicious_meitner",
+    "commit": "b2d129799dab62d99be000d6917a61ffa1d7c9b8",
+    "session": "f887383f-703e-4267-8439-9682a27de93e"
+  },
+  "tool_versions": {
+    "FASTP": {
+      "fastp": "0.23.4"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "SALMON_QUANT": {
+      "salmon": "1.10.3"
+    },
+    "MULTIQC": {
+      "multiqc": "1.33"
+    },
+    "SALMON_INDEX": {
+      "salmon": "1.10.3"
+    }
+  },
+  "salmon_index": {
+    "salmon": "1.10.3",
+    "kmer": 31,
+    "decoys": true,
+    "index_args": "",
+    "transcripts": "rna.fna",
+    "transcripts_sha256": "65d5012a1ba21aa3d9036332e6a342f27cd6dd5f8ced915b8e548ff063208c2c",
+    "genome_sha256": "683a647ca8cffcb6e0ac50a407df17a397c3a812fc0d9b41d7fe920382cecf65",
+    "decoy_sequences": 10
+  },
+  "matrices": {
+    "samples": [
+      "SRR28381271",
+      "SRR28381272",
+      "SRR28381274",
+      "SRR28381275",
+      "SRR28381276",
+      "SRR28381277",
+      "SRR28381278",
+      "SRR28381279",
+      "SRR28381280",
+      "SRR28381281",
+      "SRR28381282",
+      "SRR28381283",
+      "SRR28381285",
+      "SRR28381286",
+      "SRR28381287",
+      "SRR28381288",
+      "SRR28381289",
+      "SRR28381290",
+      "SRR28381291",
+      "SRR28381292",
+      "SRR28381293",
+      "SRR28381294",
+      "SRR28381296",
+      "SRR28381297",
+      "SRR28381298",
+      "SRR28381299"
+    ],
+    "transcripts_quantified": 62209,
+    "transcripts_in_tx2gene": 62209,
+    "transcripts_not_in_tx2gene": 0,
+    "transcripts_not_in_tx2gene_examples": [],
+    "genes": 33982,
+    "tx2gene_genes_without_quantified_transcript": 745,
+    "aggregation": "tximport countsFromAbundance='no': TPM and counts summed per gene; length = TPM-weighted mean effective length (plain mean when TPM is 0)"
+  },
+  "inputs": {
+    "samplesheet": {
+      "name": "samplesheet.tsv",
+      "sha256": "40f092f4100d3e07578073e4571d4a53aefd2c0dbd49bc8aa4cf4f819f9b798d"
+    },
+    "transcripts": {
+      "name": "rna.fna",
+      "sha256": "65d5012a1ba21aa3d9036332e6a342f27cd6dd5f8ced915b8e548ff063208c2c"
+    },
+    "tx2gene": {
+      "name": "tx2gene.tsv",
+      "sha256": "9915431be58c0be6d715958b73c5fc3b91d43557f00f45d0b45983e0e00ba260"
+    }
+  }
+}

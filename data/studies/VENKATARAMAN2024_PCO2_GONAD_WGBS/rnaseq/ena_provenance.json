@@ -1,0 +1,55 @@
+{
+  "study_id": "VENKATARAMAN2024_PCO2_GONAD_WGBS",
+  "bioproject": "PRJNA1089235",
+  "date_generated": "2026-12-13",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1089235&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "exposure",
+    "sex"
+  ],
+  "library_strategies_kept": [
+    "RNA-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 26,
+    "RNA-Seq": 26
+  },
+  "n_runs": 26,
+  "n_libraries": 26,
+  "n_biosamples": 26,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina NovaSeq 6000"
+  ],
+  "group_sizes_runs": {
+    "control_female": 8,
+    "control_male": 4,
+    "exposed_female": 8,
+    "exposed_male": 6
+  },
+  "group_sizes_libraries": {
+    "control_female": 8,
+    "control_male": 4,
+    "exposed_female": 8,
+    "exposed_male": 6
+  },
+  "min_group_libraries": 4,
+  "total_fastq_bytes": 73991926881,
+  "fastq_sources": {
+    "fastq_ftp": 26,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/VENKATARAMAN2024_PCO2_GONAD_WGBS/rnaseq/samplesheet.tsv": "40f092f4100d3e07578073e4571d4a53aefd2c0dbd49bc8aa4cf4f819f9b798d",
+    "data/studies/VENKATARAMAN2024_PCO2_GONAD_WGBS/rnaseq/fastq_manifest.tsv": "a6204143b34d296a1ff503c1d2d2bdb4edd7b36f3f3f6785545d95e64282ebfd"
+  },
+  "runs_not_kept": {
+    "Bisulfite-Seq": 26
+  }
+}
