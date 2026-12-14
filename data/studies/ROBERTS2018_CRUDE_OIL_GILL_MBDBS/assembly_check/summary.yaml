@@ -1,0 +1,102 @@
+# Written by `whale assembly-check` (src/whale/assembly_check.py); do not edit.
+study_id: ROBERTS2018_CRUDE_OIL_GILL_MBDBS
+generated_on: '2026-12-13'
+lead_assembly: GCF_002022765.2
+check_assembly: GCF_053477285.1
+chemistry: mbd_bs
+runs:
+  lead: lonely_yalow
+  check: spontaneous_moriondo
+rules:
+  min_cpgs_per_gene_per_library: 5
+  min_libraries: max(2, 0.5 x libraries passing QC on both)
+  tolerance_pp: 10.0
+  pairs: one_to_one in the gene map only; never by GeneID
+libraries:
+  compared: 6
+  pass_lead: 4
+  pass_check: 4
+  pass_both: 4
+  pass_lead_only: []
+  pass_check_only: []
+  mapping_pct_diff:
+    n: 6
+    median: 5.1
+    min: 2.7
+    max: 5.8
+  cpgs_5x_ratio:
+    n: 6
+    median: 1.092
+    min: 1.06
+    max: 1.132
+  cpg_meth_pct_diff:
+    n: 6
+    median: 0.425
+    min: 0.362
+    max: 0.667
+  gene_r:
+    n: 4
+    median: 0.941
+    min: 0.938
+    max: 0.948
+regions:
+  gene_body:
+    lead_genes: 39505
+    outcomes:
+      holds: 16588
+      assembly_dependent: 3243
+      not_comparable: 19674
+    holds_pct_of_compared: 83.6
+    not_comparable_reasons:
+      not one to one: 17340
+      low coverage: 2334
+    pearson_r: 0.9553
+    spearman_rho: 0.9207
+    abs_diff_pp:
+      n: 19831
+      median: 1.784
+      min: 0.0
+      max: 94.444
+    by_support:
+      high:
+        compared: 13004
+        holds: 11614
+        holds_pct: 89.3
+      changed:
+        compared: 6775
+        holds: 4941
+        holds_pct: 72.9
+      partial:
+        compared: 52
+        holds: 33
+        holds_pct: 63.5
+  promoter:
+    lead_genes: 39505
+    outcomes:
+      holds: 8738
+      assembly_dependent: 2037
+      not_comparable: 28730
+    holds_pct_of_compared: 81.1
+    not_comparable_reasons:
+      not one to one: 17340
+      low coverage: 11390
+    pearson_r: 0.7295
+    spearman_rho: 0.6605
+    abs_diff_pp:
+      n: 10775
+      median: 1.215
+      min: 0.0
+      max: 96.774
+    by_support:
+      high:
+        compared: 8000
+        holds: 6730
+        holds_pct: 84.1
+      changed:
+        compared: 2760
+        holds: 1998
+        holds_pct: 72.4
+      partial:
+        compared: 15
+        holds: 10
+        holds_pct: 66.7

@@ -88,7 +88,7 @@ phase 8 has begun ([PLAN.md §7](PLAN.md)):
   it has about 0.68 M usable reads per sample.
 - **Phase 8, second-assembly check, part 1.** `whale assembly-check`
   compares methylation level per library and per gene between the two
-  assemblies for the first four studies ([docs/assembly_check.md](docs/assembly_check.md)).
+  assemblies for all six summarized studies ([docs/assembly_check.md](docs/assembly_check.md)).
 
 Still to do:
 
@@ -98,9 +98,7 @@ Still to do:
   submitters for the design and whether deeper data exist.
 - **Phase 5:** paper replication reports for the studies with a paper.
 - **Phase 6, expression,** and **phase 7, cross-study views:** not started.
-- **Phase 8:** the assembly check for `DOWNEYWALL2020_OA_MANTLE_MBDBS` and
-  `ROBERTS2018_CRUDE_OIL_GILL_MBDBS`; differential results and RNA-seq on
-  both assemblies.
+- **Phase 8:** differential results and RNA-seq on both assemblies.
 
 The data host directory in `data/data_host.yaml` is on gannet. Methylomes
 are uploaded there from klone, and one was downloaded back and checked
