@@ -1,0 +1,255 @@
+{
+ "study_id": "VENKATARAMAN2024_PCO2_GONAD_WGBS",
+ "generated_on": "2026-12-13",
+ "sources": [
+  {
+   "id": "V2024",
+   "citation": "Venkataraman YR, Huffmyer AS, White SJ, et al. (2024) DNA methylation correlates with transcriptional noise in response to elevated pCO2 in the eastern oyster (Crassostrea virginica). Environmental Epigenetics 10(1):dvae018.",
+   "doi": "10.1093/eep/dvae018",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11556341/",
+   "read": "full text from PubMed Central (PMC11556341; Abstract, Introduction, Results, Discussion, Conclusion, Materials and methods, Tables 1-5 and figure legends 1-6); the figures themselves and the supplementary files (S1-S15, incl. S8 landscape and S11/S12 DML feature tests) and the code repository were not read."
+  }
+ ],
+ "caveats": [
+  "Treatment labels: the registry levels are exposure = control and exposed. The paper reports seawater pCO2 of 572 +/- 107 ppm (control) and 2827 +/- 360 ppm (elevated) over a 30-day exposure during reproductive conditioning at 20 C, four 42-l tanks of 10 oysters per treatment. Sequenced animals: 8 control and 8 exposed females (from three control tanks and two exposed tanks), 4 control and 6 exposed males, which matches the sample sheet.",
+  "The two sexes are different tissues: female samples are whole gonad (a mix of oocytes and connective tissue, per the Discussion), male samples are motile sperm. The paper analyses the landscape and differential methylation separately per sex; a sex difference is therefore also a tissue / cell-type difference. The deposit labels both as gonad.",
+  "Paper's trimming for WGBS is not stated: the methylation methods say only \"quality-trimmed sequence reads\". The one trimming description (fastp defaults for paired-end adapters, then \"removal of the last 20 bases from the five prime ends\") sits in the RNA-seq section; whether it applied to the WGBS reads, and which read end was clipped, is ambiguous.",
+  "Paper's alignment: Bismark 0.22.3 with --score_min L,0,-0.6 to the RefSeq genome GCF_002022765.2; deduplicated BAMs; about 57% of trimmed reads aligned.",
+  "Paper's CpG calls: strands merged (--merge_CpG); CpGs kept with at least 10x coverage per sample; C->T SNPs found with BS-SNPer (default settings) had their methylation set to 0 (not removed) in the landscape bedGraphs, which pulls levels down at those sites. Landscape classes use the across-sample mean per CpG: highly > 50%, moderately 10-50%, lowly <= 10%, among CpGs with 10x in at least one sample of a sex.",
+  "Paper's differential test: methylKit, per sex, single CpGs, lo.count = 10, hi.perc = 98, destrand = TRUE; a DML needs a 50% methylation difference and q < 0.01; C->T SNP positions were then subtracted. Our model tests whole genes (gene body or promoter, summed calls, beta-binomial, FDR < 0.05), so DML counts and significant-gene counts are not the same quantity. The paper gives no hyper/hypomethylated split of DMLs in the text and names no genes holding DMLs (only GO terms), so no direction or named-gene claim can be written.",
+  "Paper's features: putative promoters are the 1000 bp upstream of the transcription start site with overlapping genes removed; 1000 bp downstream flanks, introns, CDS, exon UTR, lncRNA, RepeatMasker TEs and intergenic regions are separate tracks and can overlap.",
+  "The paper's gene-level methylation (used in its expression models) is the mean of 10x CpGs in a gene per sample; it reports no mean gene-body or promoter level as a number, and no PCA or clustering of methylation by treatment or sex.",
+  "Internal inconsistencies, recorded as printed: the landscape classes sum to one fewer CpG than the stated totals in both sexes (females 12,678,571 vs 12,678,572; males 11,991,496 vs 11,991,497; derived here); downstream flanks are \"1000 kb\" in the Results but 1000 bp in the Methods; male DML counts in introns, CDS and exon UTR (1332 + 815 + 190 = 2337, derived) exceed the 2322 \"in gene bodies\"; the female DML feature counts sum to 86 of 89 (derived); the Discussion says male gene-body methylation was significantly associated with changes in the maximum number of transcripts and marginally with predominant-transcript shifts, the reverse of Tables 2 (P = 0.08) and 3 (P = 0.04); Table 2 and 3 footnotes assign * to P < .01 and ** to P < .05; Table 5 lists \"Gene body methylation in control samples\" twice (the second should be exposed samples); \"on average 12.4% of the CpG loci were methylated\" does not say whether it is a mean methylation level or a share of CpGs called methylated."
+ ],
+ "based_on": {
+  "nextflow_run": "disturbed_brahmagupta",
+  "genome_assembly": "GCF_002022765.2",
+  "snp_mask": "GCF_002022765.2.snpmask.v1",
+  "differential": "2026-12-13",
+  "samples": 26
+ },
+ "counts": {
+  "replicated": 3,
+  "partly": 2,
+  "not_replicated": 0,
+  "inconclusive": 0,
+  "not_testable": 14,
+  "pending": 0
+ },
+ "claims": [
+  {
+   "id": "C01",
+   "source": "V2024",
+   "where": "Results, DNA methylation analysis, first sentence",
+   "statement": "Approximately 57% of the quality-trimmed WGBS reads aligned to the genome.",
+   "kind": "not_testable",
+   "verdict": "not_testable",
+   "re_derived": "a mapping rate under the paper's trimming and Bismark settings; the replication checks use only per-library CpG methylation, not alignment statistics",
+   "rule": "",
+   "reason": "other_data"
+  },
+  {
+   "id": "C02",
+   "source": "V2024",
+   "where": "Results, DNA methylation analysis",
+   "statement": "On average 8.1M CpG loci per individual had at least 10x coverage, 56% of the 14,458,703 CpGs in the C. virginica genome; 12,678,572 (females) and 11,991,497 (males) CpGs not at C->T SNPs had 10x coverage in at least one sample of that sex, \"a similar number\" in both sexes (Discussion).",
+   "kind": "not_testable",
+   "verdict": "not_testable",
+   "re_derived": "counts of covered CpGs; our committed tables are per gene",
+   "rule": "",
+   "reason": "needs_cpg_level"
+  },
+  {
+   "id": "C03",
+   "source": "V2024",
+   "where": "Results, DNA methylation analysis, first sentence",
+   "statement": "On average 12.4% of the CpG loci were methylated. The sentence follows the mapping rate and most likely reports the mean whole-library CpG methylation level (Bismark-style); it is tested as that, but it could instead be a share of CpGs called methylated.",
+   "kind": "global_level",
+   "verdict": "replicated",
+   "re_derived": "12.42% (mean over 26 samples, all samples; CpG calls pooled per library); paper 12.4%",
+   "rule": "|difference| <= 2.0 points: replicated; <= 5.0: partly",
+   "value": 12.42,
+   "difference": 0.02
+  },
+  {
+   "id": "C04",
+   "source": "V2024",
+   "where": "Results, DNA methylation analysis; Supplementary File S8 (not read)",
+   "statement": "In females, 9.9% of CpGs with 10x coverage (1,254,583) were highly methylated (> 50%, mean across samples); 9.6% (1,211,567) were moderately methylated (10-50%) and 80.5% (10,212,421) lowly methylated (<= 10%).",
+   "kind": "methylated_fraction",
+   "verdict": "not_testable",
+   "re_derived": "our tables are per gene, not per CpG",
+   "rule": "",
+   "reason": "needs_cpg_level"
+  },
+  {
+   "id": "C05",
+   "source": "V2024",
+   "where": "Results, DNA methylation analysis",
+   "statement": "In females, 19.5% of CpGs were methylated above 10% (highly plus moderately methylated; 9.9 + 9.6, derived here; equivalently 100 - 80.5 lowly).",
+   "kind": "methylated_fraction",
+   "verdict": "not_testable",
+   "re_derived": "our tables are per gene, not per CpG",
+   "rule": "",
+   "reason": "needs_cpg_level"
+  },
+  {
+   "id": "C06",
+   "source": "V2024",
+   "where": "Results, DNA methylation analysis; Supplementary File S8 (not read)",
+   "statement": "In males, 12.2% of CpGs with 10x coverage (1,467,485) were highly methylated (> 50%); 7.2% (866,734) were moderately methylated and 80.5% (9,657,277) lowly methylated.",
+   "kind": "methylated_fraction",
+   "verdict": "not_testable",
+   "re_derived": "our tables are per gene, not per CpG",
+   "rule": "",
+   "reason": "needs_cpg_level"
+  },
+  {
+   "id": "C07",
+   "source": "V2024",
+   "where": "Results, DNA methylation analysis",
+   "statement": "In males, 19.4% of CpGs were methylated above 10% (12.2 + 7.2, derived here; the printed 80.5% lowly would give 19.5%).",
+   "kind": "methylated_fraction",
+   "verdict": "not_testable",
+   "re_derived": "our tables are per gene, not per CpG",
+   "rule": "",
+   "reason": "needs_cpg_level"
+  },
+  {
+   "id": "C08",
+   "source": "V2024",
+   "where": "Discussion, sex differences paragraph; Results, landscape (12.2% vs 9.9% highly methylated)",
+   "statement": "Male C. gigas have higher gene body methylation than females, and \"our results confirm that these patterns are present in C. virginica gonads as well\"; males also had a larger share of highly methylated CpGs (12.2% vs 9.9%). No test or per-sex mean is printed. Tested here as higher whole-library CpG methylation in males (sperm) than females (gonad).",
+   "kind": "group_difference",
+   "verdict": "replicated",
+   "re_derived": "sex male 13.42% vs female 11.80% (difference +1.62 points, n = 10 vs 16, permutation p = 5e-05, groups completely separated)",
+   "rule": "same direction and p < 0.05 (or, when group sizes cannot reach 0.05, complete separation): replicated; same direction: partly; opposite: not replicated",
+   "difference": 1.62,
+   "p": 0.0
+  },
+  {
+   "id": "C09",
+   "source": "V2024",
+   "where": "Results, DNA methylation analysis (second paragraph)",
+   "statement": "Highly methylated CpGs were found primarily in genes (females: introns 52.8%, CDS 33.2%, exon UTR 5.0%; males: introns 55.4%, CDS 30.0%, exon UTR 5.3%), with very few in the 1 kb flanks upstream of transcription start sites (females 7,896, 0.6%; males 10,088, 0.7%). The paper compares where highly methylated CpGs lie, not mean levels; tested here as gene-body level above promoter level.",
+   "kind": "region_contrast",
+   "verdict": "replicated",
+   "re_derived": "gene_body 17.30% vs promoter 3.88% (CpG calls pooled over all genes, mean over samples)",
+   "rule": "direction only",
+   "higher": 17.3,
+   "lower": 3.88
+  },
+  {
+   "id": "C10",
+   "source": "V2024",
+   "where": "Results, DNA methylation analysis (second paragraph)",
+   "statement": "Highly methylated CpGs by other features: downstream flanks females 40,697 (3.2%), males 46,650 (3.2%); intergenic females 75,013 (6.0%), males 92,758 (6.3%); TE females 80,887 (6.4%), males 93,876 (6.4%); lncRNA females 21,399 (1.7%), males 27,706 (1.9%). The distribution of highly methylated CpGs across features differed from that of all CpGs in both sexes (chi-squared contingency tests).",
+   "kind": "not_testable",
+   "verdict": "not_testable",
+   "re_derived": "shares of highly methylated CpGs per feature; we have gene bodies and promoters only, per gene, with no intron, CDS, UTR, flank, TE, lncRNA or intergenic tables",
+   "rule": "",
+   "reason": "needs_other_regions"
+  },
+  {
+   "id": "C11",
+   "source": "V2024",
+   "where": "Results, Genetic variation; Methylation influence on gene activity",
+   "statement": "Pairwise genetic distance (2,343,637 SNPs) was not correlated with pairwise methylation distance (Mantel R = -0.16, P = .99); gene methylation and gene expression distance matrices were positively correlated (R = 0.843, P = .01).",
+   "kind": "not_testable",
+   "verdict": "not_testable",
+   "re_derived": "needs SNP genotypes and RNA-seq expression; the paper reports no PCA or clustering of methylation by treatment or sex that could be compared with ours",
+   "rule": "",
+   "reason": "other_data"
+  },
+  {
+   "id": "C12",
+   "source": "V2024",
+   "where": "Abstract; Results, Differential methylation at the CpG locus-level; Figure 4",
+   "statement": "In female gonads, 128 putative DMLs separated elevated-pCO2 and control oysters, 89 after removing C->T SNPs (50% difference, q < 0.01).",
+   "kind": "dm_count",
+   "verdict": "partly",
+   "re_derived": "job main, exposureexposed: gene_body: 23 genes at FDR < 0.05 (lambda 0.955); promoter: 4 genes at FDR < 0.05 (lambda 0.927); paper 89 DMLs",
+   "rule": "units differ (the paper counts DMLs, we count genes), so only presence is compared: both some partly, both none replicated, otherwise not replicated; approximate: our job pools over sex (paper: female only), so at most partly",
+   "value": 27,
+   "approximate": true
+  },
+  {
+   "id": "C13",
+   "source": "V2024",
+   "where": "Abstract; Results, Differential methylation at the CpG locus-level; Figure 4; Discussion",
+   "statement": "In male sperm, 4175 putative DMLs, 2916 after removing C->T SNPs; sperm had \"a more dramatic methylation response\" than female gonad (2916 vs 89 DMLs) despite similar 10x CpG coverage.",
+   "kind": "dm_count",
+   "verdict": "partly",
+   "re_derived": "job main, exposureexposed: gene_body: 23 genes at FDR < 0.05 (lambda 0.955); promoter: 4 genes at FDR < 0.05 (lambda 0.927); paper 2916 DMLs",
+   "rule": "units differ (the paper counts DMLs, we count genes), so only presence is compared: both some partly, both none replicated, otherwise not replicated; approximate: our job pools over sex (paper: male only), so at most partly",
+   "value": 27,
+   "approximate": true
+  },
+  {
+   "id": "C14",
+   "source": "V2024",
+   "where": "Results, Differential methylation at the CpG locus-level; Figure 4",
+   "statement": "Female DMLs were mostly in genes (74, 83.1%): 37 in introns (41.6%), 29 in CDS (32.6%), 8 in exon UTR (9.0%); 7 (7.9%) intergenic, 4 (4.5%) in upstream and downstream flanks, 1 (1.1%) in lncRNA and TE. The shares in CDS and intergenic regions differed from those of 10x CpGs.",
+   "kind": "not_testable",
+   "verdict": "not_testable",
+   "re_derived": "DML counts per feature; we test whole gene bodies and promoters, and the paper's 4 flank DMLs are not split into upstream and downstream",
+   "rule": "",
+   "reason": "needs_cpg_level"
+  },
+  {
+   "id": "C15",
+   "source": "V2024",
+   "where": "Results, Differential methylation at the CpG locus-level; Figure 4",
+   "statement": "Male DMLs were mostly in gene bodies (2322, 79.6%): 1332 in introns (45.7%), 815 in CDS (27.9%), 190 in exon UTR (6.5%); 163 (5.6%) in downstream and 60 (2.1%) in upstream flanks, 279 (9.6%) intergenic, 144 (4.9%) in TE, 52 (1.8%) in lncRNA. Shares in exon UTR, CDS, introns, both flanks and intergenic regions differed from those of 10x CpGs.",
+   "kind": "not_testable",
+   "verdict": "not_testable",
+   "re_derived": "DML counts per feature; the 60 upstream-flank DMLs are single CpGs, and dm_count has no region key, so a promoter-only gene count cannot be asked for",
+   "rule": "",
+   "reason": "needs_cpg_level"
+  },
+  {
+   "id": "C16",
+   "source": "V2024",
+   "where": "Abstract; Results, Differential methylation at the CpG locus-level",
+   "statement": "Genes containing DMLs were enriched for 85 biological-process GO terms in females (e.g. dolichol metabolic process, negative regulation of apoptotic process) and 359 in males (e.g. organelle organization, regulation of GTPase activity, macromolecule localization).",
+   "kind": "not_testable",
+   "verdict": "not_testable",
+   "re_derived": "needs GO annotation and an enrichment test, which are not among our results; no genes are named",
+   "rule": "",
+   "reason": "other_data"
+  },
+  {
+   "id": "C17",
+   "source": "V2024",
+   "where": "Abstract; Results, Gene and transcript expression; Influence of methylation on gene and transcript expression",
+   "statement": "There were no differentially expressed genes in either sex and one differentially expressed transcript in females (gene LOC111134855), which held no DMLs; DML count did not predict changes in transcript number or predominant-transcript shifts (Tables 2, 3).",
+   "kind": "not_testable",
+   "verdict": "not_testable",
+   "re_derived": "needs the paired RNA-seq, which is not reprocessed here",
+   "rule": "",
+   "reason": "other_data"
+  },
+  {
+   "id": "C18",
+   "source": "V2024",
+   "where": "Abstract; Results, Transcriptional noise analysis; Table 4; Figure 5",
+   "statement": "Gene body methylation was negatively, and its coefficient of variation positively, correlated with transcriptional noise in both sexes; elevated pCO2 decreased noise in females and increased it in males (small effect sizes; adjusted R2 0.60 females, 0.38 males).",
+   "kind": "not_testable",
+   "verdict": "not_testable",
+   "re_derived": "needs per-gene expression variability from the paired RNA-seq",
+   "rule": "",
+   "reason": "other_data"
+  },
+  {
+   "id": "C19",
+   "source": "V2024",
+   "where": "Results, Influence of methylation on alternative splicing; Table 5; Figure 6",
+   "statement": "Gene body methylation in control or exposed samples did not predict alternative splicing among the top genes of ASCA PCs 5 and 6; none of the top female genes and six of the top male genes held DMLs.",
+   "kind": "not_testable",
+   "verdict": "not_testable",
+   "re_derived": "needs exon-level expression from the paired RNA-seq",
+   "rule": "",
+   "reason": "other_data"
+  }
+ ]
+}

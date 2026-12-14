@@ -1,0 +1,546 @@
+# Published claims of Downey-Wall et al. (2020), written from the paper and its supplement alone,
+# without sight of the results re-derived here. Read by `whale replicate` (src/whale/replication.py).
+# Every number below was read from the paper's own sentence, figure legend, abstract or supplementary
+# table unless the claim's `where` or `statement` says it is derived.
+study_id: DOWNEYWALL2020_OA_MANTLE_MBDBS
+
+sources:
+  - id: DW2020
+    citation: >-
+      Downey-Wall AM, Cameron LP, Ford BM, McNally EM, Venkataraman YR, Roberts SB, Ries JB,
+      Lotterhos KE (2020) Ocean acidification induces subtle shifts in gene expression and DNA
+      methylation in mantle tissue of the eastern oyster (Crassostrea virginica). Front Mar Sci
+      7:566419.
+    doi: 10.3389/fmars.2020.566419
+    url: https://www.frontiersin.org/articles/10.3389/fmars.2020.566419/full
+    read: >-
+      text of the article PDF (Abstract, Methods, Results, Discussion, Conclusion, figure legends,
+      Table 1), extracted with pypdf, so figure panels themselves (including the Figure 3E Venn
+      counts of hyper- and hypomethylated DML) were not read; Supplementary Data Sheet 1 (Methods
+      S1-S8, Tables S1.1, S3.1, S3.2, S4.1, S4.2 and figure legends); supplementary Table 1.XLSX
+      (Table S3.3, the 152 DML rows with comparison, q-value, methylation difference, position and
+      gene), Table 2.XLSX (S4.3, biomineralization gene list) and Table 3.XLSX (S5.1, WGCNA modules)
+      opened, of which only Table S3.3 was used for claims
+
+caveats:
+  - >-
+    Treatment labels: the registry levels of pco2 are '500 uatm' (control) and '2600 uatm' (high
+    OA), as deposited. The paper names the treatments by nominal pCO2, 580 (control) and 2,800 uatm
+    (high OA), with measured means of 579.1 +/- 16.5 and 2,728.6 +/- 128.0 uatm (Table S1.1, day-80
+    period; 546.0 and 2,705.7 uatm at day 9). The moderate OA treatment (ca. 1,000 uatm) was not
+    sequenced. exposure_day levels '9' and '80' are separate oysters, not repeated measures.
+  - >-
+    The libraries are MBD-enriched (MethylMiner) before bisulfite conversion and library
+    preparation by Zymo Research, so methylation levels describe the enriched fraction, not the
+    whole genome.
+  - >-
+    Paper's trimming: TrimGalore! 0.6.4 clipping 10 bp from both 5' and 3' ends of both reads
+    (--clip_r1/--clip_r2/--three_prime_clip_R1/--three_prime_clip_R2 10), other settings default.
+  - >-
+    Paper's alignment: Bismark 0.22.3 with Bowtie 2, --non_directional, --score_min L,0,-0.8
+    (printed "L0,0,-0.8" in the Table S3.1 legend), to GCA_002022765.4; deduplicated with
+    deduplicate_bismark; methylation called with bismark_methylation_extractor and
+    coverage2cytosine.
+  - >-
+    Paper's CpG processing: methylKit 1.10.0 with a median-based normalization of counts among
+    samples, destranding (both strands of a CpG combined), and a filter keeping CpGs with at least
+    5x coverage in every one of the 23 samples (403,976 CpGs). Supplementary Method S5 describes the
+    methylation PCA input as gene-body CpGs with "at least 5x total coverage", against "5x for each
+    sample" elsewhere. "Gene body" in the paper is exons, introns and UTRs, without promoters.
+  - >-
+    Paper's differential test: methylKit calculateDiffMeth (logistic regression, overdispersion
+    "MN", SLIM q-values) on single CpGs; a DML needs a methylation difference of at least 50
+    percentage points and q < 0.01. One model used all samples with treatment as the effect and
+    time as a covariate; separate models were fit per time point (treatment only) and per treatment
+    (time only, Table S3.3). Our model tests whole genes (gene body or promoter, summed calls,
+    beta-binomial, FDR < 0.05), so DML counts and significant-gene counts are not the same quantity.
+  - >-
+    Directions of DML are derived here from the sign of the "Methylation Difference" column of
+    Table S3.3, read as high OA minus control (and day 80 minus day 9 for the time comparisons),
+    which is methylKit's convention when the treated group is coded 1; the table itself does not
+    state the sign convention, and the Figure 3E hyper/hypo counts could not be read to confirm it.
+  - >-
+    Sample notes: 24 oysters were sequenced (6 per treatment per day). The paper removed "a single
+    individual within the control treatment on day 9" from the methylation data for poor depth and
+    duplication (n = 23), and a day-80 control from the RNA-seq data as a PCA outlier (n = 23; 22
+    with both). The deposit and our sample sheet have 23 MBD-BS libraries with 5 in 500 uatm day 80
+    and 6 in each other group, so the deposit and the paper disagree on which group lost one.
+  - >-
+    Paper's global methylation measure: the median methylation of all 5x CpGs within a feature
+    (exon, intron, intergenic) per sample, analysed in a linear model of treatment, time and
+    feature. Our global level is the whole-library CpG methylation per sample, so the effect is
+    tested on a different summary.
+  - >-
+    Internal inconsistencies in the paper, recorded as printed: read length is 100 bp paired-end in
+    the Methods and "80 bp" in the Results; the Results sentence on mapped reads attaches "88.3% of
+    all CpGs in the genome" to the 622.4 million mapped reads (12,765,452 of 14,458,703 CpGs
+    covered at >= 1x in Table S3.2 is 88.3%, derived here); Table S3.1 gives a per-sample mapping
+    SD of 0.02% against a range of 39.40-46.00%; the Results cite Figure 3B for the PCA/PERMANOVA,
+    3C for the DAPC and 3D for global median methylation, while the Figure 3 legend has B as the
+    median-methylation boxplot, C as the PCA and D as the DAPC; the Results name the day-80
+    enriched GO category "biosynthetic process" while Table 1 gives "cellular modified amino acid
+    biosynthetic process", and the day-9 one "amidotransferase complex" against Table 1's
+    "glutamyl-tRNA(Gln) amidotransferase complex".
+
+claims:
+  # ------------------------------------------------------------------ data yield and coverage
+  - id: C01
+    source: DW2020
+    where: Results, DNA methylation responses; Table S3.1
+    statement: >-
+      About 1.4 billion paired-end reads (1,409.8 million; 37.6-71.6 million per sample, mean 59.99)
+      were sequenced; 622.4 million mapped (mean 43.35% per sample, range 39.40-46.00%), and 566.3
+      million remained after deduplication.
+    kind: not_testable
+    check:
+      reason: other_data
+      note: >-
+        read and mapping counts; no claim kind compares sequencing yield or mapping rate, and our
+        trimming and aligner settings differ
+
+  - id: C02
+    source: DW2020
+    where: Results, DNA methylation responses; Table S3.2
+    statement: >-
+      Of 14,458,703 CpGs in the genome, 12,765,452 were covered at >= 1x in some sample (88.3%),
+      932,973 at >= 1x in every sample, 403,976 at >= 5x in every one of the 23 samples, and
+      294,911 at >= 10x in every sample.
+    kind: not_testable
+    check:
+      reason: needs_cpg_level
+      note: counts of covered CpGs; our committed tables are per gene
+
+  - id: C03
+    source: DW2020
+    where: Results, DNA methylation responses; Figure 3A
+    statement: >-
+      Of the 403,976 CpGs with at least 5x coverage, 94.1% were in gene bodies and 59.9% in exons,
+      in 27,932 genes.
+    kind: not_testable
+    check:
+      reason: needs_cpg_level
+      note: >-
+        shares of covered CpGs by feature and a count of genes holding covered CpGs; we have no
+        per-CpG table and no exon split
+
+  # ------------------------------------------------------------------ genomic distribution
+  - id: C04
+    source: DW2020
+    where: Results, DNA methylation responses; Figure 3A; Introduction
+    statement: >-
+      Methylation data were concentrated in gene bodies: 94.1% of CpGs with 5x coverage in an
+      MBD-enriched library lay in gene bodies (exons, introns, UTR), which excludes promoters. The
+      paper compares where enriched CpGs lie, not mean levels; tested here as gene-body level above
+      promoter level.
+    kind: region_contrast
+    check:
+      higher: gene_body
+      lower: promoter
+
+  - id: C05
+    source: DW2020
+    where: Results, DNA methylation responses; Figure 3B legend
+    statement: >-
+      Feature had the greatest effect on global median methylation (P_Feature < 0.0001), with exons
+      showing the highest methylation (above introns and intergenic regions).
+    kind: not_testable
+    check:
+      reason: needs_other_regions
+      note: exon, intron and intergenic levels; we have gene bodies and promoters only
+
+  # ------------------------------------------------------------------ group differences, global
+  - id: C06
+    source: DW2020
+    where: Results, DNA methylation responses; Figure 3 (median methylation boxplot)
+    statement: >-
+      Global median methylation was significantly lower in the high OA treatment than in the
+      control (hypomethylation, P_Trt < 0.0001; linear model of treatment, time and feature on
+      per-sample median methylation per feature).
+    kind: group_difference
+    check:
+      factor: pco2
+      higher: '500 uatm'
+      lower: '2600 uatm'
+      stratum: null
+
+  - id: C07
+    source: DW2020
+    where: Results, DNA methylation responses; Figure 3 (median methylation boxplot)
+    statement: >-
+      Global median methylation increased significantly through time, from day 9 to day 80
+      (P_Time = 0.001), although the shift was only 1-5% when averaged over all loci.
+    kind: group_difference
+    check:
+      factor: exposure_day
+      higher: '80'
+      lower: '9'
+      stratum: null
+
+  # ------------------------------------------------------------------ clustering, PCA, DAPC
+  - id: C08
+    source: DW2020
+    where: Results, DNA methylation responses; Figure 3 (PCA panel) legend
+    statement: >-
+      Genome-wide gene body methylation differed by treatment (PERMANOVA on Manhattan distances,
+      Adonis P_Trt = 0.027), shown on the first two principal components of a PCA. The PERMANOVA is
+      on all gene-body CpGs, not on the two plotted components.
+    kind: clustering
+    check:
+      factor: pco2
+      component: PC1 and PC2
+      expect: separation
+
+  - id: C09
+    source: DW2020
+    where: Results, DNA methylation responses; Figure 3 (PCA panel) legend
+    statement: >-
+      Genome-wide gene body methylation did not differ by time (Adonis P_Time = 0.235) or by the
+      time x treatment interaction (P_TimexTrt = 0.364).
+    kind: clustering
+    check:
+      factor: exposure_day
+      component: PC1 and PC2
+      expect: no_separation
+
+  - id: C10
+    source: DW2020
+    where: Results, DNA methylation responses; Figure 3 (DAPC panel); Abstract
+    statement: >-
+      In a DAPC trained to separate treatments at day 9, the gene body methylation differences
+      between treatments at day 9 were not maintained at day 80: the OA response shifted through
+      time.
+    kind: not_testable
+    check:
+      reason: other_data
+      note: >-
+        a discriminant function fit on day-9 samples and projected onto day-80 samples; our
+        results keep a PCA, not a DAPC
+
+  # ------------------------------------------------------------------ differential methylation, counts
+  - id: C11
+    source: DW2020
+    where: Results, DNA methylation responses; Figure 3A; Table S3.3
+    statement: >-
+      In the model of all samples (treatment as the effect, time as a covariate), only 2 CpGs were
+      differentially methylated by treatment, both in gene bodies.
+    kind: dm_count
+    check:
+      factor: pco2
+      level: '2600 uatm'
+      stratum: null
+      n: 2
+      unit: DMLs
+
+  - id: C12
+    source: DW2020
+    where: Results, DNA methylation responses; Figure 3A,E; Table S3.3
+    statement: >-
+      At day 9 alone, 25 CpGs were differentially methylated between high OA and control.
+    kind: dm_count
+    check:
+      factor: pco2
+      level: '2600 uatm'
+      stratum: {exposure_day: '9'}
+      n: 25
+      unit: DMLs
+
+  - id: C13
+    source: DW2020
+    where: Table S3.3 (derived)
+    statement: >-
+      The 25 day-9 DML lay in 22 distinct genes (24 DML in genes, one outside any gene; derived
+      here from the gene IDs in Table S3.3, not printed in the paper).
+    kind: dm_count
+    check:
+      factor: pco2
+      level: '2600 uatm'
+      stratum: {exposure_day: '9'}
+      n: 22
+      unit: DMGs
+
+  - id: C14
+    source: DW2020
+    where: Results, DNA methylation responses; Figure 3A,E; Table S3.3
+    statement: >-
+      At day 80 alone, 58 CpGs were differentially methylated between high OA and control (25 + 58
+      = 83 treatment DML by time point; 85 with the 2 from the all-sample model).
+    kind: dm_count
+    check:
+      factor: pco2
+      level: '2600 uatm'
+      stratum: {exposure_day: '80'}
+      n: 58
+      unit: DMLs
+
+  - id: C15
+    source: DW2020
+    where: Table S3.3 (derived)
+    statement: >-
+      The 58 day-80 DML lay in 51 distinct genes (54 DML in genes, 4 outside any gene; derived here
+      from the gene IDs in Table S3.3, not printed in the paper).
+    kind: dm_count
+    check:
+      factor: pco2
+      level: '2600 uatm'
+      stratum: {exposure_day: '80'}
+      n: 51
+      unit: DMGs
+
+  - id: C16
+    source: DW2020
+    where: Results, DNA methylation responses; Figure 3E; Table S3.3
+    statement: >-
+      Within the control treatment, 50 CpGs were differentially methylated between day 9 and day 80.
+    kind: dm_count
+    check:
+      factor: exposure_day
+      level: '80'
+      stratum: {pco2: '500 uatm'}
+      n: 50
+      unit: DMLs
+
+  - id: C17
+    source: DW2020
+    where: Table S3.3 (rows "Time - OA"; not mentioned in the main text)
+    statement: >-
+      Within the high OA treatment, 17 CpGs were differentially methylated between day 9 and day 80
+      (counted here from Table S3.3).
+    kind: dm_count
+    check:
+      factor: exposure_day
+      level: '80'
+      stratum: {pco2: '2600 uatm'}
+      n: 17
+      unit: DMLs
+
+  # ------------------------------------------------------------------ differential methylation, directions
+  - id: C18
+    source: DW2020
+    where: Table S3.3 (derived)
+    statement: >-
+      Of the 25 day-9 treatment DML, 14 were hypomethylated and 11 hypermethylated in high OA
+      (derived here from the sign of the methylation difference in Table S3.3): a near-even split
+      with a slight hypomethylated majority.
+    kind: dm_direction
+    check:
+      factor: pco2
+      level: '2600 uatm'
+      stratum: {exposure_day: '9'}
+      direction: hypo
+
+  - id: C19
+    source: DW2020
+    where: Table S3.3 (derived); Discussion (stress and metabolic responses)
+    statement: >-
+      Of the 58 day-80 treatment DML, 31 were hypomethylated and 27 hypermethylated in high OA
+      (derived here from Table S3.3): a near-even split with a slight hypomethylated majority.
+    kind: dm_direction
+    check:
+      factor: pco2
+      level: '2600 uatm'
+      stratum: {exposure_day: '80'}
+      direction: hypo
+
+  - id: C20
+    source: DW2020
+    where: Table S3.3 (derived)
+    statement: >-
+      Both DML of the all-sample treatment model were hypomethylated in high OA (-53.3 and -50.2
+      points; derived here from Table S3.3).
+    kind: dm_direction
+    check:
+      factor: pco2
+      level: '2600 uatm'
+      stratum: null
+      direction: hypo
+
+  - id: C21
+    source: DW2020
+    where: Table S3.3 (derived)
+    statement: >-
+      Of the 50 control-treatment time DML, 26 were lower and 24 higher at day 80 than at day 9
+      (derived here from Table S3.3): a near-even split.
+    kind: dm_direction
+    check:
+      factor: exposure_day
+      level: '80'
+      stratum: {pco2: '500 uatm'}
+      direction: hypo
+
+  # ------------------------------------------------------------------ differential methylation, overlap
+  - id: C22
+    source: DW2020
+    where: Results, DNA methylation responses; Figure 3E
+    statement: >-
+      No treatment DML was shared between day 9 and day 80, and there was little overlap between
+      the control time DML and the treatment DML (Table S3.3 gives 3 positions shared with the
+      day-9 and 2 with the day-80 treatment DML, derived here).
+    kind: not_testable
+    check:
+      reason: needs_cpg_level
+      note: overlap of single-CpG positions between comparisons
+
+  - id: C23
+    source: DW2020
+    where: Discussion (stress and metabolic responses); Supplementary Figure S3.4
+    statement: >-
+      2 of the 85 OA-induced mantle DML were also OA-induced DML in gonad tissue (Venkataraman et
+      al. 2020).
+    kind: not_testable
+    check:
+      reason: needs_cpg_level
+      note: overlap of single-CpG positions with another study's DML
+
+  # ------------------------------------------------------------------ named genes
+  - id: C24
+    source: DW2020
+    where: Results, DNA methylation responses; Discussion (stress and metabolic responses); Table S3.3
+    statement: >-
+      On day 80, DML fell in stress-response and biomineralization-related genes, including
+      death effector domain-containing genes (hypomethylated; two DML in LOC111123153), cadherins
+      and protein-ubiquitination genes (a protein-ubiquitination gene hypermethylated). Gene IDs and
+      the directions of the cadherin and ubiquitination genes are read from Table S3.3.
+    kind: dm_genes
+    check:
+      factor: pco2
+      level: '2600 uatm'
+      stratum: {exposure_day: '80'}
+      genes:
+        - name: LOC111123153 / death effector domain-containing protein
+          direction: hypo
+        - name: LOC111106820 / cadherin EGF LAG seven-pass G-type receptor 1
+          direction: hypo
+        - name: LOC111124767 / protocadherin-11 X-linked
+          direction: hypo
+        - name: LOC111125018 / E3 ubiquitin-protein ligase MYCBP2
+          direction: hyper
+        - name: LOC111104139 / E3 ubiquitin-protein ligase HACE1
+          direction: hyper
+
+  - id: C25
+    source: DW2020
+    where: Results, DNA methylation responses; Table S3.3
+    statement: >-
+      Several THO complex genes held DML at both time points: THO complex subunit 1 at day 9 (two
+      hypermethylated DML) and THO complex subunit 2 at day 80 (two hypomethylated DML). Gene IDs
+      and directions are read from Table S3.3; this claim tests the day-9 gene.
+    kind: dm_genes
+    check:
+      factor: pco2
+      level: '2600 uatm'
+      stratum: {exposure_day: '9'}
+      genes:
+        - name: LOC111121011 / THO complex subunit 1
+          direction: hyper
+
+  - id: C26
+    source: DW2020
+    where: Results, DNA methylation responses; Table S3.3
+    statement: >-
+      THO complex subunit 2 held two hypomethylated DML at day 80 (the day-80 half of the THO
+      complex claim in C25; gene ID and direction from Table S3.3).
+    kind: dm_genes
+    check:
+      factor: pco2
+      level: '2600 uatm'
+      stratum: {exposure_day: '80'}
+      genes:
+        - name: LOC111124560 / THO complex subunit 2
+          direction: hypo
+
+  - id: C27
+    source: DW2020
+    where: Table S3.3
+    statement: >-
+      The two DML of the all-sample treatment model were in protein scribble homolog
+      (LOC111113238) and pre-mRNA-splicing factor 18 (LOC111109520), both hypomethylated in high OA.
+    kind: dm_genes
+    check:
+      factor: pco2
+      level: '2600 uatm'
+      stratum: null
+      genes:
+        - name: LOC111113238 / protein scribble homolog
+          direction: hypo
+        - name: LOC111109520 / pre-mRNA-splicing factor 18
+          direction: hypo
+
+  - id: C28
+    source: DW2020
+    where: Discussion (biomineralization response)
+    statement: >-
+      There was little evidence of differential methylation in biomineralization or ion-transport
+      genes between days or across treatments.
+    kind: not_testable
+    check:
+      reason: other_data
+      note: >-
+        a claim of absence over a gene set (Table S4.3); dm_genes scores a named gene as replicated
+        only when it is significant, so it cannot express "not differentially methylated"
+
+  # ------------------------------------------------------------------ functional enrichment
+  - id: C29
+    source: DW2020
+    where: Results, DNA methylation responses; Table 1
+    statement: >-
+      Two GO categories were enriched in hypomethylated CpGs (GO-MWU on per-gene mean methylation
+      differences, genes with >= 5 CpGs, 10% FDR): glutamyl-tRNA(Gln) amidotransferase complex on
+      day 9 (CC, P adj 0.0179) and cellular modified amino acid biosynthetic process on day 80 (BP,
+      P adj 0.0333); none was shared between time points.
+    kind: not_testable
+    check:
+      reason: other_data
+      note: needs GO annotation and an enrichment test, which are not among our results
+
+  # ------------------------------------------------------------------ gene expression and methylation-expression
+  - id: C30
+    source: DW2020
+    where: Abstract; Results, gene expression responses; Figure 4
+    statement: >-
+      Genome-wide gene expression differed subtly by treatment (PERMANOVA R2 = 0.051, P = 0.037)
+      and time (R2 = 0.067, P < 0.001) but not their interaction (P = 0.214); no individual gene was
+      differentially expressed (FDR <= 0.05, |log2 fold| >= 2).
+    kind: not_testable
+    check:
+      reason: other_data
+      note: gene expression (RNA-seq); not among our results for now
+
+  - id: C31
+    source: DW2020
+    where: Results, associations between DNA methylation and gene expression; Figure 5
+    statement: >-
+      Gene body methylation was positively related to gene expression (R2 = 0.0624, P < 0.0001) and
+      negatively to expression variation among individuals (R2 = 0.0658, P < 0.0001), in day-9
+      control samples, genes with >= 20% of CpGs covered (n = 3,604); in a gene-level PCA, mean
+      methylation and methylation CV among treatments loaded against each other on PC2.
+    kind: not_testable
+    check:
+      reason: other_data
+      note: methylation-expression relationship; needs gene expression, not among our results for now
+
+  - id: C32
+    source: DW2020
+    where: Abstract; Results, OA-induced shifts; Figure 6
+    statement: >-
+      OA-induced changes in gene body methylation had a weak positive association with log2-fold
+      change in expression (day 9 slope 0.0121, R2 0.012; day 80 slope 0.0137, R2 0.014; both
+      P < 0.0001), as did DML methylation change (day 9 R2 0.406, day 80 R2 0.276).
+    kind: not_testable
+    check:
+      reason: other_data
+      note: methylation-expression relationship; needs gene expression, not among our results for now
+
+  - id: C33
+    source: DW2020
+    where: Results, OA-induced shifts; Figure 7
+    statement: >-
+      Of 52 co-expression modules, 4 had eigengene expression associated with delta pH; none of
+      their eigengenes was associated with mean gene body methylation, but mean module methylation
+      differed by treatment in three of the four (cyan P = 0.035, lavenderblush3 P = 0.038,
+      turquoise P = 0.013; darkred P = 0.123), with no effect of time or interaction.
+    kind: not_testable
+    check:
+      reason: other_data
+      note: >-
+        modules are defined from gene expression (WGCNA); needs gene expression, not among our
+        results for now

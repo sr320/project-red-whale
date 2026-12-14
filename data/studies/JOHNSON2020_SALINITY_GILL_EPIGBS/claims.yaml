@@ -1,0 +1,444 @@
+# Published claims of Johnson & Kelly (2020), written from the paper alone, without sight of
+# the results re-derived here. Read by `whale replicate` (src/whale/replication.py).
+# Every number below was read from the paper's own sentence, table, figure legend or abstract
+# unless the claim's `where` or `statement` says it is derived.
+study_id: JOHNSON2020_SALINITY_GILL_EPIGBS
+
+sources:
+  - id: JK2020
+    citation: >-
+      Johnson KM, Kelly MW (2020) Population epigenetic divergence exceeds genetic divergence in
+      the Eastern oyster Crassostrea virginica in the Northern Gulf of Mexico. Evol Appl
+      13(5):945-959.
+    doi: 10.1111/eva.12912
+    url: https://europepmc.org/article/PMC/PMC7232765
+    read: >-
+      full text from Europe PMC (PMC7232765, JATS XML): Abstract, Introduction, Methods, Results,
+      Discussion, Conclusion, Data availability, all figure legends, Table 1 and Table 2. The
+      figure images themselves (including the Figure 1c table of site salinity, temperature and
+      collection dates, the Figure 4 PCA and the Figure 5 dendrograms and Venn diagrams), Appendix
+      S1, Appendix S2 (full DMR lists) and the Zenodo code archive (10.5281/zenodo.3551408) were
+      not read.
+
+caveats:
+  - >-
+    Design: 20 oysters from each of four Louisiana estuaries, Lake Calcasieu (LC), Lake Fortuna
+    (LF), Sister Lake (SL) and Vermilion Bay (VB), registry factor `site` with LC as reference.
+    Ten-year mean salinity ranks LC > LF > SL > VB. Oysters were wild-caught from subtidal reefs
+    between May 15, 2015 and February 10, 2016 (LF alone in May), so site is confounded with
+    population, collection date, season and the 10-day temperature before sampling. Sex and age
+    were not recorded; size varied; LF individuals differed in presence of gonads. Gill was stored
+    in 95% ethanol at +4 C for 18-24 months before extraction.
+  - >-
+    The paper sequenced 80 epiGBS libraries; the BioProject holds 77 runs. The paper prints
+    "Illumina NextSeq 500 with 75 bp paired-end reads" for epiGBS (HiSeq 2500, 100 bp PE, is the
+    RADseq run); the deposit says HiSeq 4000.
+  - >-
+    Library: epiGBS, AseI + NsiI double digest (not methylation-sensitive), methylated y-yoke
+    adapters, EZ DNA Methylation-Lightning conversion, 16 PCR cycles, 300-600 bp size selection.
+    Reduced representation: covered loci are those near the cut sites, not a random genome sample.
+  - >-
+    Paper's trimming: Trim Galore! 0.4.5, default settings.
+  - >-
+    Paper's alignment and calling: Bismark 0.19.0, non-directional, paired-end, 1 mismatch in a
+    seed of 10, --score_min L,0,-0.6 (chosen to tolerate divergence between Gulf oysters and the
+    East Coast reference line), to GCF_002022765.2. Methylation was extracted from NON-deduplicated
+    reads with --ignore_r2 2 --no_overlap.
+  - >-
+    Paper's differential test: methylKit 1.2.4; CpGs with at least 10 reads (filterByCoverage),
+    then 100 bp tiles (step 100 bp) covered in at least 8 individuals of each of the two
+    populations compared; pairwise tests between sites, focused on LC (high salinity) against
+    each other site; a DMR needs a methylation difference of at least 15% and BH q <= 0.05. Our
+    model tests whole genes (gene body or promoter, summed calls, beta-binomial, FDR < 0.05) with
+    each site against LC, so DMR counts and significant-gene counts are not the same quantity, and
+    the paper's three non-LC contrasts (LF-SL, LF-VB, SL-VB) have no coefficient in our model.
+  - >-
+    Paper's features (SeqMonk): promoter = 2 kb upstream of a gene, downstream = 2 kb downstream,
+    plus 5' UTR, 3' UTR, exons, introns and intergenic. "Gene body" is defined inconsistently:
+    in the Sequencing statistics it is 5' UTR, introns, exons and 3' UTR (promoters separate);
+    for the DMRs and their gene annotation it includes promoters (and in Section 3.5 "2 kb
+    upstream to 2 kb downstream").
+  - >-
+    A second grouping, from the RADseq conStruct analysis (K = 2), pools LC + SL ("population 1")
+    against LF + VB ("population 2"); it is not a registered factor here.
+  - >-
+    Internal inconsistencies in the paper, recorded as printed: the DMR percentages per site
+    (LC 174 "8.0%", LF 201 "6.6%", SL 111 "8.5%", VB 253 "6.95%") do not share one denominator
+    (against the 3,643 tiles only VB's 6.95% fits; 174 / 3,643 is 4.8%, derived here), and the
+    Discussion gives the range as 6.7%-8.6%; the abstract gives intergenic shares as 26% and 17%
+    where the Results give 25.9% and 17.7%, and mean FST as 0.02 against 0.023; the Discussion
+    calls ketohexokinase hypermethylated in the K = 2 comparison while Table 2 gives -23.98%
+    (lower in population 2), and puts the glycosyl-transferase GO enrichment among hypomethylated
+    genes where the Results say hypermethylated; the ABCA3-like DMR is "7.5% to 36.2%" in the
+    Discussion (a 28.7-point change, derived) against -20.64% in Table 2, while the Results give
+    7.7% vs 27.5% for a different gene (glycylpeptide N-tetradecanoyltransferase 2-like); the
+    3,643-tile count carries a stray "(q-value <= .05)"; the Table 1 note says q < 0.05 where the
+    Methods say q <= 0.05.
+  - >-
+    Sign of Table 1: values are LC minus the other site (genes the text calls hypomethylated in LC
+    are negative). The dm_genes claims below are written for our coefficients (other site minus
+    LC), so a negative Table 1 value becomes `hyper` in the named level.
+
+claims:
+  # ------------------------------------------------------------------ data yield
+  - id: C01
+    source: JK2020
+    where: Results 3.3, Sequencing statistics
+    statement: >-
+      The 80 epiGBS libraries yielded 1.3 (+/- 0.79) million reads per library, and 80.2% of
+      sequences mapped to the reference genome (range 74.6%-93.4%).
+    kind: not_testable
+    check:
+      reason: other_data
+      note: >-
+        read counts and mapping rates; qc_summary holds ours, but no claim kind compares them, so
+        compare by hand (our trimming and aligner settings differ)
+
+  - id: C02
+    source: JK2020
+    where: Results 3.3, Sequencing statistics
+    statement: There were 8,395,168 cytosines per sample sequenced at least once.
+    kind: not_testable
+    check:
+      reason: needs_cpg_level
+      note: a count of covered cytosines; our committed tables are per gene
+
+  # ------------------------------------------------------------------ methylation landscape
+  - id: C03
+    source: JK2020
+    where: Results 3.3; Discussion 4.2 ("approximately 14%")
+    statement: >-
+      13.9% of genomic cytosines were identified as methylated from the Bismark mapping results;
+      the Discussion rounds this to about 14% of the genome being methylated and likens it to 15%
+      in C. gigas. Read here as Bismark's whole-library CpG methylation percentage (non-deduplicated
+      reads); the sentence could also mean the share of cytosines called methylated.
+    kind: global_level
+    check:
+      level_pct: 13.9
+      groups: all
+
+  - id: C04
+    source: JK2020
+    where: Results 3.3, Sequencing statistics
+    statement: >-
+      3,643 100-bp regions were covered by at least 8 individuals at 10x within at least one of
+      the four populations.
+    kind: not_testable
+    check:
+      reason: needs_cpg_level
+      note: a count of 100 bp tiles; we have no tile-level table
+
+  - id: C05
+    source: JK2020
+    where: Abstract; Results 3.3; Figure 3
+    statement: >-
+      Methylated regions lay predominantly in gene bodies (55.7%; 5' UTR, introns, exons and
+      3' UTR) against 12.7% in promoters (2 kb upstream). The paper compares where methylated
+      regions lie, not mean levels; tested here as gene-body level above promoter level.
+    kind: region_contrast
+    check:
+      higher: gene_body
+      lower: promoter
+
+  - id: C06
+    source: JK2020
+    where: Abstract ("only 26% of methylated DNA was intergenic"); Results 3.3; Figure 3
+    statement: >-
+      Of the methylated regions, 25.9% were intergenic (26% in the abstract) and 5.7% were in
+      downstream regions (2 kb downstream of a gene), with 55.7% in gene bodies and 12.7% in
+      promoters.
+    kind: not_testable
+    check:
+      reason: needs_other_regions
+      note: shares of methylated tiles per feature; we have no intergenic or downstream table
+
+  # ------------------------------------------------------------------ site differences, global
+  - id: C07
+    source: JK2020
+    where: Results 3.4; Figure 4 legend
+    statement: >-
+      In a PCA (PC1 and PC2) of global methylation, based on 900 shared regions, the majority of
+      samples from the four populations showed overlapping means; the legend says the ellipses
+      reveal significant overlap.
+    kind: clustering
+    check:
+      factor: site
+      component: PC1 and PC2
+      expect: no_separation
+
+  # ------------------------------------------------------------------ differential methylation
+  - id: C08
+    source: JK2020
+    where: Results 3.5 (LC and VB paragraphs); Figure 5
+    statement: >-
+      LC (high salinity) against VB (low salinity) gave 103 DMRs, the most of the three contrasts
+      against LC (LF 60, SL 54).
+    kind: dm_count
+    check:
+      factor: site
+      level: VB
+      stratum: null
+      n: 103
+      unit: DMRs
+
+  - id: C09
+    source: JK2020
+    where: Results 3.5 (LC and LF paragraphs); Figure 5
+    statement: LC against LF (mid-high salinity) gave 60 DMRs.
+    kind: dm_count
+    check:
+      factor: site
+      level: LF
+      stratum: null
+      n: 60
+      unit: DMRs
+
+  - id: C10
+    source: JK2020
+    where: Results 3.5 (LC and SL paragraphs); Figure 5
+    statement: LC against SL (mid-low salinity) gave 54 DMRs.
+    kind: dm_count
+    check:
+      factor: site
+      level: SL
+      stratum: null
+      n: 54
+      unit: DMRs
+
+  - id: C11
+    source: JK2020
+    where: Results 3.5 (LF, SL and VB paragraphs)
+    statement: >-
+      The contrasts not involving LC gave LF vs VB 130 DMRs (the most of any pair), LF vs SL 38
+      and SL vs VB 48.
+    kind: not_testable
+    check:
+      reason: other_data
+      note: >-
+        our model tests each site against LC only, so these three pairs have no coefficient
+
+  - id: C12
+    source: JK2020
+    where: Results 3.5; Discussion 4.2
+    statement: >-
+      DMRs in at least one contrast against each site: LC 174 (printed 8.0%), LF 201 (6.6%),
+      SL 111 (8.5%), VB 253 (6.95%, the most); only 6 (LC), 2 (LF) and 6 (SL) DMRs were shared by
+      all three contrasts against that site. The Discussion puts the range at 38-282 regions and
+      6.7%-8.6% of measured regions, concluding that most methylation is fixed and only a small
+      part plastic.
+    kind: not_testable
+    check:
+      reason: needs_cpg_level
+      note: >-
+        unions and overlaps of tiles across pairwise contrasts, most of which our model does not
+        fit; the percentages are inconsistent in the paper (see caveats)
+
+  - id: C13
+    source: JK2020
+    where: Results 3.4; Figure 3
+    statement: >-
+      Of all DMRs from the pairwise comparisons, 75.8% were in gene bodies (promoters, introns,
+      exons, 3' and 5' UTR), 6.5% downstream and 17.7% intergenic (17% in the abstract). Against
+      random 100 bp tiles, DMRs were over-represented in introns, 3' UTR and 5' UTR
+      (p <= .012), under-represented in exons and intergenic regions (p <= .008), and not
+      different for promoters or downstream regions (p > .05; Kolmogorov-Smirnov).
+    kind: not_testable
+    check:
+      reason: needs_other_regions
+      note: DMR shares per feature, with exons, introns, UTRs and intergenic apart
+
+  # ------------------------------------------------------------------ named genes, contrasts against LC
+  - id: C14
+    source: JK2020
+    where: Table 1 (LC versus VB column); Results 3.5
+    statement: >-
+      Table 1 DMRs for LC vs VB (LC minus VB): uncharacterized protein LOC111122494 -18.26%,
+      TATA-binding protein-associated factor 172-like -21.46%, proton-coupled folate
+      transporter-like -15.11%, ketohexokinase-like -27.35% (all higher in VB); dynein heavy chain
+      8, axonemal-like +22.54%, atrial natriuretic peptide receptor 1-like isoform X3 +15.70%,
+      serine/threonine-protein phosphatase 4 regulatory subunit 3A-like +17.10% (all lower in VB).
+      An uncharacterized lncRNA (gene3398, -15.66%) is left out: it has no name to match.
+      Directions are converted to VB relative to LC (derived).
+    kind: dm_genes
+    check:
+      factor: site
+      level: VB
+      stratum: null
+      genes:
+        - name: LOC111122494
+          direction: hyper
+        - name: TATA-binding protein-associated factor 172
+          direction: hyper
+        - name: proton-coupled folate transporter
+          direction: hyper
+        - name: ketohexokinase
+          direction: hyper
+        - name: dynein heavy chain 8, axonemal
+          direction: hypo
+        - name: atrial natriuretic peptide receptor 1
+          direction: hypo
+        - name: serine/threonine-protein phosphatase 4 regulatory subunit 3A
+          direction: hypo
+
+  - id: C15
+    source: JK2020
+    where: Table 1 (LC versus LF column); Results 3.5
+    statement: >-
+      Table 1 DMRs for LC vs LF (LC minus LF): LOC111122494 -16.57%, TATA-binding
+      protein-associated factor 172-like -26.67%, proton-coupled folate transporter-like -18.81%
+      (higher in LF); dynein heavy chain 8, axonemal-like +16.26%, atrial natriuretic peptide
+      receptor 1-like +17.94%, serine/threonine-protein phosphatase 4 regulatory subunit 3A-like
+      +16.36%, ketohexokinase-like +15.18% (lower in LF; the LF paragraph also lists
+      ketohexokinase as hypomethylated in LF). The lncRNA gene3398 (-17.91%) is left out.
+      Directions converted to LF relative to LC (derived).
+    kind: dm_genes
+    check:
+      factor: site
+      level: LF
+      stratum: null
+      genes:
+        - name: LOC111122494
+          direction: hyper
+        - name: TATA-binding protein-associated factor 172
+          direction: hyper
+        - name: proton-coupled folate transporter
+          direction: hyper
+        - name: dynein heavy chain 8, axonemal
+          direction: hypo
+        - name: atrial natriuretic peptide receptor 1
+          direction: hypo
+        - name: serine/threonine-protein phosphatase 4 regulatory subunit 3A
+          direction: hypo
+        - name: ketohexokinase
+          direction: hypo
+
+  - id: C16
+    source: JK2020
+    where: Table 1 (LC versus SL column); Results 3.5
+    statement: >-
+      Table 1 DMRs for LC vs SL (LC minus SL): LOC111122494 -15.19%, proton-coupled folate
+      transporter-like -21.57% (higher in SL); dynein heavy chain 8, axonemal-like +27.12%, atrial
+      natriuretic peptide receptor 1-like +15.09% (lower in SL). TATA-binding protein-associated
+      factor 172-like, the phosphatase 4 subunit and ketohexokinase are NA for this contrast; the
+      lncRNA gene3398 (-21.98%) is left out. Directions converted to SL relative to LC (derived).
+    kind: dm_genes
+    check:
+      factor: site
+      level: SL
+      stratum: null
+      genes:
+        - name: LOC111122494
+          direction: hyper
+        - name: proton-coupled folate transporter
+          direction: hyper
+        - name: dynein heavy chain 8, axonemal
+          direction: hypo
+        - name: atrial natriuretic peptide receptor 1
+          direction: hypo
+
+  - id: C17
+    source: JK2020
+    where: Results 3.5 (LF, SL and VB paragraphs); Discussion 4.2
+    statement: >-
+      Top DMR genes named per site, across its three contrasts. LF hypomethylated: gametocyte
+      surface protein P230, protein-L-isoaspartate(D-aspartate) O-methyltransferase, histone
+      acetyltransferase KAT2B-like, ketohexokinase-like; LF hypermethylated: germinal
+      center-associated nuclear protein, palmitoyltransferase ZDHHC17-like, protogenin B-like,
+      DNA-directed DNA polymerase. SL hypomethylated: an uncharacterized lncRNA, insulin-like
+      peptide receptor, centromere-associated protein E; SL hypermethylated: dual specificity
+      protein phosphatase 22, dnaJ homolog subfamily C member 16-like, condensin complex subunit 1.
+      VB hypomethylated: gametocyte surface protein P230, cytosolic carboxypeptidase 1-like, an
+      uncharacterized lncRNA; VB hypermethylated: germinal center-associated nuclear protein-like,
+      cytoplasmic dynein 1 heavy chain 1-like isoform X1, palmitoyltransferase ZDHHC17-like
+      isoform X1.
+    kind: not_testable
+    check:
+      reason: other_data
+      note: >-
+        the text does not say which of the three pairwise contrasts each gene came from, and two
+        of them (not against LC) have no coefficient in our model; testing them against LC alone
+        would test a different claim
+
+  - id: C18
+    source: JK2020
+    where: Results 3.5; Discussion 4.2
+    statement: >-
+      GO enrichment (GO-MWU on gene-body DMRs): LC vs SL, carboxylic acid metabolic process and
+      cellular amino acid metabolic process; LC vs VB, guanyl-nucleotide exchange factor activity
+      and S-adenosylmethionine-dependent methyltransferase activity; LF vs VB and SL vs VB,
+      extracellular region (genes hypermethylated in VB, including WNT-5b, neurogenic locus notch
+      homolog protein 4-like and a phosphatidylinositol-glycan-specific phospholipase D-like gene).
+    kind: not_testable
+    check:
+      reason: other_data
+      note: needs GO annotation and an enrichment test, which are not among our results
+
+  # ------------------------------------------------------------------ K = 2 genetic groups
+  - id: C19
+    source: JK2020
+    where: Results 3.6; Figure 5a
+    statement: >-
+      Ward's hierarchical clustering (1 - Pearson correlation) of LC + SL (population 1) against
+      LF + VB (population 2) clustered individuals by population with only minimal overlap.
+    kind: not_testable
+    check:
+      reason: other_data
+      note: >-
+        the K = 2 grouping (LC + SL vs LF + VB) is not a registered factor, and we keep a PCA, not
+        a hierarchical clustering
+
+  - id: C20
+    source: JK2020
+    where: Results 3.6; Table 2; Discussion 4.3; Conclusion
+    statement: >-
+      Population 2 (LF + VB) against population 1 (LC + SL) gave 282 DMRs. Lower in population 2:
+      anoctamin-7-like -28.11%, histone acetyltransferase KAT6A-like -26.38%, ketohexokinase-like
+      -23.98%, ATP-binding cassette sub-family A member 3-like -20.64%, glutathione
+      synthetase-like -17.58%; higher in population 2: protogenin B-like +19.50%, dnaJ homolog
+      subfamily C member 1-like +20.36%, V-type proton ATPase subunit E-like +22.66%,
+      sodium/hydrogen exchanger 9B2-like +29.75%, transient receptor potential cation channel
+      subfamily M member 2-like +47.30% (q from 1.11e-06 to 2.16e-40).
+    kind: not_testable
+    check:
+      reason: other_data
+      note: >-
+        a contrast of pooled sites (LC + SL vs LF + VB) that our model, which tests each site
+        against LC, does not fit; the Discussion contradicts Table 2 on ketohexokinase's direction
+
+  - id: C21
+    source: JK2020
+    where: Results 3.6; Discussion 4.3
+    statement: >-
+      The K = 2 DMRs were enriched for the GO term transferase activity, transferring glycosyl
+      groups (among hypermethylated genes in the Results, hypomethylated in the Discussion),
+      including glycylpeptide N-tetradecanoyltransferase 2-like (7.7% in population 2 vs 27.5% in
+      population 1).
+    kind: not_testable
+    check:
+      reason: other_data
+      note: GO enrichment on an unregistered grouping
+
+  # ------------------------------------------------------------------ genetics and PST
+  - id: C22
+    source: JK2020
+    where: Abstract; Results 3.2; Figure 2
+    statement: >-
+      RADseq (88 oysters, 1,567 SNP loci) gave a mean FST of 0.023 (0.02 in the abstract);
+      conStruct favoured K = 3 with nearly equal support for K = 2, grouping LC with SL and LF with
+      VB, not following geography.
+    kind: not_testable
+    check:
+      reason: other_data
+      note: population genetics from separate RADseq libraries; we have no genotypes or FST
+
+  - id: C23
+    source: JK2020
+    where: Abstract; Results 3.6; Figure 6
+    statement: >-
+      Mean PST (methylation analogue of FST) was 0.10 against a mean FST of 0.023, almost 5 times
+      greater divergence in methylation than in allele frequency, in each pairwise comparison too;
+      regions with high PST and high FST were not correlated.
+    kind: not_testable
+    check:
+      reason: other_data
+      note: needs per-locus FST from the RADseq data and per-locus methylation variance
