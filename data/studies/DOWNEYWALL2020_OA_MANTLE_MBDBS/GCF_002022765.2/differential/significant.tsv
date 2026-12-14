@@ -1,0 +1,330 @@
+job_id	analysis	region	coef	gene_id	symbol	mean_pct	diff	fdr
+main	all_units	gene_body	pco22600 uatm	111119377	LOC111119377	53.8	-27.69	0.0001616
+main	all_units	gene_body	pco22600 uatm	111130935	LOC111130935	88.96	-2.07	0.03294
+main	all_units	gene_body	pco22600 uatm	111101471	LOC111101471	8.37	-10.18	0.01318
+main	all_units	gene_body	pco22600 uatm	111136592	LOC111136592	89.62	-2.99	0.02874
+main	all_units	gene_body	pco22600 uatm	111111194	LOC111111194	84.71	-2.66	0.0437
+main	all_units	gene_body	pco22600 uatm	111126636	LOC111126636	66	-8.61	0.0302
+main	all_units	gene_body	pco22600 uatm	111104113	LOC111104113	55.63	-26.31	8.195e-05
+main	all_units	gene_body	pco22600 uatm	111136736	LOC111136736	50.44	-15.6	0.01768
+main	all_units	gene_body	pco22600 uatm	111107175	LOC111107175	44.63	31.22	0.004162
+main	all_units	gene_body	pco22600 uatm	111129875	LOC111129875	87.58	-2.92	0.0469
+main	all_units	gene_body	pco22600 uatm	111136024	LOC111136024	74.51	-9.87	0.004162
+main	all_units	gene_body	pco22600 uatm	111118325	LOC111118325	77.92	-8.58	0.04614
+main	all_units	gene_body	pco22600 uatm	111120617	LOC111120617	80.29	-2.74	0.01073
+main	all_units	gene_body	pco22600 uatm	111119148	LOC111119148	84.54	-4.35	0.01192
+main	all_units	gene_body	pco22600 uatm	111119408	LOC111119408	84.82	-4.84	0.01718
+main	all_units	gene_body	pco22600 uatm	111117947	LOC111117947	80.95	-5	0.02795
+main	all_units	gene_body	pco22600 uatm	111119059	LOC111119059	76.36	-5.54	0.04402
+main	all_units	gene_body	pco22600 uatm	111120719	LOC111120719	89.24	-2.78	0.04237
+main	all_units	gene_body	pco22600 uatm	111119514	LOC111119514	83.6	-3.29	0.02643
+main	all_units	gene_body	pco22600 uatm	111119982	LOC111119982	86.07	-2.67	0.03387
+main	all_units	gene_body	pco22600 uatm	111121447	LOC111121447	84.79	-3.43	0.01768
+main	all_units	gene_body	pco22600 uatm	111122058	LOC111122058	74.66	17.38	0.01002
+main	all_units	gene_body	pco22600 uatm	111124123	LOC111124123	44.48	-15.9	0.04106
+main	all_units	gene_body	pco22600 uatm	111124145	LOC111124145	49.18	-20.07	0.005968
+main	all_units	gene_body	pco22600 uatm	111127369	LOC111127369	84.09	-1.83	0.04402
+main	all_units	gene_body	pco22600 uatm	111125429	LOC111125429	82.14	-2.61	0.04237
+main	all_units	gene_body	pco22600 uatm	111126108	LOC111126108	39.11	-49.61	4.231e-09
+main	all_units	gene_body	pco22600 uatm	111125091	LOC111125091	45.85	22.75	0.0302
+main	all_units	gene_body	pco22600 uatm	111127004	LOC111127004	50.61	-17.2	0.03869
+main	all_units	gene_body	pco22600 uatm	111123997	LOC111123997	78.91	-3.15	0.03387
+main	all_units	gene_body	pco22600 uatm	111125828	LOC111125828	32.07	17.73	0.012
+main	all_units	gene_body	pco22600 uatm	111124847	LOC111124847	70.58	-17.85	0.004162
+main	all_units	gene_body	pco22600 uatm	111128025	LOC111128025	35.08	-22.1	0.02248
+main	all_units	gene_body	pco22600 uatm	111131383	LOC111131383	70.75	-11.74	0.01242
+main	all_units	gene_body	pco22600 uatm	111128080	LOC111128080	48.05	-14.87	0.01027
+main	all_units	gene_body	pco22600 uatm	111129346	LOC111129346	86.69	-5.16	0.01341
+main	all_units	gene_body	pco22600 uatm	111128420	LOC111128420	82.44	-2.69	0.04237
+main	all_units	gene_body	pco22600 uatm	111128212	LOC111128212	85.42	-2.46	0.03755
+main	all_units	gene_body	pco22600 uatm	111129100	LOC111129100	55.82	28.32	0.02795
+main	all_units	gene_body	pco22600 uatm	111130189	LOC111130189	81.75	-5.7	0.04377
+main	all_units	gene_body	pco22600 uatm	111130234	LOC111130234	81.28	-6.11	0.04633
+main	all_units	gene_body	pco22600 uatm	111130548	LOC111130548	7.26	-6.5	0.04664
+main	all_units	gene_body	pco22600 uatm	111128713	LOC111128713	57	-8.79	0.02878
+main	all_units	gene_body	pco22600 uatm	111128523	LOC111128523	80.31	-2.73	0.006994
+main	all_units	gene_body	pco22600 uatm	111129130	LOC111129130	19.76	-14.41	0.02795
+main	all_units	gene_body	pco22600 uatm	111131788	LOC111131788	74.88	-6.25	0.01375
+main	all_units	gene_body	pco22600 uatm	111138344	LOC111138344	73.81	-7.67	0.01255
+main	all_units	gene_body	pco22600 uatm	111132263	LOC111132263	59.36	-18.36	1.631e-06
+main	all_units	gene_body	pco22600 uatm	111133595	LOC111133595	80.11	-6.28	0.004162
+main	all_units	gene_body	pco22600 uatm	111136211	LOC111136211	74.14	-13.52	0.01768
+main	all_units	gene_body	pco22600 uatm	111137715	LOC111137715	77.81	-5.66	0.02795
+main	all_units	gene_body	pco22600 uatm	111099168	LOC111099168	73.56	-3.31	0.04402
+main	all_units	gene_body	pco22600 uatm	111137266	LOC111137266	44.09	-20.42	0.005968
+main	all_units	gene_body	pco22600 uatm	111135848	LOC111135848	86.78	-2.7	0.04402
+main	all_units	gene_body	pco22600 uatm	111133550	LOC111133550	69.02	-20.3	0.01883
+main	all_units	gene_body	pco22600 uatm	111135503	LOC111135503	72.11	-15.28	0.01552
+main	all_units	gene_body	pco22600 uatm	111135502	LOC111135502	72.87	-13.19	0.02795
+main	all_units	gene_body	pco22600 uatm	111137978	LOC111137978	43.26	-25.06	0.01073
+main	all_units	gene_body	pco22600 uatm	111138058	LOC111138058	89.42	-3.54	0.004162
+main	all_units	gene_body	pco22600 uatm	111132783	LOC111132783	57.08	-15.36	0.03073
+main	all_units	gene_body	pco22600 uatm	111133298	LOC111133298	64.9	-12.09	0.01718
+main	all_units	gene_body	pco22600 uatm	111100289	LOC111100289	24.84	-12.85	0.04614
+main	all_units	gene_body	pco22600 uatm	111101562	LOC111101562	79.07	-4.24	0.01785
+main	all_units	gene_body	pco22600 uatm	111101545	LOC111101545	61.67	-10.28	0.0211
+main	all_units	gene_body	pco22600 uatm	111101197	LOC111101197	51.93	-22.21	0.04614
+main	all_units	gene_body	pco22600 uatm	111102035	LOC111102035	70.19	-15.09	0.03387
+main	all_units	gene_body	pco22600 uatm	111099709	LOC111099709	51.07	-27.89	0.01768
+main	all_units	gene_body	pco22600 uatm	111100905	LOC111100905	38.08	17.45	0.01192
+main	all_units	gene_body	pco22600 uatm	111102258	LOC111102258	89.4	-2.09	0.04402
+main	all_units	gene_body	pco22600 uatm	111100567	LOC111100567	41.93	-20.21	0.02015
+main	all_units	gene_body	pco22600 uatm	111101722	LOC111101722	35.29	-36.4	0.0302
+main	all_units	gene_body	pco22600 uatm	111100629	LOC111100629	79.57	-3.51	0.004162
+main	all_units	gene_body	pco22600 uatm	111099955	LOC111099955	32.2	-24.72	0.004162
+main	all_units	gene_body	pco22600 uatm	111099720	LOC111099720	27.24	-22.74	0.01002
+main	all_units	gene_body	pco22600 uatm	111102420	LOC111102420	60.98	-19.76	0.0211
+main	all_units	gene_body	pco22600 uatm	111103527	LOC111103527	62.75	-33.68	1.838e-05
+main	all_units	gene_body	pco22600 uatm	111104494	LOC111104494	70.61	-13.09	0.004162
+main	all_units	gene_body	pco22600 uatm	111103969	LOC111103969	77.89	-5.17	0.04402
+main	all_units	gene_body	pco22600 uatm	111108055	LOC111108055	83.7	-3.31	0.01242
+main	all_units	gene_body	pco22600 uatm	111108228	LOC111108228	80.57	-3.86	0.03387
+main	all_units	gene_body	pco22600 uatm	111110368	LOC111110368	90.21	-2.64	0.04402
+main	all_units	gene_body	pco22600 uatm	111110525	LOC111110525	70.26	-9.77	0.01029
+main	all_units	gene_body	pco22600 uatm	111105767	LOC111105767	51.29	-13.14	0.04377
+main	all_units	gene_body	pco22600 uatm	111106532	LOC111106532	76.6	-6.54	0.007274
+main	all_units	gene_body	pco22600 uatm	111109112	LOC111109112	81.49	-12.97	0.005511
+main	all_units	gene_body	pco22600 uatm	111106552	LOC111106552	82.59	-5.02	0.02795
+main	all_units	gene_body	pco22600 uatm	111106272	LOC111106272	79.18	-6.29	0.04633
+main	all_units	gene_body	pco22600 uatm	111107881	LOC111107881	87.76	-2.49	0.04106
+main	all_units	gene_body	pco22600 uatm	111108232	LOC111108232	78.33	-4.76	0.03387
+main	all_units	gene_body	pco22600 uatm	111105716	LOC111105716	86.3	-1.72	0.04402
+main	all_units	gene_body	pco22600 uatm	111111141	LOC111111141	15.37	-29.14	0.006994
+main	all_units	gene_body	pco22600 uatm	111115741	LOC111115741	76.93	-3.86	0.01785
+main	all_units	gene_body	pco22600 uatm	111114938	LOC111114938	27.8	37.57	0.04614
+main	all_units	gene_body	pco22600 uatm	111112677	LOC111112677	72.25	-9.68	0.03951
+main	all_units	gene_body	pco22600 uatm	111117748	LOC111117748	60.96	-15.09	0.02795
+main	all_units	gene_body	pco22600 uatm	111117620	LOC111117620	34.68	-29.08	0.04377
+main	all_units	gene_body	pco22600 uatm	111117334	LOC111117334	54.71	-27.03	0.003164
+main	all_units	gene_body	exposure_day80	111111799	LOC111111799	25.97	21.43	0.04038
+main	all_units	gene_body	exposure_day80	111109974	LOC111109974	26.38	34.36	0.007527
+main	all_units	gene_body	exposure_day80	111129222	LOC111129222	39.45	29.94	5.292e-05
+main	all_units	gene_body	exposure_day80	111129216	LOC111129216	36.19	26.81	0.008186
+main	all_units	gene_body	exposure_day80	111104809	LOC111104809	76.52	11.35	0.02842
+main	all_units	gene_body	exposure_day80	111118973	LOC111118973	66.32	16.04	0.04531
+main	all_units	gene_body	exposure_day80	111121731	LOC111121731	84.06	4.03	0.02806
+main	all_units	gene_body	exposure_day80	111121765	LOC111121765	75.95	12.08	0.03839
+main	all_units	gene_body	exposure_day80	111118875	LOC111118875	78.61	8.88	0.003515
+main	all_units	gene_body	exposure_day80	111119265	LOC111119265	40.57	11.24	0.01514
+main	all_units	gene_body	exposure_day80	111119992	LOC111119992	26.45	17.5	0.03787
+main	all_units	gene_body	exposure_day80	111127121	LOC111127121	69.21	-28.5	2.446e-07
+main	all_units	gene_body	exposure_day80	111126358	LOC111126358	80.28	14.23	0.03724
+main	all_units	gene_body	exposure_day80	111124766	LOC111124766	56.28	29.51	0.01029
+main	all_units	gene_body	exposure_day80	111125410	LOC111125410	76.82	3.26	0.003515
+main	all_units	gene_body	exposure_day80	111122796	LOC111122796	75.13	5.42	0.009063
+main	all_units	gene_body	exposure_day80	111131258	LOC111131258	79.91	4.07	0.01172
+main	all_units	gene_body	exposure_day80	111128936	LOC111128936	75.86	11.83	0.03787
+main	all_units	gene_body	exposure_day80	111128713	LOC111128713	57	11.85	0.01841
+main	all_units	gene_body	exposure_day80	111127923	LOC111127923	2.05	-2.27	0.006616
+main	all_units	gene_body	exposure_day80	111137375	LOC111137375	63.45	-22.89	0.001731
+main	all_units	gene_body	exposure_day80	111135044	LOC111135044	80.95	4.29	0.02177
+main	all_units	gene_body	exposure_day80	111137649	LOC111137649	56.46	18.51	0.01713
+main	all_units	gene_body	exposure_day80	111137135	LOC111137135	66.15	16.82	0.005858
+main	all_units	gene_body	exposure_day80	111135674	LOC111135674	65.82	12.46	0.004114
+main	all_units	gene_body	exposure_day80	111137028	LOC111137028	39.8	34.32	0.000729
+main	all_units	gene_body	exposure_day80	111133840	LOC111133840	63.33	-23.7	3.27e-05
+main	all_units	gene_body	exposure_day80	111137266	LOC111137266	44.09	-18.03	0.01322
+main	all_units	gene_body	exposure_day80	111135274	LOC111135274	51.72	29.54	0.00215
+main	all_units	gene_body	exposure_day80	111133749	LOC111133749	74.32	-19.01	1.22e-05
+main	all_units	gene_body	exposure_day80	111100274	LOC111100274	82.25	6.07	0.02806
+main	all_units	gene_body	exposure_day80	111101026	LOC111101026	80.78	2.7	0.02806
+main	all_units	gene_body	exposure_day80	111104455	LOC111104455	79.15	9.64	0.001237
+main	all_units	gene_body	exposure_day80	111102938	LOC111102938	24.11	33.99	0.003724
+main	all_units	gene_body	exposure_day80	111103017	LOC111103017	56.66	17.94	0.0001537
+main	all_units	gene_body	exposure_day80	111106757	LOC111106757	44.4	26.95	0.01387
+main	all_units	gene_body	exposure_day80	111109552	LOC111109552	88.73	4.11	0.01322
+main	all_units	gene_body	exposure_day80	111107244	LOC111107244	68.89	-23.62	0.000729
+main	all_units	gene_body	exposure_day80	111108763	LOC111108763	43.07	40.26	0.0001999
+main	all_units	gene_body	exposure_day80	111107492	LOC111107492	61.86	24.65	0.0004216
+main	all_units	gene_body	exposure_day80	111110541	LOC111110541	69.27	17.22	0.0211
+main	all_units	gene_body	exposure_day80	111110085	LOC111110085	69.05	11.51	0.004114
+main	all_units	gene_body	exposure_day80	111115343	LOC111115343	83.65	4.41	0.03121
+main	all_units	gene_body	exposure_day80	111111765	LOC111111765	51.66	15.22	0.02278
+main	all_units	gene_body	exposure_day80	111114450	LOC111114450	86.71	2.4	0.04937
+main	all_units	gene_body	exposure_day80	111115179	LOC111115179	55.81	31.1	0.005621
+main	all_units	gene_body	exposure_day80	111114139	LOC111114139	61.21	-20.86	0.02278
+main	all_units	gene_body	exposure_day80	111114260	LOC111114260	72.08	14.67	0.02177
+main	all_units	gene_body	exposure_day80	111114525	LOC111114525	73.24	20.2	0.00215
+main	all_units	gene_body	exposure_day80	111115408	LOC111115408	47.17	17.49	1.22e-05
+main	all_units	promoter	pco22600 uatm	111120235	LOC111120235	78.99	-12.01	0.04442
+main	all_units	promoter	pco22600 uatm	111126790	LOC111126790	63.54	-37.14	2.176e-06
+main	all_units	promoter	pco22600 uatm	111124868	LOC111124868	80.69	-6.78	0.02427
+main	all_units	promoter	pco22600 uatm	111126080	LOC111126080	67.26	-13.96	0.006724
+main	all_units	promoter	pco22600 uatm	111099113	LOC111099113	61.72	-19.01	0.0009062
+main	all_units	promoter	pco22600 uatm	111136676	LOC111136676	55.14	-24.32	0.03611
+main	all_units	promoter	pco22600 uatm	111104842	LOC111104842	48.46	-23.4	0.03821
+main	all_units	promoter	pco22600 uatm	111108233	LOC111108233	71.34	-17.31	0.0009148
+main	all_units	promoter	exposure_day80	111101405	LOC111101405	66.16	23.54	0.02798
+main	all_units	promoter	exposure_day80	111126790	LOC111126790	63.54	25.83	0.008602
+main	all_units	promoter	exposure_day80	111128713	LOC111128713	73.73	13.39	0.03691
+main	all_units	promoter	exposure_day80	111133807	LOC111133807	57.34	-39.4	4.533e-05
+main	all_units	promoter	exposure_day80	111134942	LOC111134942	70.62	23.35	0.02351
+main	without_pca_outliers	gene_body	pco22600 uatm	111119377	LOC111119377	52.43	-26.13	0.004069
+main	without_pca_outliers	gene_body	pco22600 uatm	111101471	LOC111101471	7.69	-9.2	0.03538
+main	without_pca_outliers	gene_body	pco22600 uatm	111126636	LOC111126636	65.82	-8.64	0.04838
+main	without_pca_outliers	gene_body	pco22600 uatm	111104113	LOC111104113	54.39	-24.96	0.002233
+main	without_pca_outliers	gene_body	pco22600 uatm	111136736	LOC111136736	49.14	-13.56	0.04481
+main	without_pca_outliers	gene_body	pco22600 uatm	111107175	LOC111107175	43.3	35.77	0.0005114
+main	without_pca_outliers	gene_body	pco22600 uatm	111136024	LOC111136024	74.33	-9.98	0.008975
+main	without_pca_outliers	gene_body	pco22600 uatm	111122411	LOC111122411	83.6	7.57	0.04788
+main	without_pca_outliers	gene_body	pco22600 uatm	111120617	LOC111120617	80.2	-2.68	0.02778
+main	without_pca_outliers	gene_body	pco22600 uatm	111119148	LOC111119148	84.44	-4.36	0.02778
+main	without_pca_outliers	gene_body	pco22600 uatm	111119408	LOC111119408	84.68	-4.8	0.03681
+main	without_pca_outliers	gene_body	pco22600 uatm	111119514	LOC111119514	83.71	-3.72	0.01376
+main	without_pca_outliers	gene_body	pco22600 uatm	111122058	LOC111122058	74.4	18.86	0.005503
+main	without_pca_outliers	gene_body	pco22600 uatm	111124145	LOC111124145	49.52	-21.87	0.004629
+main	without_pca_outliers	gene_body	pco22600 uatm	111125248	LOC111125248	85.33	-2.26	0.03122
+main	without_pca_outliers	gene_body	pco22600 uatm	111126108	LOC111126108	39.25	-52.5	3.306e-12
+main	without_pca_outliers	gene_body	pco22600 uatm	111125091	LOC111125091	44.33	27.26	0.01822
+main	without_pca_outliers	gene_body	pco22600 uatm	111125828	LOC111125828	32.95	16.72	0.03444
+main	without_pca_outliers	gene_body	pco22600 uatm	111124847	LOC111124847	69.63	-16.7	0.03538
+main	without_pca_outliers	gene_body	pco22600 uatm	111131383	LOC111131383	70.11	-10.95	0.03884
+main	without_pca_outliers	gene_body	pco22600 uatm	111129346	LOC111129346	86.41	-4.8	0.04788
+main	without_pca_outliers	gene_body	pco22600 uatm	111129100	LOC111129100	54.72	32.2	0.02621
+main	without_pca_outliers	gene_body	pco22600 uatm	111128523	LOC111128523	80.14	-2.5	0.02584
+main	without_pca_outliers	gene_body	pco22600 uatm	111131788	LOC111131788	74.69	-6.16	0.03538
+main	without_pca_outliers	gene_body	pco22600 uatm	111138344	LOC111138344	73.36	-7.08	0.04164
+main	without_pca_outliers	gene_body	pco22600 uatm	111132263	LOC111132263	58.76	-18	2.263e-05
+main	without_pca_outliers	gene_body	pco22600 uatm	111133595	LOC111133595	79.8	-5.92	0.02061
+main	without_pca_outliers	gene_body	pco22600 uatm	111135038	LOC111135038	74.12	-10.69	0.02708
+main	without_pca_outliers	gene_body	pco22600 uatm	111135848	LOC111135848	86.79	-2.87	0.04838
+main	without_pca_outliers	gene_body	pco22600 uatm	111133550	LOC111133550	68.5	-20.22	0.02926
+main	without_pca_outliers	gene_body	pco22600 uatm	111135503	LOC111135503	71.7	-15.18	0.02778
+main	without_pca_outliers	gene_body	pco22600 uatm	111137978	LOC111137978	42.45	-24.59	0.02926
+main	without_pca_outliers	gene_body	pco22600 uatm	111138058	LOC111138058	89.4	-3.68	0.002295
+main	without_pca_outliers	gene_body	pco22600 uatm	111099709	LOC111099709	50.5	-28.09	0.0311
+main	without_pca_outliers	gene_body	pco22600 uatm	111100905	LOC111100905	36.4	22.06	0.004069
+main	without_pca_outliers	gene_body	pco22600 uatm	111102258	LOC111102258	89.44	-2.28	0.04417
+main	without_pca_outliers	gene_body	pco22600 uatm	111100567	LOC111100567	41.41	-20.11	0.03681
+main	without_pca_outliers	gene_body	pco22600 uatm	111100629	LOC111100629	79.42	-3.37	0.01376
+main	without_pca_outliers	gene_body	pco22600 uatm	111099955	LOC111099955	30.53	-22.36	0.0135
+main	without_pca_outliers	gene_body	pco22600 uatm	111099720	LOC111099720	26.2	-21.65	0.02778
+main	without_pca_outliers	gene_body	pco22600 uatm	111103527	LOC111103527	61.6	-32.91	0.0002059
+main	without_pca_outliers	gene_body	pco22600 uatm	111104494	LOC111104494	70.95	-14.5	0.0001003
+main	without_pca_outliers	gene_body	pco22600 uatm	111108055	LOC111108055	83.64	-3.35	0.02778
+main	without_pca_outliers	gene_body	pco22600 uatm	111110525	LOC111110525	69.98	-9.65	0.02778
+main	without_pca_outliers	gene_body	pco22600 uatm	111106532	LOC111106532	76.29	-6.2	0.02778
+main	without_pca_outliers	gene_body	pco22600 uatm	111109112	LOC111109112	81.56	-13.79	0.004326
+main	without_pca_outliers	gene_body	pco22600 uatm	111112425	LOC111112425	59.73	28.54	1.617e-07
+main	without_pca_outliers	gene_body	pco22600 uatm	111111141	LOC111111141	15.5	-30.95	0.004326
+main	without_pca_outliers	gene_body	pco22600 uatm	111111087	LOC111111087	53.6	23.77	0.01633
+main	without_pca_outliers	gene_body	pco22600 uatm	111117334	LOC111117334	53.58	-25.95	0.01064
+main	without_pca_outliers	gene_body	exposure_day80	111129222	LOC111129222	40.86	34.6	5.609e-06
+main	without_pca_outliers	gene_body	exposure_day80	111129216	LOC111129216	37.7	31.51	0.001856
+main	without_pca_outliers	gene_body	exposure_day80	111113423	LOC111113423	78.8	16.23	0.004245
+main	without_pca_outliers	gene_body	exposure_day80	111118875	LOC111118875	78.32	8.7	0.006462
+main	without_pca_outliers	gene_body	exposure_day80	111119265	LOC111119265	40.27	11.15	0.02511
+main	without_pca_outliers	gene_body	exposure_day80	111127121	LOC111127121	72.22	-23.38	4.302e-05
+main	without_pca_outliers	gene_body	exposure_day80	111124766	LOC111124766	54.84	27.88	0.02884
+main	without_pca_outliers	gene_body	exposure_day80	111125410	LOC111125410	76.62	2.98	0.01219
+main	without_pca_outliers	gene_body	exposure_day80	111122796	LOC111122796	75.01	5.44	0.01824
+main	without_pca_outliers	gene_body	exposure_day80	111131258	LOC111131258	79.71	3.84	0.03807
+main	without_pca_outliers	gene_body	exposure_day80	111128545	LOC111128545	67.2	-20.08	0.02501
+main	without_pca_outliers	gene_body	exposure_day80	111128713	LOC111128713	56.47	11.3	0.03819
+main	without_pca_outliers	gene_body	exposure_day80	111127923	LOC111127923	2.14	-2.19	0.01219
+main	without_pca_outliers	gene_body	exposure_day80	111137375	LOC111137375	62.35	-26.49	0.0003499
+main	without_pca_outliers	gene_body	exposure_day80	111135122	LOC111135122	72.22	-14.36	0.01218
+main	without_pca_outliers	gene_body	exposure_day80	111137649	LOC111137649	57.96	22.76	0.005164
+main	without_pca_outliers	gene_body	exposure_day80	111137135	LOC111137135	65.66	16.62	0.01824
+main	without_pca_outliers	gene_body	exposure_day80	111135674	LOC111135674	65.36	12.08	0.01679
+main	without_pca_outliers	gene_body	exposure_day80	111137028	LOC111137028	38.27	32.75	0.004688
+main	without_pca_outliers	gene_body	exposure_day80	111133840	LOC111133840	62.44	-26.91	1.573e-06
+main	without_pca_outliers	gene_body	exposure_day80	111137266	LOC111137266	42.95	-21.47	0.006454
+main	without_pca_outliers	gene_body	exposure_day80	111135274	LOC111135274	50.22	27.77	0.01579
+main	without_pca_outliers	gene_body	exposure_day80	111133749	LOC111133749	73.92	-20.89	2.754e-06
+main	without_pca_outliers	gene_body	exposure_day80	111101049	LOC111101049	39.28	-31.84	0.01032
+main	without_pca_outliers	gene_body	exposure_day80	111104455	LOC111104455	78.95	9.72	0.002052
+main	without_pca_outliers	gene_body	exposure_day80	111103017	LOC111103017	55.23	15.72	0.003819
+main	without_pca_outliers	gene_body	exposure_day80	111109552	LOC111109552	88.61	4.06	0.03083
+main	without_pca_outliers	gene_body	exposure_day80	111107244	LOC111107244	71.41	-19.32	0.01219
+main	without_pca_outliers	gene_body	exposure_day80	111108763	LOC111108763	41.79	39.54	0.0009949
+main	without_pca_outliers	gene_body	exposure_day80	111107492	LOC111107492	60.67	23.32	0.004245
+main	without_pca_outliers	gene_body	exposure_day80	111107080	LOC111107080	32.13	33.28	0.01641
+main	without_pca_outliers	gene_body	exposure_day80	111110085	LOC111110085	68.43	10.75	0.01641
+main	without_pca_outliers	gene_body	exposure_day80	111107337	LOC111107337	69.22	-13.04	0.03083
+main	without_pca_outliers	gene_body	exposure_day80	111115770	LOC111115770	57.19	-26.42	0.02962
+main	without_pca_outliers	gene_body	exposure_day80	111115179	LOC111115179	54.19	29.15	0.03254
+main	without_pca_outliers	gene_body	exposure_day80	111114139	LOC111114139	60.09	-24.42	0.002686
+main	without_pca_outliers	gene_body	exposure_day80	111114525	LOC111114525	72.6	19.84	0.006454
+main	without_pca_outliers	gene_body	exposure_day80	111115408	LOC111115408	46.9	17.79	3.977e-07
+main	without_pca_outliers	gene_body	exposure_day80	111116745	LOC111116745	80.99	-7.51	0.02511
+main	without_pca_outliers	promoter	pco22600 uatm	111126790	LOC111126790	62.54	-36.87	4.499e-06
+main	without_pca_outliers	promoter	pco22600 uatm	111099113	LOC111099113	61.52	-19.58	0.0008864
+main	without_pca_outliers	promoter	pco22600 uatm	111136676	LOC111136676	55.83	-27.1	0.02218
+main	without_pca_outliers	promoter	pco22600 uatm	111108233	LOC111108233	70.57	-16.53	0.006386
+main	without_pca_outliers	promoter	exposure_day80	111101405	LOC111101405	65.51	23.34	0.02779
+main	without_pca_outliers	promoter	exposure_day80	111126790	LOC111126790	62.54	24.97	0.007667
+main	without_pca_outliers	promoter	exposure_day80	111130245	LOC111130245	11.44	-19.14	0.006778
+main	without_pca_outliers	promoter	exposure_day80	111128713	LOC111128713	73.6	13.8	0.01657
+main	without_pca_outliers	promoter	exposure_day80	111133807	LOC111133807	55.72	-45.02	3.836e-06
+main	without_pca_outliers	promoter	exposure_day80	111100667	LOC111100667	77.48	-12.68	0.01962
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111121058	LOC111121058	83.22		0.002143
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111104113	LOC111104113	55.63		0.0188
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111130602	LOC111130602	13.38		0.03078
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111119548	LOC111119548	60.23		2.276e-05
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111135160	LOC111135160	84.66		0.01967
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111121879	LOC111121879	41.56		0.02267
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111125131	LOC111125131	80.15		0.0003683
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111128051	LOC111128051	88.04		0.04973
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111135274	LOC111135274	51.72		0.03224
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111103402	LOC111103402	66.42		0.02251
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111103347	LOC111103347	69.19		0.03224
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111110166	LOC111110166	38.65		0.0003425
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111108484	LOC111108484	68.35		0.000729
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111113575	LOC111113575	56.57		0.0188
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111111012	LOC111111012	51.38		3.063e-05
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111112289	LOC111112289	38.99		0.0188
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111111215	LOC111111215	58.17		6.909e-06
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111114868	LOC111114868	43.76		0.02267
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111112163	LOC111112163	59.96		0.009817
+interaction	all_units	gene_body	pco22600 uatm:exposure_day80	111114650	LOC111114650	56.92		0.02267
+interaction	all_units	promoter	pco22600 uatm:exposure_day80	111130602	LOC111130602	15.17		0.02299
+interaction	all_units	promoter	pco22600 uatm:exposure_day80	111119585	LOC111119585	87.74		0.02073
+interaction	all_units	promoter	pco22600 uatm:exposure_day80	111126790	LOC111126790	63.54		0.009644
+interaction	all_units	promoter	pco22600 uatm:exposure_day80	111125149	LOC111125149	68.33		0.00437
+interaction	all_units	promoter	pco22600 uatm:exposure_day80	111133730	LOC111133730	69.6		0.00437
+interaction	all_units	promoter	pco22600 uatm:exposure_day80	111137124	LOC111137124	10.6		0.04326
+interaction	all_units	promoter	pco22600 uatm:exposure_day80	111132853	LOC111132853	35.21		0.009644
+interaction	all_units	promoter	pco22600 uatm:exposure_day80	111109109	LOC111109109	59.39		0.009644
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111121058	LOC111121058	82.92		0.01036
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111117980	LOC111117980	67.45		0.02307
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111104113	LOC111104113	54.39		0.004134
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111101350	LOC111101350	42.32		0.04733
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111110515	LOC111110515	82.99		0.01216
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111119548	LOC111119548	58.95		0.000297
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111121879	LOC111121879	41.7		0.02291
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111119272	LOC111119272	73.15		0.03816
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111124472	LOC111124472	75.84		0.02002
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111125131	LOC111125131	80.97		0.004134
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111125503	LOC111125503	24.12		0.001927
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111124808	LOC111124808	45.84		0.02002
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111133484	LOC111133484	82.39		0.02291
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111137201	LOC111137201	73.24		0.04092
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111133317	LOC111133317	53.96		0.04092
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111103347	LOC111103347	68.62		0.008236
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111110630	LOC111110630	44.15		0.0004991
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111107691	LOC111107691	24.67		0.01216
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111107659	LOC111107659	58.83		0.008836
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111110166	LOC111110166	39.92		0.0009695
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111109109	LOC111109109	62.79		0.02002
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111109424	LOC111109424	70.73		0.03816
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111108484	LOC111108484	68.49		0.0002991
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111111012	LOC111111012	50.09		0.000297
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111112289	LOC111112289	38.15		0.01791
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111111215	LOC111111215	59.3		3.081e-07
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111115770	LOC111115770	57.19		0.0101
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111112163	LOC111112163	59.31		0.01873
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111115966	LOC111115966	48.93		0.04092
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111110944	LOC111110944	11.87		0.02002
+interaction	without_pca_outliers	gene_body	pco22600 uatm:exposure_day80	111111709	LOC111111709	75.09		0.008836
+interaction	without_pca_outliers	promoter	pco22600 uatm:exposure_day80	111119585	LOC111119585	87.6		0.03066
+interaction	without_pca_outliers	promoter	pco22600 uatm:exposure_day80	111126790	LOC111126790	62.54		0.02201
+interaction	without_pca_outliers	promoter	pco22600 uatm:exposure_day80	111125149	LOC111125149	67.86		0.001806
+interaction	without_pca_outliers	promoter	pco22600 uatm:exposure_day80	111130540	LOC111130540	43.77		0.01882
+interaction	without_pca_outliers	promoter	pco22600 uatm:exposure_day80	111133730	LOC111133730	69.46		0.008472
+interaction	without_pca_outliers	promoter	pco22600 uatm:exposure_day80	111132853	LOC111132853	36.81		0.001806
+interaction	without_pca_outliers	promoter	pco22600 uatm:exposure_day80	111137244	LOC111137244	65.69		0.01024
+interaction	without_pca_outliers	promoter	pco22600 uatm:exposure_day80	111099814	LOC111099814	39.75		1.166e-06
+interaction	without_pca_outliers	promoter	pco22600 uatm:exposure_day80	111105889	LOC111105889	67.9		0.03066
+interaction	without_pca_outliers	promoter	pco22600 uatm:exposure_day80	111109109	LOC111109109	60.85		0.02201
+interaction	without_pca_outliers	promoter	pco22600 uatm:exposure_day80	111109110	LOC111109110	61.05		0.001384

@@ -1,0 +1,83 @@
+# Written by `whale differential` (src/whale/differential.py, workflows/differential/dss.R).
+study_id: VENKATARAMAN2024_PCO2_GONAD_WGBS
+generated_on: '2026-12-13'
+genome_assembly: GCF_002022765.2
+snp_mask: GCF_002022765.2.snpmask.v1
+gene_tables_from_run: disturbed_brahmagupta
+method:
+  test: DSS beta-binomial regression (DMLfit.multiFactor, Wald test per coefficient)
+  dss_version: 2.58.0
+  container: quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0
+  site: 'one gene: its summed methylated and total calls in the region'
+  filter:
+    min_cpgs: 5
+    min_calls: 10
+    every_unit: true
+  fdr: Benjamini-Hochberg within each job, region and coefficient; significant at
+    < 0.05
+  units: libraries of one BioSample summed into one unit
+  sensitivity: repeated without units more than 3 SD from the mean on gene-body PC1
+    or PC2
+quality_flags:
+- no_spike_in
+units: 26
+skipped: []
+jobs:
+- job_id: main
+  model: main
+  formula: ~ exposure + sex
+  stratum: null
+  units: 26
+  all_units:
+    units: 26
+    regions:
+      gene_body:
+        genes_tested: 35329
+        tests:
+          exposureexposed:
+            fdr_lt_0.05: 23
+            lambda: 0.955
+            up: 6
+            down: 17
+            and_abs_diff_ge_10: 11
+          sexmale:
+            fdr_lt_0.05: 9351
+            lambda: 2.937
+            up: 7933
+            down: 1418
+            and_abs_diff_ge_10: 5013
+      promoter:
+        genes_tested: 28797
+        tests:
+          exposureexposed:
+            fdr_lt_0.05: 4
+            lambda: 0.927
+            up: 3
+            down: 1
+            and_abs_diff_ge_10: 2
+          sexmale:
+            fdr_lt_0.05: 1358
+            lambda: 1.275
+            up: 1134
+            down: 224
+            and_abs_diff_ge_10: 692
+- job_id: interaction
+  model: interaction
+  formula: ~ exposure * sex
+  stratum: null
+  units: 26
+  all_units:
+    units: 26
+    regions:
+      gene_body:
+        genes_tested: 35329
+        tests:
+          exposureexposed:sexmale:
+            fdr_lt_0.05: 47
+            lambda: 0.968
+      promoter:
+        genes_tested: 28797
+        tests:
+          exposureexposed:sexmale:
+            fdr_lt_0.05: 7
+            lambda: 0.936

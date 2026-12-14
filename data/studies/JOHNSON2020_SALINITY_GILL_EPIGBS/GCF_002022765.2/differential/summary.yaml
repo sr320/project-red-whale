@@ -1,0 +1,127 @@
+# Written by `whale differential` (src/whale/differential.py, workflows/differential/dss.R).
+study_id: JOHNSON2020_SALINITY_GILL_EPIGBS
+generated_on: '2026-12-13'
+genome_assembly: GCF_002022765.2
+snp_mask: GCF_002022765.2.snpmask.v1
+gene_tables_from_run: admiring_coulomb
+method:
+  test: DSS beta-binomial regression (DMLfit.multiFactor, Wald test per coefficient)
+  dss_version: 2.58.0
+  container: quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0
+  site: 'one gene: its summed methylated and total calls in the region'
+  filter:
+    min_cpgs: 5
+    min_calls: 10
+    every_unit: true
+  fdr: Benjamini-Hochberg within each job, region and coefficient; significant at
+    < 0.05
+  units: libraries of one BioSample summed into one unit
+  sensitivity: repeated without units more than 3 SD from the mean on gene-body PC1
+    or PC2
+quality_flags:
+- rrbs_subset
+- no_spike_in
+- shared_biosample
+- sex_unknown
+- confounded_design
+units: 46
+skipped: []
+jobs:
+- job_id: main
+  model: main
+  formula: ~ site
+  stratum: null
+  units: 46
+  all_units:
+    units: 46
+    regions:
+      gene_body:
+        genes_tested: 327
+        tests:
+          siteLF:
+            fdr_lt_0.05: 0
+            lambda: 1.112
+            up: 0
+            down: 0
+            and_abs_diff_ge_10: 0
+          siteSL:
+            fdr_lt_0.05: 3
+            lambda: 1.359
+            up: 3
+            down: 0
+            and_abs_diff_ge_10: 2
+          siteVB:
+            fdr_lt_0.05: 1
+            lambda: 1.368
+            up: 1
+            down: 0
+            and_abs_diff_ge_10: 1
+      promoter:
+        genes_tested: 10
+        tests:
+          siteLF:
+            fdr_lt_0.05: 0
+            lambda: 0.099
+            up: 0
+            down: 0
+            and_abs_diff_ge_10: 0
+          siteSL:
+            fdr_lt_0.05: 0
+            lambda: 0.133
+            up: 0
+            down: 0
+            and_abs_diff_ge_10: 0
+          siteVB:
+            fdr_lt_0.05: 0
+            lambda: 0.847
+            up: 0
+            down: 0
+            and_abs_diff_ge_10: 0
+  without_pca_outliers:
+    units: 44
+    regions:
+      gene_body:
+        genes_tested: 383
+        tests:
+          siteLF:
+            fdr_lt_0.05: 0
+            lambda: 1.062
+            up: 0
+            down: 0
+            and_abs_diff_ge_10: 0
+          siteSL:
+            fdr_lt_0.05: 2
+            lambda: 1.299
+            up: 2
+            down: 0
+            and_abs_diff_ge_10: 1
+          siteVB:
+            fdr_lt_0.05: 1
+            lambda: 1.547
+            up: 1
+            down: 0
+            and_abs_diff_ge_10: 1
+      promoter:
+        genes_tested: 11
+        tests:
+          siteLF:
+            fdr_lt_0.05: 0
+            lambda: 0.124
+            up: 0
+            down: 0
+            and_abs_diff_ge_10: 0
+          siteSL:
+            fdr_lt_0.05: 0
+            lambda: 0.243
+            up: 0
+            down: 0
+            and_abs_diff_ge_10: 0
+          siteVB:
+            fdr_lt_0.05: 0
+            lambda: 1.144
+            up: 0
+            down: 0
+            and_abs_diff_ge_10: 0
+    outliers:
+    - SRR7767127
+    - SRR7767169

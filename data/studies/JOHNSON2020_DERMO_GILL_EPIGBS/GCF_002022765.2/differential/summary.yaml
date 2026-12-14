@@ -1,0 +1,123 @@
+# Written by `whale differential` (src/whale/differential.py, workflows/differential/dss.R).
+study_id: JOHNSON2020_DERMO_GILL_EPIGBS
+generated_on: '2026-12-13'
+genome_assembly: GCF_002022765.2
+snp_mask: GCF_002022765.2.snpmask.v1
+gene_tables_from_run: fabulous_sax
+method:
+  test: DSS beta-binomial regression (DMLfit.multiFactor, Wald test per coefficient)
+  dss_version: 2.58.0
+  container: quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0
+  site: 'one gene: its summed methylated and total calls in the region'
+  filter:
+    min_cpgs: 5
+    min_calls: 10
+    every_unit: true
+  fdr: Benjamini-Hochberg within each job, region and coefficient; significant at
+    < 0.05
+  units: libraries of one BioSample summed into one unit
+  sensitivity: repeated without units more than 3 SD from the mean on gene-body PC1
+    or PC2
+quality_flags:
+- rrbs_subset
+- no_spike_in
+units: 28
+skipped: []
+jobs:
+- job_id: main
+  model: main
+  formula: ~ infection
+  stratum: null
+  units: 28
+  all_units:
+    units: 28
+    regions:
+      gene_body:
+        genes_tested: 5088
+        tests:
+          infectionB:
+            fdr_lt_0.05: 20
+            lambda: 1.323
+            up: 10
+            down: 10
+            and_abs_diff_ge_10: 10
+          infectionC:
+            fdr_lt_0.05: 4
+            lambda: 1.419
+            up: 3
+            down: 1
+            and_abs_diff_ge_10: 4
+          infectionD:
+            fdr_lt_0.05: 11
+            lambda: 1.473
+            up: 2
+            down: 9
+            and_abs_diff_ge_10: 7
+      promoter:
+        genes_tested: 403
+        tests:
+          infectionB:
+            fdr_lt_0.05: 1
+            lambda: 0.783
+            up: 1
+            down: 0
+            and_abs_diff_ge_10: 0
+          infectionC:
+            fdr_lt_0.05: 0
+            lambda: 0.919
+            up: 0
+            down: 0
+            and_abs_diff_ge_10: 0
+          infectionD:
+            fdr_lt_0.05: 1
+            lambda: 0.97
+            up: 1
+            down: 0
+            and_abs_diff_ge_10: 1
+  without_pca_outliers:
+    units: 27
+    regions:
+      gene_body:
+        genes_tested: 5238
+        tests:
+          infectionB:
+            fdr_lt_0.05: 20
+            lambda: 1.209
+            up: 12
+            down: 8
+            and_abs_diff_ge_10: 12
+          infectionC:
+            fdr_lt_0.05: 13
+            lambda: 1.291
+            up: 8
+            down: 5
+            and_abs_diff_ge_10: 9
+          infectionD:
+            fdr_lt_0.05: 16
+            lambda: 1.365
+            up: 4
+            down: 12
+            and_abs_diff_ge_10: 11
+      promoter:
+        genes_tested: 426
+        tests:
+          infectionB:
+            fdr_lt_0.05: 1
+            lambda: 0.802
+            up: 1
+            down: 0
+            and_abs_diff_ge_10: 0
+          infectionC:
+            fdr_lt_0.05: 0
+            lambda: 0.884
+            up: 0
+            down: 0
+            and_abs_diff_ge_10: 0
+          infectionD:
+            fdr_lt_0.05: 1
+            lambda: 1.003
+            up: 1
+            down: 0
+            and_abs_diff_ge_10: 1
+    outliers:
+    - SAMN13955532

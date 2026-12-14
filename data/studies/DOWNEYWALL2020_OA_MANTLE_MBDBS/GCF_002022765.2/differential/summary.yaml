@@ -1,0 +1,136 @@
+# Written by `whale differential` (src/whale/differential.py, workflows/differential/dss.R).
+study_id: DOWNEYWALL2020_OA_MANTLE_MBDBS
+generated_on: '2026-12-13'
+genome_assembly: GCF_002022765.2
+snp_mask: GCF_002022765.2.snpmask.v1
+gene_tables_from_run: happy_bartik
+method:
+  test: DSS beta-binomial regression (DMLfit.multiFactor, Wald test per coefficient)
+  dss_version: 2.58.0
+  container: quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0
+  site: 'one gene: its summed methylated and total calls in the region'
+  filter:
+    min_cpgs: 5
+    min_calls: 10
+    every_unit: true
+  fdr: Benjamini-Hochberg within each job, region and coefficient; significant at
+    < 0.05
+  units: libraries of one BioSample summed into one unit
+  sensitivity: repeated without units more than 3 SD from the mean on gene-body PC1
+    or PC2
+quality_flags:
+- mbd_enriched
+- no_spike_in
+units: 23
+skipped: []
+jobs:
+- job_id: main
+  model: main
+  formula: ~ pco2 + exposure_day
+  stratum: null
+  units: 23
+  all_units:
+    units: 23
+    regions:
+      gene_body:
+        genes_tested: 23750
+        tests:
+          pco22600 uatm:
+            fdr_lt_0.05: 97
+            lambda: 1.908
+            up: 7
+            down: 90
+            and_abs_diff_ge_10: 47
+          exposure_day80:
+            fdr_lt_0.05: 50
+            lambda: 1.087
+            up: 42
+            down: 8
+            and_abs_diff_ge_10: 37
+      promoter:
+        genes_tested: 3239
+        tests:
+          pco22600 uatm:
+            fdr_lt_0.05: 8
+            lambda: 1.344
+            up: 0
+            down: 8
+            and_abs_diff_ge_10: 7
+          exposure_day80:
+            fdr_lt_0.05: 5
+            lambda: 1.037
+            up: 4
+            down: 1
+            and_abs_diff_ge_10: 5
+  without_pca_outliers:
+    units: 22
+    regions:
+      gene_body:
+        genes_tested: 25595
+        tests:
+          pco22600 uatm:
+            fdr_lt_0.05: 50
+            lambda: 1.369
+            up: 9
+            down: 41
+            and_abs_diff_ge_10: 29
+          exposure_day80:
+            fdr_lt_0.05: 39
+            lambda: 0.965
+            up: 25
+            down: 14
+            and_abs_diff_ge_10: 31
+      promoter:
+        genes_tested: 4056
+        tests:
+          pco22600 uatm:
+            fdr_lt_0.05: 4
+            lambda: 1.114
+            up: 0
+            down: 4
+            and_abs_diff_ge_10: 4
+          exposure_day80:
+            fdr_lt_0.05: 6
+            lambda: 0.98
+            up: 3
+            down: 3
+            and_abs_diff_ge_10: 6
+    outliers:
+    - SAMN13500007
+- job_id: interaction
+  model: interaction
+  formula: ~ pco2 * exposure_day
+  stratum: null
+  units: 23
+  all_units:
+    units: 23
+    regions:
+      gene_body:
+        genes_tested: 23750
+        tests:
+          pco22600 uatm:exposure_day80:
+            fdr_lt_0.05: 20
+            lambda: 0.806
+      promoter:
+        genes_tested: 3239
+        tests:
+          pco22600 uatm:exposure_day80:
+            fdr_lt_0.05: 8
+            lambda: 0.974
+  without_pca_outliers:
+    units: 22
+    regions:
+      gene_body:
+        genes_tested: 25595
+        tests:
+          pco22600 uatm:exposure_day80:
+            fdr_lt_0.05: 31
+            lambda: 0.834
+      promoter:
+        genes_tested: 4056
+        tests:
+          pco22600 uatm:exposure_day80:
+            fdr_lt_0.05: 11
+            lambda: 0.956
+    outliers:
+    - SAMN13500007
