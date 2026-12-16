@@ -1,0 +1,55 @@
+{
+  "study_id": "DOWNEYWALL2020_OA_MANTLE_MBDBS",
+  "bioproject": "PRJNA594029",
+  "date_generated": "2026-12-13",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA594029&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "pCO2",
+    "Exposure_Day"
+  ],
+  "library_strategies_kept": [
+    "RNA-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 23,
+    "RNA-Seq": 24
+  },
+  "n_runs": 24,
+  "n_libraries": 24,
+  "n_biosamples": 24,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 3000"
+  ],
+  "group_sizes_runs": {
+    "2600_uatm_80": 6,
+    "2600_uatm_9": 6,
+    "500_uatm_80": 6,
+    "500_uatm_9": 6
+  },
+  "group_sizes_libraries": {
+    "2600_uatm_80": 6,
+    "2600_uatm_9": 6,
+    "500_uatm_80": 6,
+    "500_uatm_9": 6
+  },
+  "min_group_libraries": 6,
+  "total_fastq_bytes": 147701864216,
+  "fastq_sources": {
+    "fastq_ftp": 24,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/DOWNEYWALL2020_OA_MANTLE_MBDBS/rnaseq/samplesheet.tsv": "b42571e8b1d9854d1725fbc1c26c4f834c0287d0cc339dc0b012b720a0fceadd",
+    "data/studies/DOWNEYWALL2020_OA_MANTLE_MBDBS/rnaseq/fastq_manifest.tsv": "aa4c454f6312e4124a1ee70651b3d97fc56e2e2d514672f8f79d46898e9f7354"
+  },
+  "runs_not_kept": {
+    "Bisulfite-Seq": 23
+  }
+}

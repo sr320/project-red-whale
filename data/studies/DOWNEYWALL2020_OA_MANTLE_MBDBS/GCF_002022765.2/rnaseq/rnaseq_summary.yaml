@@ -1,0 +1,66 @@
+# Written by `whale record-rnaseq` from this study's RNA-seq run (workflows/rnaseq).
+study_id: DOWNEYWALL2020_OA_MANTLE_MBDBS
+generated_on: '2026-12-15'
+nextflow_run: pensive_boltzmann
+commit: e00325c12262cafba3193087bc69caaa4994c1bf
+genome_assembly: GCF_002022765.2
+quantifier:
+  salmon: 1.10.3
+  decoys: true
+  kmer: 31
+libraries: 24
+passed: 24
+failed: []
+layouts:
+- PE
+strandedness:
+  reverse: 24
+mixed_strandedness: false
+qc:
+  reads_in:
+    n: 24
+    median: 39303276.5
+    mean: 39748906.62
+    min: 36149105.0
+    max: 45046863.0
+    sd: 2668224.02
+  mapping_pct:
+    n: 24
+    median: 71.11
+    mean: 70.54
+    min: 64.48
+    max: 72.99
+    sd: 2.09
+  decoy_pct:
+    n: 24
+    median: 5.17
+    mean: 5.18
+    min: 4.66
+    max: 5.51
+    sd: 0.19
+  fragments_mapped:
+    n: 24
+    median: 27567774.5
+    mean: 27713650.38
+    min: 24178010.0
+    max: 32111848.0
+    sd: 2128909.05
+  genes_tpm_ge1:
+    n: 24
+    median: 23340.0
+    mean: 23305.38
+    min: 22376.0
+    max: 24047.0
+    sd: 397.67
+genes:
+  universe: 38166
+  tpm_ge1_in_every_passing_library: 15799
+  matrices:
+  - gene_tpm.tsv.gz
+  - gene_counts.tsv.gz
+  - gene_length.tsv.gz
+files:
+  files: 268
+  bytes: 142459599
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-red-whale/rnaseq/DOWNEYWALL2020_OA_MANTLE_MBDBS/GCF_002022765.2/
