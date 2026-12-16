@@ -1,0 +1,4 @@
+contrast_id	set	group	reference_group	label	reference_label	methylation_coef	formula
+infectionB		g1	g0	infection B	infection A	infectionB	~ group
+infectionC		g2	g0	infection C	infection A	infectionC	~ group
+infectionD		g3	g0	infection D	infection A	infectionD	~ group

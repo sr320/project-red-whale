@@ -1,6 +1,6 @@
 {
  "study_id": "VENKATARAMAN2024_PCO2_GONAD_WGBS",
- "generated_on": "2026-12-13",
+ "generated_on": "2026-12-16",
  "sources": [
   {
    "id": "V2024",
@@ -25,7 +25,7 @@
   "nextflow_run": "disturbed_brahmagupta",
   "genome_assembly": "GCF_002022765.2",
   "snp_mask": "GCF_002022765.2.snpmask.v1",
-  "differential": "2026-12-13",
+  "differential": "2026-12-16",
   "samples": 26
  },
  "counts": {
@@ -168,10 +168,9 @@
    "statement": "In female gonads, 128 putative DMLs separated elevated-pCO2 and control oysters, 89 after removing C->T SNPs (50% difference, q < 0.01).",
    "kind": "dm_count",
    "verdict": "partly",
-   "re_derived": "job main, exposureexposed: gene_body: 23 genes at FDR < 0.05 (lambda 0.955); promoter: 4 genes at FDR < 0.05 (lambda 0.927); paper 89 DMLs",
-   "rule": "units differ (the paper counts DMLs, we count genes), so only presence is compared: both some partly, both none replicated, otherwise not replicated; approximate: our job pools over sex (paper: female only), so at most partly",
-   "value": 27,
-   "approximate": true
+   "re_derived": "job exposure.female, exposureexposed: gene_body: 47 genes at FDR < 0.05 (lambda 0.966); promoter: 5 genes at FDR < 0.05 (lambda 0.926); paper 89 DMLs",
+   "rule": "units differ (the paper counts DMLs, we count genes), so only presence is compared: both some partly, both none replicated, otherwise not replicated",
+   "value": 52
   },
   {
    "id": "C13",
@@ -180,10 +179,9 @@
    "statement": "In male sperm, 4175 putative DMLs, 2916 after removing C->T SNPs; sperm had \"a more dramatic methylation response\" than female gonad (2916 vs 89 DMLs) despite similar 10x CpG coverage.",
    "kind": "dm_count",
    "verdict": "partly",
-   "re_derived": "job main, exposureexposed: gene_body: 23 genes at FDR < 0.05 (lambda 0.955); promoter: 4 genes at FDR < 0.05 (lambda 0.927); paper 2916 DMLs",
-   "rule": "units differ (the paper counts DMLs, we count genes), so only presence is compared: both some partly, both none replicated, otherwise not replicated; approximate: our job pools over sex (paper: male only), so at most partly",
-   "value": 27,
-   "approximate": true
+   "re_derived": "job exposure.male, exposureexposed: gene_body: 181 genes at FDR < 0.05 (lambda 0.926); promoter: 94 genes at FDR < 0.05 (lambda 0.927); paper 2916 DMLs",
+   "rule": "units differ (the paper counts DMLs, we count genes), so only presence is compared: both some partly, both none replicated, otherwise not replicated",
+   "value": 275
   },
   {
    "id": "C14",

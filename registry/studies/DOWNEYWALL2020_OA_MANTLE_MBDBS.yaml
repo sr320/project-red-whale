@@ -35,6 +35,16 @@ paired_rnaseq:
   bioproject: PRJNA594029
   notes: 24 RNA-seq runs in the same BioProject; 23 BioSamples are shared with the 23 MBD-BS libraries.
     The paper says RNA came from the same mantle tissue.
+  match:
+  - label: 500 uatm
+    methylation: {pco2: 500 uatm}
+    rnaseq: {pco2: 500 uatm}
+  - label: 2600 uatm
+    methylation: {pco2: 2600 uatm}
+    rnaseq: {pco2: 2600 uatm}
+  match_note: Grouped by pCO2 over both sampling days, 12 RNA-seq libraries a group. Day enters the DESeq2
+    model as a covariate, as it does in the DSS model, so both sides test the same main effect of pCO2.
+  replicates_within: [exposure_day]
 factors:
 - factor_id: pco2
   factor_original: 'pCO2 treatment, BioSample attribute pCO2: deposited as "500 uatm" and "2600 uatm". The paper

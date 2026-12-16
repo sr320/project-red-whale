@@ -1,6 +1,6 @@
 # Written by `whale differential` (src/whale/differential.py, workflows/differential/dss.R).
 study_id: VENKATARAMAN2024_PCO2_GONAD_WGBS
-generated_on: '2026-12-13'
+generated_on: '2026-12-16'
 genome_assembly: GCF_002022765.2
 snp_mask: GCF_002022765.2.snpmask.v1
 gene_tables_from_run: disturbed_brahmagupta
@@ -81,3 +81,55 @@ jobs:
           exposureexposed:sexmale:
             fdr_lt_0.05: 7
             lambda: 0.936
+- job_id: exposure.female
+  model: exposure
+  formula: ~ exposure
+  stratum: sex=female
+  units: 16
+  all_units:
+    units: 16
+    regions:
+      gene_body:
+        genes_tested: 35887
+        tests:
+          exposureexposed:
+            fdr_lt_0.05: 47
+            lambda: 0.966
+            up: 24
+            down: 23
+            and_abs_diff_ge_10: 18
+      promoter:
+        genes_tested: 30050
+        tests:
+          exposureexposed:
+            fdr_lt_0.05: 5
+            lambda: 0.926
+            up: 2
+            down: 3
+            and_abs_diff_ge_10: 2
+- job_id: exposure.male
+  model: exposure
+  formula: ~ exposure
+  stratum: sex=male
+  units: 10
+  all_units:
+    units: 10
+    regions:
+      gene_body:
+        genes_tested: 36307
+        tests:
+          exposureexposed:
+            fdr_lt_0.05: 181
+            lambda: 0.926
+            up: 88
+            down: 93
+            and_abs_diff_ge_10: 93
+      promoter:
+        genes_tested: 31111
+        tests:
+          exposureexposed:
+            fdr_lt_0.05: 94
+            lambda: 0.927
+            up: 32
+            down: 62
+            and_abs_diff_ge_10: 51

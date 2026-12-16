@@ -1,0 +1,2 @@
+contrast_id	set	group	reference_group	label	reference_label	methylation_coef	formula
+exposureexposed		g1	g0	exposed females	control females	exposureexposed	~ group

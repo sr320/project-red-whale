@@ -100,6 +100,19 @@ relabelled to this species' name and taxid so the taxon guard passes: they
 are parser fixtures, not a record of a real *C. virginica* deposit. Test
 study IDs such as `WANG2020_TIDAL_HEAT_WGBS` are kept as arbitrary names.
 
+**Copied later (2026-12-16), from commit `bc6fe20b8bf33b339b1c6076171627c82bc91bf8`:**
+methylation against expression. `src/whale/regulation.py`,
+`src/whale/rnaseq_differential.py`, `workflows/differential/deseq2.R`,
+`site/atlas/regulation.html` and `tests/test_regulation.py`, all adapted, plus the
+promoter composition and tx2gene parts of `src/whale/reference.py`. Changes:
+
+- every command and path takes one assembly;
+- no isoform measure for 3' tag libraries;
+- overlap of changed genes is tested only when at least one shared gene is
+  expected by chance, and MBD-BS is never pooled;
+- partial correlations under 0.1 are called negligible;
+- plasticity must beat shuffled group labels.
+
 ## Files
 
 | File | State against the source commit |

@@ -35,6 +35,21 @@ paired_rnaseq:
   bioproject: PRJNA604121
   notes: '40 Tag-seq (3'' RNA-seq, single-end) runs in the same BioProject; all 40 BioSamples are shared
     with the 40 methylation libraries. 3'' tag libraries: quantify with tag_seq = true.'
+  match:
+  - label: infection A
+    methylation: {infection: A}
+    rnaseq: {infection: A}
+  - label: infection B
+    methylation: {infection: B}
+    rnaseq: {infection: B}
+  - label: infection C
+    methylation: {infection: C}
+    rnaseq: {infection: C}
+  - label: infection D
+    methylation: {infection: D}
+    rnaseq: {infection: D}
+  match_note: Grouped by the deposited infection class; B, C and D are each tested against A, the lightest.
+    Infection was natural, so these are associations with intensity, not effects of a treatment.
 factors:
 - factor_id: infection
   factor_original: 'Perkinsus marinus (dermo) infection intensity, BioSample attribute infection: deposited as classes A-D. They follow the deposited hypnospores_g_1_oyster_wet_tissue by decade: A 22-704 (16 oysters), B 1,209-9,474 (8), C 13,918-89,174 (8), D 123,168-3,049,972 (8) hypnospores per g wet tissue. Natural infection at a common-garden field site, not a challenge; the hypnospore counts are in the sample sheet.'

@@ -38,6 +38,15 @@ paired_rnaseq:
     or sperm sample. The deposit gives the RNA-seq libraries their own BioSamples (none shared with WGBS);
     library names pair them (WGBS 53F, RNA-seq S53F). Pair by library name when the sample sheets are
     built.
+  match:
+  - label: control females
+    methylation: {exposure: control, sex: female}
+    rnaseq: {exposure: control, sex: female}
+  - label: exposed females
+    methylation: {exposure: exposed, sex: female}
+    rnaseq: {exposure: exposed, sex: female}
+  match_note: Females only, 8 control and 8 exposed on each side. The male RNA-seq is mostly genomic DNA (see
+    limitations), so the males have no usable expression and are left out of both sides.
 factors:
 - factor_id: exposure
   factor_original: 'pCO2 treatment, BioSample attribute exposure: deposited as "control" and "exposed" (elevated
@@ -51,6 +60,18 @@ factors:
   factor_standardized: sex
   levels: [female, male]
   reference_level: female
+differential:
+  models:
+  - id: main
+    formula: ~ exposure + sex
+    test: [exposure, sex]
+  - id: interaction
+    formula: ~ exposure * sex
+    test: ['exposure:sex']
+  - id: exposure
+    formula: ~ exposure
+    within: [sex]
+    test: [exposure]
 goals:
 - 1
 - 2

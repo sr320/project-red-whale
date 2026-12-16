@@ -5,3 +5,7 @@ main	all_units	26		promoter	28797	exposureexposed	4	3	1	2	0.927
 main	all_units	26		promoter	28797	sexmale	1358	1134	224	692	1.275	
 interaction	all_units	26		gene_body	35329	exposureexposed:sexmale	47				0.968	
 interaction	all_units	26		promoter	28797	exposureexposed:sexmale	7				0.936	
+exposure.female	all_units	16		gene_body	35887	exposureexposed	47	24	23	18	0.966	
+exposure.female	all_units	16		promoter	30050	exposureexposed	5	2	3	2	0.926	
+exposure.male	all_units	10		gene_body	36307	exposureexposed	181	88	93	93	0.926	
+exposure.male	all_units	10		promoter	31111	exposureexposed	94	32	62	51	0.927	
