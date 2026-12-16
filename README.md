@@ -14,8 +14,8 @@ apart:
 | `GCF_002022765.2` (C_virginica-3.0) | **Lead.** What the published papers used. The dashboard, the atlas and paper replication are on it. |
 | `GCF_053477285.1` (ASM5347728v1, 2025) | **Second-assembly check.** Every analysis is repeated on it to ask whether a result holds on a different genome. |
 
-No table, matrix, mask or page holds rows from two assemblies, and lift-over
-is never used. [PLAN.md](PLAN.md) has the reasoning, the data that exists and
+Results from the two assemblies are never combined, and lift-over is never
+used; only the files in `assembly_check/` set them side by side. [PLAN.md](PLAN.md) has the reasoning, the data that exists and
 the phases.
 
 ## Where things are
@@ -28,9 +28,12 @@ the phases.
 | `registry/` | Study registrations and controlled vocabularies |
 | `data/studies/<STUDY_ID>/` | Shared by both assemblies: sample sheet, FASTQ manifest, curation, `status.yaml` |
 | `data/studies/<STUDY_ID>/<ACCESSION>/` | One assembly's results: QC, summary, gene tables, RNA-seq, differential, replication |
+| `data/studies/<STUDY_ID>/assembly_check/` | The two assemblies' results compared, per library and per gene |
+| `site/` | The dashboard and the atlas pages |
 | `src/whale/` | The `whale` command line |
 | `workflows/`, `modules/` | Nextflow: methylation, RNA-seq, enrichment, SNP mask, differential |
 | [docs/adding_a_study.md](docs/adding_a_study.md), [docs/compute_profiles.md](docs/compute_profiles.md) | How to add a study; how each machine is set up |
+| [docs/regulation.md](docs/regulation.md), [docs/cross_study.md](docs/cross_study.md), [docs/assembly_check.md](docs/assembly_check.md) | Methods and results: methylation against expression, cross-study views, second-assembly check |
 | [VENDORED_FROM_WHITE_WHALE.md](VENDORED_FROM_WHITE_WHALE.md) | What was copied from White Whale, from which commit, and what was changed |
 
 ## Setting up
@@ -56,8 +59,9 @@ the SNP mask and enrichment workflows take one assembly per run.
 
 ## Status
 
-As of 2026-12-16, phases 0 to 4 are done, phase 5 has one study left, and
-phases 6 and 8 have begun ([PLAN.md §7](PLAN.md)):
+As of 2026-12-16, every phase is done except phase 5, which has one study
+left ([PLAN.md §7](PLAN.md)). The results are on the
+[site](https://sr320.github.io/project-red-whale/):
 
 - **Phase 1, registry.** Eight studies are registered in `registry/studies/`;
   `whale backlog` lists them and how far each has got.
@@ -118,6 +122,19 @@ phases 6 and 8 have begun ([PLAN.md §7](PLAN.md)):
   methylated genes are more expressed and vary less between animals in all
   three studies. Too few genes change under treatment to say whether the two
   change together ([docs/regulation.md](docs/regulation.md)).
+- **Phase 7, cross-study views.** Three pages on the lead assembly
+  ([docs/cross_study.md](docs/cross_study.md)):
+  - [Landscape](https://sr320.github.io/project-red-whale/atlas/landscape.html):
+    in the one whole-genome study, about 62% of gene bodies are under 10%
+    methylated, and 20% (female gonad) to 24% (sperm) are at 50% or more.
+  - [Methods compared](https://sr320.github.io/project-red-whale/atlas/chemistry.html):
+    MBD-BS separates methylated from unmethylated genes much as WGBS does
+    (ρ 0.90–0.94), but its percentages run far too high to use as levels.
+    epiGBS levels are closer, over far fewer genes (ρ 0.81–0.84).
+  - [Paper replication](https://sr320.github.io/project-red-whale/atlas/replication.html):
+    of 115 claims, 47 could be tested. 12 replicated, 20 partly, 14 did not
+    and 1 was inconclusive. For 21 of the 47, "partly" was the best verdict
+    our gene-level tests could give.
 - **Phase 8, second-assembly check, part 1.** `whale assembly-check`
   compares methylation level per library and per gene between the two
   assemblies for all six summarized studies ([docs/assembly_check.md](docs/assembly_check.md)).
@@ -127,18 +144,16 @@ phases 6 and 8 have begun ([PLAN.md §7](PLAN.md)):
   mostly keep their direction but often lose significance. The salinity study
   has too few comparable genes to judge.
 
-- **Phase 7, cross-study views.** Pages on the lead assembly, built by
-  `whale build-atlas` and `whale build-cross-study`: the methylation landscape
-  of the whole-genome study, the sequencing methods compared gene by gene, and
-  every paper's claims with their verdicts
-  ([docs/cross_study.md](docs/cross_study.md)).
-
 Still to do:
 
 - **Phase 5:** `URI2022_NUTRIENT_GUT_MBDBS` (PRJNA899931). Its runs are filed
   under "oyster metagenome", the deposit does not label the treatment
   groups, and its libraries have about 1 M read pairs each; waiting on the
   submitters for the design and whether deeper data exist.
+
+Open question: `JOHNSON2020_DERMO_GILL_EPIGBS` maps 19 points lower on the
+2025 assembly than on the lead, and the cause is not established
+([docs/assembly_check.md](docs/assembly_check.md)).
 
 The data host directory in `data/data_host.yaml` is on gannet. Methylomes
 are uploaded there from klone, and one was downloaded back and checked
