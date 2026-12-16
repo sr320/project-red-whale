@@ -56,8 +56,8 @@ the SNP mask and enrichment workflows take one assembly per run.
 
 ## Status
 
-As of 2026-12-13, phases 0 to 4 are done, phase 5 has one study left, and
-phase 8 has begun ([PLAN.md §7](PLAN.md)):
+As of 2026-12-15, phases 0 to 4 are done, phase 5 has one study left, and
+phases 6 and 8 have begun ([PLAN.md §7](PLAN.md)):
 
 - **Phase 1, registry.** Eight studies are registered in `registry/studies/`;
   `whale backlog` lists them and how far each has got.
@@ -86,6 +86,34 @@ phase 8 has begun ([PLAN.md §7](PLAN.md)):
   `MCDONOUGH2026_HYPOXIA_METHYLRAD` (PRJNA1327452) is `excluded`: MethylRAD
   gives tag counts, not methylation proportions, no workflow handles it, and
   it has about 0.68 M usable reads per sample.
+- **Phase 5, paper replication.** The five summarized studies with a paper
+  each have differential methylation (DSS) and a replication report on the
+  lead assembly (`data/studies/<STUDY_ID>/GCF_002022765.2/replication.md`).
+  `ROBERTS2018_CRUDE_OIL_GILL_MBDBS` has no paper. Number of the paper's
+  claims by verdict:
+
+  | Study | Replicated | Partly | Not replicated | Inconclusive | Not testable |
+  |---|---|---|---|---|---|
+  | `VENKATARAMAN2020_OA_GONAD_MBDBS` | 3 | 2 | 3 | 1 | 18 |
+  | `VENKATARAMAN2024_PCO2_GONAD_WGBS` | 3 | 2 | 0 | 0 | 14 |
+  | `DOWNEYWALL2020_OA_MANTLE_MBDBS` | 3 | 12 | 5 | 0 | 13 |
+  | `JOHNSON2020_DERMO_GILL_EPIGBS` | 0 | 2 | 2 | 0 | 9 |
+  | `JOHNSON2020_SALINITY_GILL_EPIGBS` | 3 | 2 | 4 | 0 | 14 |
+
+- **Phase 6, RNA-seq quantification.** The three studies with paired RNA-seq
+  are quantified with salmon on both assemblies. Libraries passing the
+  RNA-seq QC gate, lead / check assembly:
+
+  | Study | Library type | Pass |
+  |---|---|---|
+  | `DOWNEYWALL2020_OA_MANTLE_MBDBS` | paired-end | 24 / 24 of 24 |
+  | `JOHNSON2020_DERMO_GILL_EPIGBS` | 3' Tag-seq | 39 / 40 of 40 |
+  | `VENKATARAMAN2024_PCO2_GONAD_WGBS` | paired-end | 16 / 18 of 26 |
+
+  The Dermo study uses a lower gate, set in its config for Tag-seq. In
+  `VENKATARAMAN2024_PCO2_GONAD_WGBS` all 16 female libraries pass; the 10
+  male libraries are left out of expression analysis because their reads are
+  largely genomic DNA (see the limitations in its registry file).
 - **Phase 8, second-assembly check, part 1.** `whale assembly-check`
   compares methylation level per library and per gene between the two
   assemblies for all six summarized studies ([docs/assembly_check.md](docs/assembly_check.md)).
@@ -96,9 +124,11 @@ Still to do:
   under "oyster metagenome", the deposit does not label the treatment
   groups, and its libraries have about 1 M read pairs each; waiting on the
   submitters for the design and whether deeper data exist.
-- **Phase 5:** paper replication reports for the studies with a paper.
-- **Phase 6, expression,** and **phase 7, cross-study views:** not started.
-- **Phase 8:** differential results and RNA-seq on both assemblies.
+- **Phase 6:** the analyses relating methylation to expression, per study and
+  then pooled.
+- **Phase 7, cross-study views:** not started.
+- **Phase 8:** differential methylation on the check assembly, then comparing
+  differential and expression results between the two assemblies.
 
 The data host directory in `data/data_host.yaml` is on gannet. Methylomes
 are uploaded there from klone, and one was downloaded back and checked
