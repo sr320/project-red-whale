@@ -1,0 +1,216 @@
+# Written by `whale regulation-check` (src/whale/regulation_check.py); do not edit.
+study_id: JOHNSON2020_DERMO_GILL_EPIGBS
+generated_on: '2026-12-16'
+lead_assembly: GCF_002022765.2
+check_assembly: GCF_053477285.1
+rules:
+  fdr: 0.05
+  pairs: one_to_one in the gene map only; never by GeneID
+  relationship_holds: same verdict on both assemblies
+relationships:
+- relationship: expression level
+  lead:
+    genes: 14704
+    rho: 0.384
+    verdict: positive
+  check:
+    genes: 13382
+    rho: 0.42
+    verdict: positive
+  shared_genes:
+    genes: 7528
+    lead: 0.43
+    check: 0.461
+  outcome: holds
+- relationship: expression noise
+  lead:
+    genes: 10427
+    partial_rho: -0.254
+    verdict: supported
+  check:
+    genes: 9551
+    partial_rho: -0.273
+    verdict: supported
+  shared_genes:
+    genes: 5555
+    lead: -0.266
+    check: -0.292
+  outcome: holds
+- relationship: plasticity, infectionB
+  lead:
+    genes: 4027
+    partial_rho: -0.146
+    shuffle_p: 0.3632
+    verdict: no more than noise
+  check:
+    genes: 4377
+    partial_rho: -0.164
+    shuffle_p: 0.3731
+    verdict: no more than noise
+  outcome: holds
+- relationship: co-change, infectionB
+  lead:
+    genes: 3069
+    dm: 15
+    de: 0
+    both: 0
+    verdict: too few changed genes to test
+  check:
+    genes: 3378
+    dm: 25
+    de: 1
+    both: 0
+    verdict: too few changed genes to test
+  outcome: holds
+- relationship: plasticity, infectionC
+  lead:
+    genes: 4027
+    partial_rho: -0.165
+    shuffle_p: 0.2935
+    verdict: no more than noise
+  check:
+    genes: 4377
+    partial_rho: -0.169
+    shuffle_p: 0.4179
+    verdict: no more than noise
+  outcome: holds
+- relationship: co-change, infectionC
+  lead:
+    genes: 3069
+    dm: 4
+    de: 0
+    both: 0
+    verdict: too few changed genes to test
+  check:
+    genes: 3378
+    dm: 6
+    de: 0
+    both: 0
+    verdict: too few changed genes to test
+  outcome: holds
+- relationship: plasticity, infectionD
+  lead:
+    genes: 4027
+    partial_rho: -0.188
+    shuffle_p: 0.8905
+    verdict: no more than noise
+  check:
+    genes: 4377
+    partial_rho: -0.176
+    shuffle_p: 0.7861
+    verdict: no more than noise
+  outcome: holds
+- relationship: co-change, infectionD
+  lead:
+    genes: 3069
+    dm: 7
+    de: 11
+    both: 0
+    verdict: too few changed genes to test
+  check:
+    genes: 3378
+    dm: 4
+    de: 4
+    both: 0
+    verdict: too few changed genes to test
+  outcome: holds
+differential:
+- measure: methylation gene_body
+  test: main infectionB
+  significant_lead: 20
+  significant_check: 33
+  outcomes:
+    holds: 3
+    assembly_dependent: 7
+    not_comparable: 10
+  same_direction: 9
+  genes_tested_on_both: 2603
+  effect_rho: 0.54
+- measure: methylation gene_body
+  test: main infectionC
+  significant_lead: 4
+  significant_check: 8
+  outcomes:
+    holds: 0
+    assembly_dependent: 2
+    not_comparable: 2
+  same_direction: 2
+  genes_tested_on_both: 2603
+  effect_rho: 0.553
+- measure: methylation gene_body
+  test: main infectionD
+  significant_lead: 11
+  significant_check: 4
+  outcomes:
+    holds: 0
+    assembly_dependent: 1
+    not_comparable: 10
+  same_direction: 1
+  genes_tested_on_both: 2603
+  effect_rho: 0.55
+- measure: methylation promoter
+  test: main infectionB
+  significant_lead: 1
+  significant_check: 2
+  outcomes:
+    holds: 1
+    assembly_dependent: 0
+    not_comparable: 0
+  same_direction: 1
+  genes_tested_on_both: 184
+  effect_rho: 0.782
+- measure: methylation promoter
+  test: main infectionC
+  significant_lead: 0
+  significant_check: 6
+  outcomes:
+    holds: 0
+    assembly_dependent: 0
+    not_comparable: 0
+  same_direction: 0
+  genes_tested_on_both: 184
+  effect_rho: 0.852
+- measure: methylation promoter
+  test: main infectionD
+  significant_lead: 1
+  significant_check: 2
+  outcomes:
+    holds: 0
+    assembly_dependent: 0
+    not_comparable: 1
+  same_direction: 0
+  genes_tested_on_both: 184
+  effect_rho: 0.811
+- measure: expression
+  test: infectionB
+  significant_lead: 1
+  significant_check: 2
+  outcomes:
+    holds: 0
+    assembly_dependent: 0
+    not_comparable: 1
+  same_direction: 0
+  genes_tested_on_both: 10562
+  effect_rho: 0.751
+- measure: expression
+  test: infectionC
+  significant_lead: 0
+  significant_check: 1
+  outcomes:
+    holds: 0
+    assembly_dependent: 0
+    not_comparable: 0
+  same_direction: 0
+  genes_tested_on_both: 10562
+  effect_rho: 0.744
+- measure: expression
+  test: infectionD
+  significant_lead: 71
+  significant_check: 42
+  outcomes:
+    holds: 18
+    assembly_dependent: 28
+    not_comparable: 25
+  same_direction: 43
+  genes_tested_on_both: 10562
+  effect_rho: 0.752

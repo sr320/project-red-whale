@@ -1,0 +1,7 @@
+job_id	analysis	units	outliers	region	genes_tested	coef	n_sig	up	down	large	lambda	note
+main	all_units	27		gene_body	5180	infectionB	33	24	9	14	1.249	
+main	all_units	27		gene_body	5180	infectionC	8	3	5	5	1.192	
+main	all_units	27		gene_body	5180	infectionD	4	1	3	2	1.295	
+main	all_units	27		promoter	444	infectionB	2	2	0	1	0.819	
+main	all_units	27		promoter	444	infectionC	6	5	1	6	0.948	
+main	all_units	27		promoter	444	infectionD	2	0	2	1	1.02	

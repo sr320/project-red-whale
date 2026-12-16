@@ -3,7 +3,9 @@
 This is the first part of phase 8 (PLAN.md §7). Each study was run on the lead
 assembly, `GCF_002022765.2` (C_virginica-3.0), and again on the check assembly,
 `GCF_053477285.1` (2025). This page compares the two runs, per library and per
-gene. Differential results and the Goal 2 relationships are not compared yet.
+gene. Differential results and methylation against expression are compared
+[below](#differential-results-and-methylation-against-expression-2026-12-16), for
+the three studies with RNA-seq.
 
 Produced by `whale assembly-check --all` (`src/whale/assembly_check.py`) from
 committed tables only. Each study's output is in
@@ -135,12 +137,60 @@ C_virginica-3.0 stays the lead (PLAN.md §4.1). The cost of the choice is in
 the gene map, not the methylation: 44% of lead genes cannot be checked on the
 2025 assembly at all.
 
+## Differential results and methylation against expression (2026-12-16)
+
+`whale regulation-check` (`src/whale/regulation_check.py`) compares the two
+assemblies for the three studies with RNA-seq. Each study's `assembly_check/`
+holds `regulation.yaml` (every number) and `differential.genes.tsv.gz` (one row
+per gene and test significant on the lead).
+
+**Every relationship in [regulation.md](regulation.md) holds**, meaning both
+assemblies give the same verdict. The last columns use only one-to-one genes
+measured on both.
+
+| Study | Relationship | Lead | Check | Lead, shared genes | Check, shared genes |
+|---|---|---|---|---|---|
+| 2024 WGBS | expression level, ρ | 0.63 | 0.62 | 0.68 | 0.69 |
+| 2024 WGBS | expression noise, partial ρ | −0.30 | −0.35 | −0.36 | −0.39 |
+| Downey-Wall | expression level, ρ | 0.43 | 0.42 | 0.47 | 0.47 |
+| Downey-Wall | expression noise, partial ρ | −0.36 | −0.40 | −0.43 | −0.45 |
+| DERMO | expression level, ρ | 0.38 | 0.42 | 0.43 | 0.46 |
+| DERMO | expression noise, partial ρ | −0.25 | −0.27 | −0.27 | −0.29 |
+
+Isoform diversity is negligible on both, and plasticity is no more than noise on
+both. Co-change has too few changed genes to test on either, which is the same
+verdict but not evidence for or against it.
+
+**Single significant genes hold much less often.** A gene significant on the lead
+(FDR < 0.05) holds when its one-to-one partner is significant in the same
+direction. Gene bodies and expression:
+
+| Study | Test | Significant on lead | Comparable | Hold | Same direction |
+|---|---|---|---|---|---|
+| 2024 WGBS | methylation, sex | 9,351 | 6,674 | 5,628 (84%) | 98% |
+| 2024 WGBS | methylation, pCO2 in females | 47 | 15 | 3 (20%) | 93% |
+| 2024 WGBS | methylation, pCO2 in males | 181 | 81 | 13 (16%) | 86% |
+| Downey-Wall | methylation, pCO2 | 97 | 55 | 23 (42%) | 98% |
+| DERMO | methylation, infection B / C / D | 20 / 4 / 11 | 10 / 2 / 1 | 3 / 0 / 0 | 12 of 13 |
+| 2024 WGBS | expression, pCO2 in females | 19 | 12 | 9 (75%) | 100% |
+| Downey-Wall | expression, pCO2 | 58 | 31 | 24 (77%) | 97% |
+| DERMO | expression, infection D | 71 | 46 | 18 (39%) | 93% |
+
+- **Directions agree; the significance cut does not carry over.** Treatment effects
+  are small, so most genes sit near the cut, and a slightly different count on
+  the other assembly moves them across it.
+- **Do not rest a conclusion on one treatment-responsive methylation gene from the
+  lead alone.** Look it up in `differential.genes.tsv.gz` first.
+- Genes with matching models (high support) hold more often than changed ones, in
+  every test above with at least 12 comparable genes.
+- The one gene that changed both methylation and expression in the 2024 females,
+  LOC111110661, is split in two on the 2025 assembly, so it counts as not
+  comparable. One of the two pieces, 144627364, also changes in both there.
+
 ## Not done here
 
-- **Differential results.** Only VENKATARAMAN2020_OA_GONAD_MBDBS has them, on
-  the lead assembly. The 2025 run needs
-  `whale differential --assembly GCF_053477285.1` before the 76 significant
-  genes can be checked.
-- **Goal 2 relationships and RNA-seq.** None have been run yet.
+- **Differential results of the studies without RNA-seq.**
+  VENKATARAMAN2020_OA_GONAD_MBDBS and JOHNSON2020_SALINITY_GILL_EPIGBS have them on
+  the lead only.
 - **The DERMO mapping gap.** The cause is unconfirmed; it needs the
   alignments.

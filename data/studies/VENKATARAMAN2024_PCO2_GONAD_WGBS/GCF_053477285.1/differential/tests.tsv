@@ -1,0 +1,11 @@
+job_id	analysis	units	outliers	region	genes_tested	coef	n_sig	up	down	large	lambda	note
+main	all_units	26		gene_body	33082	exposureexposed	8	4	4	0	0.905	
+main	all_units	26		gene_body	33082	sexmale	8544	7127	1417	4077	2.838	
+main	all_units	26		promoter	29444	exposureexposed	0	0	0	0	0.923	
+main	all_units	26		promoter	29444	sexmale	1532	1235	297	701	1.354	
+interaction	all_units	26		gene_body	33082	exposureexposed:sexmale	19				0.95	
+interaction	all_units	26		promoter	29444	exposureexposed:sexmale	12				0.937	
+exposure.female	all_units	16		gene_body	33361	exposureexposed	37	11	26	14	0.918	
+exposure.female	all_units	16		promoter	30150	exposureexposed	12	4	8	3	0.906	
+exposure.male	all_units	10		gene_body	33677	exposureexposed	131	58	73	56	0.879	
+exposure.male	all_units	10		promoter	30688	exposureexposed	60	30	30	24	0.939	

@@ -1,0 +1,31 @@
+# Written by `whale rnaseq-differential` (src/whale/rnaseq_differential.py, workflows/differential/deseq2.R).
+study_id: VENKATARAMAN2024_PCO2_GONAD_WGBS
+generated_on: '2026-12-16'
+genome_assembly: GCF_053477285.1
+method:
+  test: DESeq2 negative binomial GLM, Wald test per contrast
+  deseq2_version: 1.50.2
+  container: quay.io/biocontainers/bioconductor-deseq2:1.50.2--r45ha27e39d_0
+  counts: Salmon gene counts rounded, with each sample's average transcript length
+    as offset; libraries of one BioSample summed into one sample
+  models: one DESeq2 model
+  filter: genes with >= 10 reads in >= 3 samples of the set
+  fdr: Benjamini-Hochberg with DESeq2's independent filtering; significant at < 0.05
+  shrinkage: lfcShrink(type = 'normal') for log2fc_shrunk
+formula: ~ group
+libraries: 16
+samples: 16
+groups:
+  g0: 8
+  g1: 8
+contrasts:
+- contrast_id: exposureexposed
+  label: exposed females
+  reference: control females
+  methylation_coef: exposureexposed
+  genes_fitted: 24007
+  genes_tested: 22610
+  fdr_lt_0.05: 35
+  up: 14
+  down: 21
+  and_abs_log2fc_ge_1: 33

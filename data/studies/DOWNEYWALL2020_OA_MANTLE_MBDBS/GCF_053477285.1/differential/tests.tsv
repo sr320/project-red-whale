@@ -1,0 +1,13 @@
+job_id	analysis	units	outliers	region	genes_tested	coef	n_sig	up	down	large	lambda	note
+main	all_units	23		gene_body	23298	pco22600 uatm	124	9	115	64	1.978	
+main	all_units	23		gene_body	23298	exposure_day80	32	24	8	26	1.033	
+main	all_units	23		promoter	4340	pco22600 uatm	18	4	14	12	1.427	
+main	all_units	23		promoter	4340	exposure_day80	6	4	2	5	1.062	
+main	without_pca_outliers	22	SAMN13500007	gene_body	25279	pco22600 uatm	67	17	50	41	1.365	
+main	without_pca_outliers	22	SAMN13500007	gene_body	25279	exposure_day80	28	17	11	24	0.908	
+main	without_pca_outliers	22	SAMN13500007	promoter	5357	pco22600 uatm	9	3	6	9	1.142	
+main	without_pca_outliers	22	SAMN13500007	promoter	5357	exposure_day80	6	3	3	6	0.986	
+interaction	all_units	23		gene_body	23298	pco22600 uatm:exposure_day80	23				0.793	
+interaction	all_units	23		promoter	4340	pco22600 uatm:exposure_day80	2				0.966	
+interaction	without_pca_outliers	22	SAMN13500007	gene_body	25279	pco22600 uatm:exposure_day80	31				0.814	
+interaction	without_pca_outliers	22	SAMN13500007	promoter	5357	pco22600 uatm:exposure_day80	2				0.963	

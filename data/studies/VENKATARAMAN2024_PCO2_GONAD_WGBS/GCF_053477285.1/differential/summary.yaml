@@ -1,0 +1,135 @@
+# Written by `whale differential` (src/whale/differential.py, workflows/differential/dss.R).
+study_id: VENKATARAMAN2024_PCO2_GONAD_WGBS
+generated_on: '2026-12-16'
+genome_assembly: GCF_053477285.1
+snp_mask: GCF_053477285.1.snpmask.v1
+gene_tables_from_run: curious_lavoisier
+method:
+  test: DSS beta-binomial regression (DMLfit.multiFactor, Wald test per coefficient)
+  dss_version: 2.58.0
+  container: quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0
+  site: 'one gene: its summed methylated and total calls in the region'
+  filter:
+    min_cpgs: 5
+    min_calls: 10
+    every_unit: true
+  fdr: Benjamini-Hochberg within each job, region and coefficient; significant at
+    < 0.05
+  units: libraries of one BioSample summed into one unit
+  sensitivity: repeated without units more than 3 SD from the mean on gene-body PC1
+    or PC2
+quality_flags:
+- no_spike_in
+units: 26
+skipped: []
+jobs:
+- job_id: main
+  model: main
+  formula: ~ exposure + sex
+  stratum: null
+  units: 26
+  all_units:
+    units: 26
+    regions:
+      gene_body:
+        genes_tested: 33082
+        tests:
+          exposureexposed:
+            fdr_lt_0.05: 8
+            lambda: 0.905
+            up: 4
+            down: 4
+            and_abs_diff_ge_10: 0
+          sexmale:
+            fdr_lt_0.05: 8544
+            lambda: 2.838
+            up: 7127
+            down: 1417
+            and_abs_diff_ge_10: 4077
+      promoter:
+        genes_tested: 29444
+        tests:
+          exposureexposed:
+            fdr_lt_0.05: 0
+            lambda: 0.923
+            up: 0
+            down: 0
+            and_abs_diff_ge_10: 0
+          sexmale:
+            fdr_lt_0.05: 1532
+            lambda: 1.354
+            up: 1235
+            down: 297
+            and_abs_diff_ge_10: 701
+- job_id: interaction
+  model: interaction
+  formula: ~ exposure * sex
+  stratum: null
+  units: 26
+  all_units:
+    units: 26
+    regions:
+      gene_body:
+        genes_tested: 33082
+        tests:
+          exposureexposed:sexmale:
+            fdr_lt_0.05: 19
+            lambda: 0.95
+      promoter:
+        genes_tested: 29444
+        tests:
+          exposureexposed:sexmale:
+            fdr_lt_0.05: 12
+            lambda: 0.937
+- job_id: exposure.female
+  model: exposure
+  formula: ~ exposure
+  stratum: sex=female
+  units: 16
+  all_units:
+    units: 16
+    regions:
+      gene_body:
+        genes_tested: 33361
+        tests:
+          exposureexposed:
+            fdr_lt_0.05: 37
+            lambda: 0.918
+            up: 11
+            down: 26
+            and_abs_diff_ge_10: 14
+      promoter:
+        genes_tested: 30150
+        tests:
+          exposureexposed:
+            fdr_lt_0.05: 12
+            lambda: 0.906
+            up: 4
+            down: 8
+            and_abs_diff_ge_10: 3
+- job_id: exposure.male
+  model: exposure
+  formula: ~ exposure
+  stratum: sex=male
+  units: 10
+  all_units:
+    units: 10
+    regions:
+      gene_body:
+        genes_tested: 33677
+        tests:
+          exposureexposed:
+            fdr_lt_0.05: 131
+            lambda: 0.879
+            up: 58
+            down: 73
+            and_abs_diff_ge_10: 56
+      promoter:
+        genes_tested: 30688
+        tests:
+          exposureexposed:
+            fdr_lt_0.05: 60
+            lambda: 0.939
+            up: 30
+            down: 30
+            and_abs_diff_ge_10: 24

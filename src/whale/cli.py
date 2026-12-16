@@ -835,6 +835,46 @@ def build_regulation_cmd(out, assembly, remote, cache, offline):
         click.echo(f"Wrote {path} ({acc}, {'lead' if lead else 'check'}): {summary_text(data)}")
 
 
+@main.command("regulation-check")
+@click.option("--remote", default="origin", show_default=True)
+@click.option("--offline", is_flag=True, help="Fetch nothing; the isoform measure is then left out.")
+def regulation_check_cmd(remote, offline):
+    """Second-assembly check of differential results and of methylation against expression
+    (PLAN.md §7, phase 8), for every study `build-regulation` covers on both assemblies. Writes
+    regulation.yaml and differential.genes.tsv.gz in data/studies/<ID>/assembly_check/; commit them."""
+    from whale.assembly_check import AssemblyCheckError
+    from whale.regulation import RegulationError, build
+    from whale.regulation_check import check_study
+
+    repo = _repo()
+    cache_dir = None if offline else Path.home() / ".cache" / "whale" / "regulation"
+    sides = []
+    try:
+        for acc in (species.lead_assembly(repo), species.check_assemblies(repo)[0]):
+            data, tables = build(repo, repo_url=_repo_url(repo, remote), assembly=acc, cache_dir=cache_dir)
+            sides.append({s["study_id"]: (s, tables[s["study_id"]]) for s in data["studies"]})
+        lead, check = sides
+        for sid in lead:
+            if sid not in check:
+                click.echo(click.style(f"{sid}: not analysed on the check assembly", fg="yellow"))
+                continue
+            res = check_study(repo, sid, lead[sid], check[sid])
+            click.echo(click.style(sid, bold=True))
+            for r in res["relationships"]:
+                click.echo(f"  {r['relationship']}: {r['outcome']} (lead {r['lead'].get('verdict')}, "
+                           f"check {r['check'].get('verdict')})")
+            for t in res["differential"]:
+                if "skipped" in t:
+                    click.echo(f"  {t['measure']}, {t['test']}: skipped, {t['skipped']}")
+                    continue
+                o = t["outcomes"]
+                click.echo(f"  {t['measure']}, {t['test']}: {t['significant_lead']} significant on the lead; holds "
+                           f"{o['holds']}, assembly-dependent {o['assembly_dependent']}, not comparable "
+                           f"{o['not_comparable']}; {t['significant_check']} significant on the check")
+    except (RegulationError, AssemblyCheckError) as exc:
+        raise click.ClickException(str(exc)) from exc
+
+
 @main.command("differential")
 @click.option("--study", "study_ids", multiple=True,
               help="Study ID (repeatable). Default: the study of the current study branch.")
