@@ -806,6 +806,29 @@ def build_atlas_cmd(out, assembly, remote):
         click.echo(f"Wrote {path} ({acc}, {'lead' if lead else 'check'}): {summary_text(data)}")
 
 
+@main.command("build-cross-study")
+@click.option("--out", default=None, type=click.Path(file_okay=False), help="Default: site/atlas/data.")
+@click.option("--remote", default="origin", show_default=True)
+def build_cross_study_cmd(out, remote):
+    """Compare the chemistries gene by gene and sum up the paper replication reports, on the lead
+    assembly (PLAN.md §7, phase 7); writes the data of site/atlas/chemistry.html and replication.html."""
+    from whale.atlas import AtlasError
+    from whale.cross_study import build_chemistry, build_replication, write
+
+    repo = _repo()
+    url = _repo_url(repo, remote)
+    try:
+        chem, table = build_chemistry(repo, repo_url=url)
+    except AtlasError as exc:
+        raise click.ClickException(str(exc)) from exc
+    rep = build_replication(repo, repo_url=url)
+    dest = Path(out) if out else repo / "site" / "atlas" / "data"
+    write(chem, table, rep, dest)
+    click.echo(f"Wrote {dest}/chemistry.json and replication.json")
+    for h in (*chem["headline"], *rep["headline"]):
+        click.echo(f"  {h}")
+
+
 @main.command("build-regulation")
 @click.option("--out", default=None, type=click.Path(file_okay=False), 
               help="Default: site/atlas/data for the lead assembly, site/atlas/data-<ACCESSION> for another.")

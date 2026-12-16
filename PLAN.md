@@ -412,6 +412,23 @@ with RNA-seq); details in `docs/assembly_check.md`.
 
 ---
 
+### Phase 7 results, cross-study views (2026-12-16)
+
+Pages `landscape`, `chemistry` and `replication` in `site/atlas/`; details in
+`docs/cross_study.md`.
+
+- MBD-BS ranks gene bodies much as WGBS does (ρ 0.90–0.94), whatever the tissue,
+  but reads far higher: genes at 2–10% in WGBS read 24–48%. Among genes at 10% or
+  more the rank agreement is 0.70–0.71.
+- epiGBS reads close to the WGBS level below 25% and lower above it, ranks genes
+  less alike (0.81–0.84), and measures 39% and 7% of genes.
+- Of 115 published claims, 47 could be tested: 12 replicated, 20 partly, 14 did
+  not, 1 inconclusive. Overall levels and gene bodies against promoters
+  replicated every time (6 of 6), named responsive genes never (0 of 12).
+  For 21 of the 47, "partly" was the best verdict possible.
+
+---
+
 ### Phase 2 results (2026-12-01)
 
 - **Bundles.** Both fetched with `whale fetch-reference --rnaseq`, every file

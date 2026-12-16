@@ -37,6 +37,9 @@ jobs:
       - name: Build site/atlas/data (pooled tables, landscape, concordance)
         run: whale build-atlas
       # Methylation vs expression in the merged studies with paired RNA-seq.
+      - name: Build site/atlas/data/chemistry.json and replication.json
+        run: whale build-cross-study
+
       - name: Build site/atlas/data/regulation.json
         run: whale build-regulation
       - uses: actions/configure-pages@v5

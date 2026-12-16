@@ -5,17 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Methylation Landscape</title>
 <meta name="description" content="How gene-body and promoter CpG methylation is distributed in every pooled eastern oyster sample, study by study, on the lead reference assembly.">
-<link rel="stylesheet" href="atlas.css">
-<style>
-  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
-  .seg button { font: inherit; font-size: 13px; padding: 6px 12px; border: 0; background: var(--surface-1); color: var(--text-secondary); cursor: pointer; }
-  .seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
-  .panel svg { width: 100%; height: auto; display: block; margin-top: 8px; }
-</style>
-</head>
+<link rel="stylesheet" href="atlas.css"></head>
 <body>
 <main>
-  <nav><a href="../index.html">Dashboard</a><a href="landscape.html" aria-current="page">Landscape</a><a href="concordance.html">Concordance</a><a href="genes.html">Gene classes</a><a href="regulation.html">Methylation × expression</a></nav>
+  <nav><a href="../index.html">Dashboard</a><a href="landscape.html" aria-current="page">Landscape</a><a href="concordance.html">Concordance</a><a href="chemistry.html">Methods compared</a><a href="genes.html">Gene classes</a><a href="regulation.html">Methylation × expression</a><a href="replication.html">Paper replication</a></nav>
   <header>
     <h1>Methylation landscape</h1>
     <p>How CpG methylation is distributed over genes in every pooled sample, on the lead assembly and its SNP mask.</p>
@@ -31,6 +24,14 @@
       <ul class="caveats" id="caveats"></ul>
       <p class="meta" id="excluded"></p>
     </div>
+  </section>
+
+  <section aria-labelledby="h-wgs" id="wgs" hidden>
+    <h2 id="h-wgs">The whole genome</h2>
+    <p class="lede" id="wgs-lede"></p>
+    <ul class="legend" id="wgs-legend"></ul>
+    <div class="grid" id="wgs-panels" style="margin-top:12px"></div>
+    <div class="card scroll" style="margin-top:12px"><table id="wgs-table"></table></div>
   </section>
 
   <section aria-labelledby="h-dist">
@@ -136,6 +137,41 @@ function render(data, cls) {
   }
 }
 
+const TISSUE = { gonad: "gonad", male_gamete: "sperm" };
+function wholeGenome(data) {
+  const gs = data.landscape.whole_genome;
+  if (!gs.length) return;
+  $("wgs").hidden = false;
+  const color = ["var(--line)", "var(--line-2)"];
+  const name = (g) => `${g.sex === "unknown" || g.tissues.every((t) => /gamete/.test(t)) ? "" : g.sex + " "}${g.tissues.map((t) => TISSUE[t] || t).join(", ")}`;
+  const studies = [...new Set(gs.map((g) => g.study_id))];
+  $("wgs-lede").textContent = `Only ${studies.join(" and ")} sequenced the whole genome, so every statement about all genes rests on ${studies.length === 1 ? "this one study" : "these studies"}. Curves are medians over each group's samples: the share of genes in each ${data.bin}% bin (log scale).`;
+  $("wgs-legend").innerHTML = gs.map((g, i) => `<li><span class="key-line" style="border-color:${color[i % 2]}"></span>${esc(name(g))} (${fmt(g.units)} samples)</li>`).join("");
+  const nb = 100 / data.bin;
+  const x = (i) => M.l + ((i + 0.5) / nb) * (W - M.l - M.r);
+  const y = (v) => M.t + (1 - (Math.log10(Math.max(v, FLOOR)) - Math.log10(FLOOR)) / -Math.log10(FLOOR)) * (H - M.t - M.b);
+  $("wgs-panels").innerHTML = [["gene_body", "Gene bodies"], ["promoter", "Promoters"]].map(([cls, label]) => {
+    let g = [1, 1e-1, 1e-2, 1e-3, 1e-4].map((t) => `<line class="gridline" x1="${M.l}" x2="${W - M.r}" y1="${y(t)}" y2="${y(t)}"/><text x="${M.l - 4}" y="${y(t) + 4}" text-anchor="end">${t * 100}%</text>`).join("");
+    g += [0, 25, 50, 75, 100].map((p) => `<text x="${M.l + (p / 100) * (W - M.l - M.r)}" y="${H - 8}" text-anchor="middle">${p}%</text>`).join("");
+    const lines = gs.map((s, k) => `<path d="${s[cls].bins.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("")}" fill="none" stroke="${color[k % 2]}" stroke-width="2"/>`).join("");
+    return `<article class="card pad panel" data-cls="${cls}"><h3>${label}</h3><div class="meta">methylation of the gene (%) against share of genes</div>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}: distribution of methylation by group">${g}${lines}<rect x="${M.l}" y="${M.t}" width="${W - M.l - M.r}" height="${H - M.t - M.b}" fill="transparent"/></svg></article>`;
+  }).join("");
+  for (const card of $("wgs-panels").querySelectorAll(".panel")) {
+    const svg = card.querySelector("svg"), cls = card.dataset.cls;
+    svg.addEventListener("mousemove", (e) => {
+      const r = svg.getBoundingClientRect();
+      const i = Math.floor(((((e.clientX - r.left) / r.width) * W - M.l) / (W - M.l - M.r)) * nb);
+      if (i < 0 || i >= nb) return hideTip();
+      showTip(e, `<b>${i * data.bin}–${(i + 1) * data.bin}% methylated</b>` + gs.map((g) => `${esc(name(g))}: ${pct(g[cls].bins[i], 2)} of genes`).join("<br>"));
+    });
+    svg.addEventListener("mouseleave", hideTip);
+  }
+  $("wgs-table").innerHTML = `<thead><tr><th>Group</th><th class="num">Samples</th><th class="num">CpG meth.</th><th class="num">Genes measured</th><th class="num">Gene body &lt;${data.low}%</th><th class="num">${data.low}–${data.high}%</th><th class="num">≥${data.high}%</th><th class="num">Promoter &lt;${data.low}%</th><th class="num">≥${data.high}%</th></tr></thead><tbody>` +
+    gs.map((g) => `<tr><td>${esc(name(g))}</td><td class="num">${fmt(g.units)}</td><td class="num">${num(g.cpg_meth_pct, 1)}%</td><td class="num">${pct(g.gene_body.genes / data.genes)}</td>
+      <td class="num">${pct(g.gene_body.low_frac)}</td><td class="num">${pct(g.gene_body.mid_frac)}</td><td class="num">${pct(g.gene_body.high_frac)}</td><td class="num">${pct(g.promoter.low_frac)}</td><td class="num">${pct(g.promoter.high_frac)}</td></tr>`).join("") + "</tbody>";
+}
+
 function tables(data) {
   $("studies-lede").textContent = `Medians over each study's samples. "Unmethylated" is under ${data.low}%, "methylated" at or over ${data.high}%. Genome-wide CpG methylation is from the QC summary (all CpGs, not only genes).`;
   $("study-table").innerHTML = `<thead><tr><th>Study</th><th>Tissue</th><th class="num">Samples</th><th class="num">CpG meth.</th>
@@ -164,6 +200,7 @@ load().then((data) => {
     $("panels").innerHTML = `<div class="card empty">No study is pooled yet.</div>`;
     return;
   }
+  wholeGenome(data);
   render(data, "gene_body");
   tables(data);
   for (const b of document.querySelectorAll(".seg button")) {

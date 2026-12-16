@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods Compared</title>
+<meta name="description" content="How far whole-genome bisulfite, epiGBS and MBD-BS sequencing agree on eastern oyster gene methylation, gene by gene.">
+<link rel="stylesheet" href="atlas.css">
+<style>
+  td.heat { text-align: center; font-variant-numeric: tabular-nums; border: 2px solid var(--surface-1); }
+  #matrix th { text-transform: none; letter-spacing: 0; }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="../index.html">Dashboard</a><a href="landscape.html">Landscape</a><a href="concordance.html">Concordance</a><a href="chemistry.html" aria-current="page">Methods compared</a><a href="genes.html">Gene classes</a><a href="regulation.html">Methylation × expression</a><a href="replication.html">Paper replication</a></nav>
+  <header>
+    <h1>Methods compared</h1>
+    <p>Do different sequencing methods give the same answer for the same gene? Every study against the whole-genome study.</p>
+    <div class="updated" id="updated"></div>
+  </header>
+
+  <section aria-labelledby="h-summary">
+    <h2 id="h-summary">Summary</h2>
+    <div class="card pad">
+      <ul class="headline" id="headline"></ul>
+      <ul class="caveats">
+        <li>Use MBD-BS to tell methylated genes from unmethylated ones, not to say how methylated a gene is: it captures methylated fragments, so its percentages run high.</li>
+        <li>Each study is one lab and mostly one tissue, so a difference between methods cannot be fully separated from those.</li>
+      </ul>
+      <p class="meta" id="excluded"></p>
+    </div>
+  </section>
+
+  <div class="seg" role="group" aria-label="Feature" style="margin-top:32px">
+    <button type="button" data-cls="gene_body" aria-pressed="true">Gene body</button>
+    <button type="button" data-cls="promoter" aria-pressed="false">Promoter</button>
+  </div>
+
+  <section aria-labelledby="h-panels" style="margin-top:8px">
+    <h2 id="h-panels">Against the whole-genome study</h2>
+    <p class="lede" id="panels-lede"></p>
+    <ul class="legend"><li><span class="ramp"></span>few to many genes (log)</li><li><span class="key-line" style="border-color:var(--line-2)"></span>median at each whole-genome level</li><li><span class="key-ref"></span>same methylation</li></ul>
+    <div class="grid" id="panels" style="margin-top:12px"></div>
+  </section>
+
+  <section aria-labelledby="h-table">
+    <h2 id="h-table">Agreement and coverage</h2>
+    <p class="lede" id="table-lede"></p>
+    <div class="card scroll"><table id="vs-table"></table></div>
+  </section>
+
+  <section aria-labelledby="h-levels">
+    <h2 id="h-levels">What each study reads at each level</h2>
+    <p class="lede">Median methylation in each study of the genes at a given whole-genome level, and the share of those genes the study measures at all.</p>
+    <div class="card scroll"><table id="bin-table"></table></div>
+  </section>
+
+  <section aria-labelledby="h-matrix">
+    <h2 id="h-matrix">Every pair of studies</h2>
+    <p class="lede" id="matrix-lede"></p>
+    <div class="card scroll"><table id="matrix"></table></div>
+  </section>
+
+  <section aria-labelledby="h-dl">
+    <h2 id="h-dl">Tables</h2>
+    <p class="lede">Each study's mean methylation per gene (%), empty where fewer than half its samples measure the gene.</p>
+    <div class="card pad" id="downloads"></div>
+  </section>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script type="module">
+import { $, esc, fmt, pct, num, load, frame, seq, showTip, hideTip, fail } from "./atlas.js";
+
+const METHOD = { wgbs: "WGBS", emseq: "EM-seq", epigbs: "epiGBS", mbd_bs: "MBD-BS", rrbs: "RRBS" };
+const TISSUE = { male_gamete: "sperm" };
+const S = 260, M = { l: 44, r: 10, t: 8, b: 34 };
+const method = (s) => METHOD[s.chemistry] || s.chemistry;
+const tissue = (s) => s.tissues.map((t) => TISSUE[t] || t || "unrecorded").join(", ");
+
+function panels(data, c, by) {
+  const ref = by[data.reference];
+  $("panels-lede").textContent = `Across: methylation in ${ref.study_id} (${method(ref)}, ${tissue(ref)}, ${ref.units} samples). Up: the same gene in the other study. Shading counts genes. Points on the dashed line read the same in both.`;
+  const px = (v) => M.l + (v / 100) * (S - M.l - M.r), py = (v) => S - M.b - (v / 100) * (S - M.t - M.b);
+  $("panels").innerHTML = c.against.map((r, k) => {
+    const s = by[r.study_id], nb = r.density.length, step = 100 / nb, max = Math.max(2, ...r.density.flat());
+    const cells = r.density.flatMap((row, yi) => row.map((v, xi) => v ? `<rect x="${px(xi * step).toFixed(1)}" y="${py((yi + 1) * step).toFixed(1)}" width="${(px(step) - px(0)).toFixed(1)}" height="${(py(0) - py(step)).toFixed(1)}" fill="${seq(Math.log10(v) / Math.log10(max))}" data-t="${v} genes|${xi * step}–${(xi + 1) * step}% whole-genome, ${yi * step}–${(yi + 1) * step}% here"/>` : "")).join("");
+    const pts = r.bins.filter((b) => b.median != null);
+    const line = pts.length > 1 ? `<path d="${pts.map((b, i) => `${i ? "L" : "M"}${px(b.reference).toFixed(1)},${py(b.median).toFixed(1)}`).join("")}" fill="none" stroke="var(--line-2)" stroke-width="2" pointer-events="none"/>` : "";
+    const dots = pts.map((b) => `<circle cx="${px(b.reference).toFixed(1)}" cy="${py(b.median).toFixed(1)}" r="5" fill="var(--line-2)" stroke="var(--surface-1)" stroke-width="2" data-t="Median ${num(b.median, 0)}%|genes at ${b.lo}–${b.hi}% whole-genome; middle half ${num(b.q25, 0)}–${num(b.q75, 0)}%"/>`).join("");
+    const ax = [0, 50, 100].map((q) => `<text x="${px(q)}" y="${S - M.b + 14}" text-anchor="${q === 100 ? "end" : "middle"}">${q}%</text><text x="${M.l - 4}" y="${py(q) + 4}" text-anchor="end">${q}%</text>`).join("");
+    return `<article class="card pad panel"><h3>${esc(method(s))}, ${esc(tissue(s))}</h3><div class="meta">${esc(s.study_id)}</div><div class="meta">rho ${num(r.rho)} · ${fmt(r.genes)} genes</div>
+      <svg viewBox="0 0 ${S} ${S}" style="max-width:340px" role="img" aria-label="${esc(s.study_id)} against ${esc(data.reference)}: rho ${num(r.rho)} over ${r.genes} genes">
+      <line class="axis" x1="${M.l}" x2="${S - M.r}" y1="${S - M.b}" y2="${S - M.b}"/><line class="axis" x1="${M.l}" x2="${M.l}" y1="${M.t}" y2="${S - M.b}"/>${cells}
+      <line x1="${px(0)}" y1="${py(0)}" x2="${px(100)}" y2="${py(100)}" stroke="var(--ref)" stroke-dasharray="4 3" pointer-events="none"/>${line}${dots}${ax}
+      <text x="${px(50)}" y="${S - 4}" text-anchor="middle">whole-genome study</text></svg></article>`;
+  }).join("");
+  for (const svg of $("panels").querySelectorAll("svg")) {
+    svg.addEventListener("mousemove", (e) => {
+      const t = e.target.dataset?.t;
+      if (!t) return hideTip();
+      const [a, b] = t.split("|");
+      showTip(e, `<b>${esc(a)}</b>${esc(b)}`);
+    });
+    svg.addEventListener("mouseleave", hideTip);
+  }
+}
+
+function tables(data, c, by) {
+  $("table-lede").textContent = `Rho is Spearman's rank correlation over the genes both studies measure. "Most possible" is the rho two studies would reach if only sample-to-sample noise separated them. The last rho leaves out genes under ${data.low}% in the whole-genome study, so it is not carried by the split between unmethylated and methylated genes.`;
+  $("vs-table").innerHTML = `<thead><tr><th>Study</th><th class="num">Samples</th><th class="num">Genes measured</th><th class="num">Rho</th><th class="num">Most possible</th><th class="num">Rho, genes ≥${data.low}%</th><th class="num">Median difference</th></tr></thead><tbody>` +
+    c.against.map((r) => { const s = by[r.study_id]; return `<tr><td>${esc(s.study_id)}<div class="meta">${esc(method(s))}, ${esc(tissue(s))}</div></td><td class="num">${fmt(s.units)}</td><td class="num">${pct(c.measured[s.study_id] / data.total_genes)}</td>
+      <td class="num">${num(r.rho)}</td><td class="num">${num(r.ceiling)}</td><td class="num">${num(r.rho_methylated)}</td><td class="num">${r.median_diff > 0 ? "+" : ""}${num(r.median_diff === 0 ? 0 : r.median_diff, 1)} points</td></tr>`; }).join("") + "</tbody>";
+  const bins = c.against[0]?.bins || [];
+  $("bin-table").innerHTML = `<thead><tr><th>Study</th>${bins.map((b) => `<th class="num">${b.lo}–${b.hi}%</th>`).join("")}</tr></thead><tbody><tr><td class="muted">Genes at this level</td>${bins.map((b) => `<td class="num muted">${fmt(b.genes)}</td>`).join("")}</tr>` +
+    c.against.map((r) => `<tr><td>${esc(r.study_id)}<div class="meta">${esc(method(by[r.study_id]))}</div></td>${r.bins.map((b) => `<td class="num">${b.median == null ? "–" : num(b.median, 0) + "%"}<div class="meta">${pct(b.measured / b.genes)} measured</div></td>`).join("")}</tr>`).join("") + "</tbody>";
+}
+
+function matrix(data, c, by) {
+  const st = data.studies, n = st.length;
+  $("matrix-lede").textContent = `Rho between study means, over the genes both measure (at least ${data.min_pair}). Hover for the number of genes, and for rho over the ${fmt(c.common.genes)} genes that all ${n} studies measure.`;
+  const vals = c.rho.flat().filter((v) => v != null), lo = Math.min(...vals), hi = Math.max(...vals);
+  const short = (s) => `${esc(method(s))}<br>${esc(tissue(s))}`;
+  $("matrix").innerHTML = `<thead><tr><th></th>${st.map((s) => `<th style="text-align:center">${short(s)}</th>`).join("")}</tr></thead><tbody>` + st.map((s, i) => `<tr><td>${esc(s.study_id)}</td>${st.map((t, j) => {
+    const v = c.rho[i][j];
+    if (i === j || v == null) return `<td class="heat muted">–</td>`;
+    const k = hi > lo ? (v - lo) / (hi - lo) : 1;
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    return `<td class="heat" style="background:${seq(k)};color:${(k > 0.45) !== dark ? "#fff" : "#0b0b0b"}" data-t="${esc(s.study_id)} × ${esc(t.study_id)}|${fmt(c.genes[i][j])} genes; rho ${num(c.common.rho[i][j])} over the genes in every study">${num(v)}</td>`;
+  }).join("")}</tr>`).join("") + "</tbody>";
+}
+
+load("chemistry.json").then((data) => {
+  frame(data);
+  $("headline").innerHTML = data.headline.map((h) => `<li>${esc(h)}</li>`).join("");
+  if (!data.reference) {
+    $("panels").innerHTML = `<div class="card empty">This comparison appears once a whole-genome study is merged.</div>`;
+    return;
+  }
+  const by = Object.fromEntries(data.studies.map((s) => [s.study_id, s]));
+  const draw = (cls) => { const c = data.classes[cls]; panels(data, c, by); tables(data, c, by); matrix(data, c, by); };
+  $("matrix").addEventListener("mousemove", (e) => {
+    const t = e.target.closest("td")?.dataset.t;
+    if (!t) return hideTip();
+    const [a, b] = t.split("|");
+    showTip(e, `<b>${esc(a)}</b>${esc(b)}`);
+  });
+  $("matrix").addEventListener("mouseleave", hideTip);
+  draw("gene_body");
+  for (const b of document.querySelectorAll(".seg button")) b.addEventListener("click", () => {
+    document.querySelectorAll(".seg button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    draw(b.dataset.cls);
+  });
+}).catch(fail);
+</script>
+</body>
+</html>

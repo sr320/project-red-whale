@@ -1,0 +1,27 @@
+sample_id	animal_id	tissue	life_stage	age	sex	ploidy	sample_unit	pool_size	population	treatment	confidence	sources	notes
+SRR28381267	23M	male_gamete	adult		male	unknown	individual			exposed	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	motile sperm per the paper; the deposit says gonad
+SRR28381268	22F	gonad	adult		female	unknown	individual			exposed	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381269	19F	gonad	adult		female	unknown	individual			control	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381270	16F	gonad	adult		female	unknown	individual			control	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381273	13M	male_gamete	adult		male	unknown	individual			control	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	motile sperm per the paper; the deposit says gonad
+SRR28381284	12M	male_gamete	adult		male	unknown	individual			exposed	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	motile sperm per the paper; the deposit says gonad
+SRR28381295	9M	male_gamete	adult		male	unknown	individual			exposed	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	motile sperm per the paper; the deposit says gonad
+SRR28381300	77F	gonad	adult		female	unknown	individual			exposed	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381301	76F	gonad	adult		female	unknown	individual			control	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381302	64M	male_gamete	adult		male	unknown	individual			control	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	motile sperm per the paper; the deposit says gonad
+SRR28381303	59M	male_gamete	adult		male	unknown	individual			exposed	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	motile sperm per the paper; the deposit says gonad
+SRR28381304	54F	gonad	adult		female	unknown	individual			control	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381305	53F	gonad	adult		female	unknown	individual			control	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381306	7M	male_gamete	adult		male	unknown	individual			control	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	motile sperm per the paper; the deposit says gonad
+SRR28381307	52F	gonad	adult		female	unknown	individual			control	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381308	50F	gonad	adult		female	unknown	individual			exposed	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381309	48M	male_gamete	adult		male	unknown	individual			exposed	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	motile sperm per the paper; the deposit says gonad
+SRR28381310	44F	gonad	adult		female	unknown	individual			control	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381311	41F	gonad	adult		female	unknown	individual			exposed	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381312	39F	gonad	adult		female	unknown	individual			control	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381313	36F	gonad	adult		female	unknown	individual			exposed	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381314	35F	gonad	adult		female	unknown	individual			exposed	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381315	31M	male_gamete	adult		male	unknown	individual			exposed	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	motile sperm per the paper; the deposit says gonad
+SRR28381316	29F	gonad	adult		female	unknown	individual			exposed	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	
+SRR28381317	6M	male_gamete	adult		male	unknown	individual			control	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	motile sperm per the paper; the deposit says gonad
+SRR28381318	3F	gonad	adult		female	unknown	individual			exposed	high	BioSample sex and exposure; Venkataraman et al. 2024 (doi:10.1093/eep/dvae018)	

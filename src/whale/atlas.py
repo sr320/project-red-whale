@@ -50,6 +50,7 @@ LOW, HIGH = 10, 50          # % methylation: a gene under LOW is "unmethylated",
 DENSITY_BINS = 25           # study-vs-study density grid, 4% cells
 VAR_RANGE = 25              # points between the highest and lowest study mean for a "variable" gene
 TOP_GENES = 200             # genes of each class listed on the gene-classes page
+WHOLE_GENOME = ("wgbs", "emseq")   # chemistries that sample every gene
 GENE_CLASSES = ("methylated", "unmethylated", "variable", "intermediate")
 
 # sample_metadata.tsv columns, in order
@@ -149,9 +150,12 @@ def library_metadata(entry: dict, study: dict, sheet: list[dict], libraries: lis
     return out
 
 
-def pool(repo: Path, assembly: str | None = None) -> dict:
+def pool(repo: Path, assembly: str | None = None, *, mbd_bs: bool = False) -> dict:
     """The merged studies' gene tables on one assembly (default: the lead) side by side,
     with sample metadata and QC. Tables from two assemblies are never pooled (PLAN.md §4.1).
+
+    MBD-BS studies are left out unless `mbd_bs`, which only the chemistry comparison
+    (src/whale/cross_study.py) sets: it compares studies and never merges their values.
 
     Returns {"genes", "libraries" (metadata rows), "qc" (rows), "matrices"
     {(class, metric): genes x libraries}, "studies" (included), "excluded"}."""
@@ -172,7 +176,7 @@ def pool(repo: Path, assembly: str | None = None) -> dict:
         reason = None
         if is_enrichment(repo, s):
             reason = "enrichment tier (MeDIP/MBD): relative enrichment, never pooled with base-resolution methylation"
-        elif chemistry_tier(repo, s.get("chemistry")) == "enriched_base_resolution":
+        elif not mbd_bs and chemistry_tier(repo, s.get("chemistry")) == "enriched_base_resolution":
             # PLAN.md §4.2: its uncovered genes were not captured, not unmethylated, so it cannot
             # enter the genome-wide landscape, bimodality or gene classes pooled here.
             reason = ("MBD-enriched bisulfite: calls only in captured (methylated) regions, "
@@ -321,7 +325,7 @@ def landscape(pooled: dict, u: dict) -> dict:
         for j, m in enumerate(u["units"]):
             if c == CLASSES[0][0]:
                 per_unit.append({"unit_id": m["unit_id"], "study_id": m["study_id"],
-                                 "libraries": len(m["libraries"]), "tissue": m["tissue"],
+                                 "libraries": len(m["libraries"]), "tissue": m["tissue"], "sex": m["sex"],
                                  "condition": m["condition"], "cpg_meth_pct": m["cpg_meth_pct"]})
             per_unit[j][c] = _shape(pct[:, j])
     studies = []
@@ -333,7 +337,29 @@ def landscape(pooled: dict, u: dict) -> dict:
             row[c]["genes"] = _median([p[c].get("genes") for p in rows])
         row["cpg_meth_pct"] = _median([p["cpg_meth_pct"] for p in rows])
         studies.append(row)
-    return {"units": per_unit, "studies": studies}
+    return {"units": per_unit, "studies": studies, "whole_genome": _whole_genome(pooled, per_unit)}
+
+
+def _whole_genome(pooled: dict, per_unit: list[dict]) -> list[dict]:
+    """The WGBS and EM-seq studies by sex: the only ones that sample every gene, so the only
+    ones a statement about the whole genome can rest on (PLAN.md §2). Medians over samples."""
+    out = []
+    for st in pooled["studies"]:
+        if st["chemistry"] not in WHOLE_GENOME:
+            continue
+        rows = [p for p in per_unit if p["study_id"] == st["study_id"]]
+        for sex in sorted({p["sex"] for p in rows}):
+            own = [p for p in rows if p["sex"] == sex]
+            g = {"study_id": st["study_id"], "sex": sex, "tissues": sorted({p["tissue"] for p in own}),
+                 "units": len(own), "cpg_meth_pct": _median([p["cpg_meth_pct"] for p in own])}
+            for c, _ in CLASSES:
+                some = [p[c] for p in own if p[c]["genes"]]
+                g[c] = {k: _median([x[k] for x in some]) for k in
+                        ("genes", "median", "low_frac", "mid_frac", "high_frac")}
+                g[c]["bins"] = ([_r(v, 6) for v in np.median(
+                    [np.array(x["bins"]) / x["genes"] for x in some], axis=0)] if some else [])
+            out.append(g)
+    return out
 
 
 def _study_means(pct: np.ndarray, cols: list[int]) -> np.ndarray:
@@ -493,6 +519,7 @@ def design(pooled: dict) -> dict:
     the comparisons that cannot be separated from study."""
     studies = pooled["studies"]
     out, caveats = {}, []
+    plural = {"chemistry": "chemistries"}
     for key, label in (("tissues", "tissue"), ("life_stages", "life stage"), ("chemistry", "chemistry"),
                        ("sample_unit", "sample unit")):
         levels: dict[str, list[str]] = {}
@@ -504,7 +531,7 @@ def design(pooled: dict) -> dict:
             for k, v in sorted(levels.items()):
                 if len(v) == 1:
                     caveats.append(f"{label.capitalize()} '{k}' comes from one study ({v[0]}), so its "
-                                   f"difference from other {label}s cannot be separated from study.")
+                                   f"difference from other {plural.get(label, label + 's')} cannot be separated from study.")
         elif len(studies) > 1:
             caveats.append(f"Every study has the same {label} ({next(iter(levels))}); nothing here speaks to "
                            f"{label} differences.")
@@ -512,6 +539,11 @@ def design(pooled: dict) -> dict:
 
 
 # --------------------------------------------------------------------------- build / write
+
+def _span(xs: list[float]) -> str:
+    lo, hi = f"{min(xs):.2f}", f"{max(xs):.2f}"
+    return lo if lo == hi else f"{lo}-{hi}"
+
 
 def headline(data: dict) -> list[str]:
     """Plain statements, each with the number of studies and samples it rests on."""
@@ -532,7 +564,7 @@ def headline(data: dict) -> list[str]:
     between = [b["mean_rho"] for b in blocks if b["a"] != b["b"] and b["mean_rho"] is not None]
     if within and between:
         out.append(f"Rank agreement of gene-body methylation (mean Spearman rho between samples): "
-                   f"{min(within):.2f}-{max(within):.2f} within a study, {min(between):.2f}-{max(between):.2f} "
+                   f"{_span(within)} within a study, {_span(between)} "
                    f"between studies ({n_st} studies, {n_u} samples).")
     gc = data.get("gene_classes", {}).get("classes", {}).get("gene_body")
     if n_st > 1 and gc and gc["measured"]:
