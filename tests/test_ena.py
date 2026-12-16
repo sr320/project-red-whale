@@ -158,6 +158,37 @@ def test_wrong_taxon_is_an_error(monkeypatch, tmp_path):
         build_samplesheet("PRJNA1", study_id="X2020_Y", out_dir=tmp_path, condition_attributes=["t"])
 
 
+def _exception_repo(tmp_path, monkeypatch, **kw):
+    """A repository whose study X2020_Y accepts PRJNA1 runs filed as a metagenome."""
+    (tmp_path / "registry" / "studies").mkdir(parents=True)
+    exc = {"bioproject": "PRJNA1", "taxid": 1541066, "reason": "gut tissue of the right animals", **kw}
+    (tmp_path / "registry" / "studies" / "X2020_Y.yaml").write_text(
+        json.dumps({"data_availability": {"taxon_exception": exc}}))
+    _project(monkeypatch, [_run("SRR1", "S1", taxid="1541066", scientific_name="oyster metagenome"),
+                           _run("SRR2", "S2")], {"S1": {"t": "a"}, "S2": {"t": "a"}})
+
+
+def test_taxon_exception_accepts_the_named_taxid_and_is_recorded(monkeypatch, tmp_path):
+    _exception_repo(tmp_path, monkeypatch)
+    rep = build_samplesheet("PRJNA1", study_id="X2020_Y", out_dir=tmp_path / "out",
+                            condition_attributes=["t"], repo=tmp_path)
+    assert rep["n_runs"] == 2
+    saved = json.loads((tmp_path / "out" / "ena_provenance.json").read_text())["taxon_exception"]
+    assert saved == {"taxid": "1541066", "reason": "gut tissue of the right animals", "runs": ["SRR1"]}
+
+
+@pytest.mark.parametrize("study, kw", [
+    ("Z2020_Y", {}),                        # another study
+    ("X2020_Y", {"bioproject": "PRJNA2"}),  # another project
+    ("X2020_Y", {"taxid": 37623}),          # another taxid
+])
+def test_taxon_exception_covers_nothing_else(monkeypatch, tmp_path, study, kw):
+    _exception_repo(tmp_path, monkeypatch, **kw)
+    with pytest.raises(ENAError, match="not Crassostrea virginica"):
+        build_samplesheet("PRJNA1", study_id=study, out_dir=tmp_path / "out",
+                          condition_attributes=["t"], repo=tmp_path)
+
+
 def test_single_end_sheet_has_empty_fastq_2(monkeypatch, tmp_path):
     _project(monkeypatch, [_run("SRR1", "S1", layout="SINGLE")], {"S1": {"t": "a"}})
     build_samplesheet("PRJNA1", study_id="X2020_Y", out_dir=tmp_path, condition_attributes=["t"])

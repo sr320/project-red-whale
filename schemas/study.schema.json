@@ -149,7 +149,18 @@
         "raw_data_available": {"type": ["boolean", "null"]},
         "fastq_size_gb": {"type": ["number", "null"], "minimum": 0},
         "published_dml_dmr_tables": {"type": ["boolean", "null"]},
-        "access_notes": {"type": ["string", "null"]}
+        "access_notes": {"type": ["string", "null"]},
+        "taxon_exception": {
+          "description": "The deposit files this species' runs under another taxon. Names the one BioProject and taxid `whale fetch-samplesheet` then accepts, and why.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bioproject", "taxid", "reason"],
+          "properties": {
+            "bioproject": {"type": "string", "pattern": "^PRJ[NED][AB][0-9]+$"},
+            "taxid": {"type": "integer", "minimum": 1},
+            "reason": {"type": "string", "minLength": 10}
+          }
+        }
       }
     },
     "quality_flags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},

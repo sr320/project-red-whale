@@ -52,6 +52,17 @@ def test_enrichment_and_rrbs_must_be_flagged(repo_root, filled_study):
                                                           quality_flags=["capture_subset"]))
 
 
+def test_taxon_exception_must_match_the_study_and_be_flagged(repo_root, filled_study):
+    exc = {"bioproject": filled_study["accessions"]["bioproject"], "taxid": 1541066,
+           "reason": "gut tissue filed as a metagenome"}
+    flags = filled_study["quality_flags"] + ["deposited_under_other_taxon"]
+    assert _errors(repo_root, filled_study, data_availability__taxon_exception=exc, quality_flags=flags) == []
+    assert any("needs quality flag" in e for e in _errors(repo_root, filled_study, data_availability__taxon_exception=exc))
+    other = {**exc, "bioproject": "PRJNA1"}
+    assert any("not this study's" in e for e in _errors(repo_root, filled_study,
+                                                        data_availability__taxon_exception=other, quality_flags=flags))
+
+
 def test_goal_2_needs_rnaseq(repo_root, filled_study):
     errs = _errors(repo_root, filled_study, paired_rnaseq__relationship="none")
     assert any("goals includes 2" in e for e in errs)
