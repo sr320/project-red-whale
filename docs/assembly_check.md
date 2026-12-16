@@ -140,9 +140,10 @@ the gene map, not the methylation: 44% of lead genes cannot be checked on the
 ## Differential results and methylation against expression (2026-12-16)
 
 `whale regulation-check` (`src/whale/regulation_check.py`) compares the two
-assemblies for the three studies with RNA-seq. Each study's `assembly_check/`
-holds `regulation.yaml` (every number) and `differential.genes.tsv.gz` (one row
-per gene and test significant on the lead).
+assemblies for all five studies with differential results. Three have RNA-seq;
+the 2020 gonad and salinity studies are compared on methylation alone. Each
+study's `assembly_check/` holds `regulation.yaml` (every number) and
+`differential.genes.tsv.gz` (one row per gene and test significant on the lead).
 
 **Every relationship in [regulation.md](regulation.md) holds**, meaning both
 assemblies give the same verdict. The last columns use only one-to-one genes
@@ -171,26 +172,32 @@ direction. Gene bodies and expression:
 | 2024 WGBS | methylation, pCO2 in females | 47 | 15 | 3 (20%) | 93% |
 | 2024 WGBS | methylation, pCO2 in males | 181 | 81 | 13 (16%) | 86% |
 | Downey-Wall | methylation, pCO2 | 97 | 55 | 23 (42%) | 98% |
+| 2020 MBD-BS | methylation, pCO2 | 76 | 40 | 11 (28%) | 37 of 40 |
+| Salinity | methylation, site LF / SL / VB | 0 / 3 / 1 | 0 / 1 / 1 | 0 / 0 / 0 | 0 of 2 |
 | DERMO | methylation, infection B / C / D | 20 / 4 / 11 | 10 / 2 / 1 | 3 / 0 / 0 | 12 of 13 |
 | 2024 WGBS | expression, pCO2 in females | 19 | 12 | 9 (75%) | 100% |
 | Downey-Wall | expression, pCO2 | 58 | 31 | 24 (77%) | 97% |
 | DERMO | expression, infection D | 71 | 46 | 18 (39%) | 93% |
 
-- **Directions agree; the significance cut does not carry over.** Treatment effects
+- **Directions agree, except in the salinity study; the significance cut does not
+  carry over.** Treatment effects
   are small, so most genes sit near the cut, and a slightly different count on
   the other assembly moves them across it.
 - **Do not rest a conclusion on one treatment-responsive methylation gene from the
   lead alone.** Look it up in `differential.genes.tsv.gz` first.
 - Genes with matching models (high support) hold more often than changed ones, in
   every test above with at least 12 comparable genes.
+- **The salinity study is too thin to judge.** Only 147 gene bodies were tested on
+  both assemblies, and only two of its four significant genes are comparable.
+  Both point the other way on the 2025 assembly. Across all 147, the effects do
+  correlate (ρ 0.45–0.74, by site), so this is a warning about those two genes,
+  not about the whole study. The models also differ by one library: 46 on the
+  lead, 45 on the check.
 - The one gene that changed both methylation and expression in the 2024 females,
   LOC111110661, is split in two on the 2025 assembly, so it counts as not
   comparable. One of the two pieces, 144627364, also changes in both there.
 
 ## Not done here
 
-- **Differential results of the studies without RNA-seq.**
-  VENKATARAMAN2020_OA_GONAD_MBDBS and JOHNSON2020_SALINITY_GILL_EPIGBS have them on
-  the lead only.
 - **The DERMO mapping gap.** The cause is unconfirmed; it needs the
   alignments.

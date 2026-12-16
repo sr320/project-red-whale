@@ -6,7 +6,14 @@ import gzip
 
 import numpy as np
 
-from whale.regulation_check import compare_test, read_tests, relationships, shared_relationships
+from whale.regulation_check import (
+    check_study,
+    compare_test,
+    differential_studies,
+    read_tests,
+    relationships,
+    shared_relationships,
+)
 
 MAP = {
     "1": {"check_gene_id": "1", "relationship": "one_to_one", "support": "high"},
@@ -69,3 +76,19 @@ def test_relationship_holds_only_with_the_same_verdict():
     out = {r["relationship"]: r["outcome"] for r in relationships(
         study(0.5, "supported", "supported"), study(0.4, "negligible", "supported"), {})}
     assert out == {"expression level": "holds", "expression noise": "assembly_dependent", "plasticity, c": "holds"}
+
+
+def test_study_without_rnaseq_is_compared_on_methylation_alone(tmp_path, monkeypatch):
+    monkeypatch.setattr("whale.regulation_check.species.lead_assembly", lambda repo: "L")
+    monkeypatch.setattr("whale.regulation_check.species.check_assemblies", lambda repo: ["C"])
+    monkeypatch.setattr("whale.regulation_check.read_map", lambda repo: [{"lead_gene_id": k, **v} for k, v in MAP.items()])
+    base = tmp_path / "data" / "studies"
+    head = ["gene_id", "diff_a", "fdr_a"]
+    _gz(base / "S" / "L" / "differential" / "main.gene_body.tsv.gz", head, [["1", "5", "0.01"], ["2", "-5", "0.01"]])
+    _gz(base / "S" / "C" / "differential" / "main.gene_body.tsv.gz", head, [["1", "4", "0.02"], ["20", "-1", "0.6"]])
+    _gz(base / "LEADONLY" / "L" / "differential" / "main.gene_body.tsv.gz", head, [["1", "5", "0.01"]])
+    assert differential_studies(tmp_path) == ["S"]
+    res = check_study(tmp_path, "S")
+    assert res["relationships"] == []
+    assert res["differential"][0]["outcomes"] == {"holds": 1, "assembly_dependent": 1, "not_comparable": 0}
+    assert (base / "S" / "assembly_check" / "differential.genes.tsv.gz").exists()

@@ -840,11 +840,11 @@ def build_regulation_cmd(out, assembly, remote, cache, offline):
 @click.option("--offline", is_flag=True, help="Fetch nothing; the isoform measure is then left out.")
 def regulation_check_cmd(remote, offline):
     """Second-assembly check of differential results and of methylation against expression
-    (PLAN.md §7, phase 8), for every study `build-regulation` covers on both assemblies. Writes
-    regulation.yaml and differential.genes.tsv.gz in data/studies/<ID>/assembly_check/; commit them."""
+    (PLAN.md §7, phase 8), for every study `build-regulation` covers on both assemblies, and of
+    differential methylation alone for studies without RNA-seq. Writes regulation.yaml and differential.genes.tsv.gz in data/studies/<ID>/assembly_check/; commit them."""
     from whale.assembly_check import AssemblyCheckError
     from whale.regulation import RegulationError, build
-    from whale.regulation_check import check_study
+    from whale.regulation_check import check_study, differential_studies
 
     repo = _repo()
     cache_dir = None if offline else Path.home() / ".cache" / "whale" / "regulation"
@@ -854,11 +854,11 @@ def regulation_check_cmd(remote, offline):
             data, tables = build(repo, repo_url=_repo_url(repo, remote), assembly=acc, cache_dir=cache_dir)
             sides.append({s["study_id"]: (s, tables[s["study_id"]]) for s in data["studies"]})
         lead, check = sides
-        for sid in lead:
-            if sid not in check:
+        for sid in [*lead, *(s for s in differential_studies(repo) if s not in lead)]:
+            if sid in lead and sid not in check:
                 click.echo(click.style(f"{sid}: not analysed on the check assembly", fg="yellow"))
                 continue
-            res = check_study(repo, sid, lead[sid], check[sid])
+            res = check_study(repo, sid, lead.get(sid), check.get(sid))
             click.echo(click.style(sid, bold=True))
             for r in res["relationships"]:
                 click.echo(f"  {r['relationship']}: {r['outcome']} (lead {r['lead'].get('verdict')}, "

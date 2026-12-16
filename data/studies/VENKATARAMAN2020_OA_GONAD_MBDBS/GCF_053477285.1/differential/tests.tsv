@@ -1,0 +1,3 @@
+job_id	analysis	units	outliers	region	genes_tested	coef	n_sig	up	down	large	lambda	note
+main	all_units	9		gene_body	19283	pco2_uatm2800	69	50	19	49	0.958	
+main	all_units	9		promoter	2343	pco2_uatm2800	12	8	4	12	1.127	

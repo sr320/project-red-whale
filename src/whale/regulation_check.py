@@ -3,6 +3,7 @@ relationships (PLAN.md §7, phase 8). `assembly_check.py` does the same for meth
 
 For one study, compares what the lead and the check assembly each give, from committed
 results (`whale differential`, `whale rnaseq-differential`) and `regulation.build` on each.
+A study without RNA-seq is compared on its differential methylation alone.
 It writes into data/studies/<ID>/assembly_check/:
 
 * regulation.yaml            each relationship on both assemblies: over all genes of each, and
@@ -199,9 +200,18 @@ def relationships(lead: dict, check: dict, shared: dict) -> list[dict]:
     return out
 
 
-def check_study(repo: Path, study_id: str, lead: tuple[dict, list[dict]], check: tuple[dict, list[dict]],
-                *, write: bool = True) -> dict:
-    """lead and check: that study's (entry, per-gene rows) from regulation.build on each assembly."""
+def differential_studies(repo: Path) -> list[str]:
+    """Studies with committed differential methylation on the lead and on the check assembly."""
+    base = Path(repo) / "data" / "studies"
+    sides = [species.lead_assembly(repo), species.check_assemblies(repo)[0]]
+    return sorted(d.name for d in base.iterdir()
+                  if all(any((d / acc / "differential").glob("*.tsv.gz")) for acc in sides))
+
+
+def check_study(repo: Path, study_id: str, lead: tuple[dict, list[dict]] | None = None,
+                check: tuple[dict, list[dict]] | None = None, *, write: bool = True) -> dict:
+    """lead and check: that study's (entry, per-gene rows) from regulation.build on each assembly.
+    Leave both out for a study without RNA-seq; its `relationships` are then empty."""
     repo = Path(repo)
     lead_asm, check_asm = species.lead_assembly(repo), species.check_assemblies(repo)[0]
     base = repo / "data" / "studies" / study_id
@@ -220,7 +230,8 @@ def check_study(repo: Path, study_id: str, lead: tuple[dict, list[dict]], check:
         "lead_assembly": lead_asm, "check_assembly": check_asm,
         "rules": {"fdr": ALPHA, "pairs": "one_to_one in the gene map only; never by GeneID",
                   "relationship_holds": "same verdict on both assemblies"},
-        "relationships": relationships(lead[0], check[0], shared_relationships(lead[1], check[1], gene_map)),
+        "relationships": relationships(lead[0], check[0], shared_relationships(lead[1], check[1], gene_map))
+        if lead and check else [],
         "differential": tests,
     }
     if write:

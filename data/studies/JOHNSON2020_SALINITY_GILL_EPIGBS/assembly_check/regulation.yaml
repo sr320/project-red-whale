@@ -1,0 +1,77 @@
+# Written by `whale regulation-check` (src/whale/regulation_check.py); do not edit.
+study_id: JOHNSON2020_SALINITY_GILL_EPIGBS
+generated_on: '2026-12-16'
+lead_assembly: GCF_002022765.2
+check_assembly: GCF_053477285.1
+rules:
+  fdr: 0.05
+  pairs: one_to_one in the gene map only; never by GeneID
+  relationship_holds: same verdict on both assemblies
+relationships: []
+differential:
+- measure: methylation gene_body
+  test: main siteLF
+  significant_lead: 0
+  significant_check: 2
+  outcomes:
+    holds: 0
+    assembly_dependent: 0
+    not_comparable: 0
+  same_direction: 0
+  genes_tested_on_both: 147
+  effect_rho: 0.599
+- measure: methylation gene_body
+  test: main siteSL
+  significant_lead: 3
+  significant_check: 0
+  outcomes:
+    holds: 0
+    assembly_dependent: 1
+    not_comparable: 2
+  same_direction: 0
+  genes_tested_on_both: 147
+  effect_rho: 0.453
+- measure: methylation gene_body
+  test: main siteVB
+  significant_lead: 1
+  significant_check: 1
+  outcomes:
+    holds: 0
+    assembly_dependent: 1
+    not_comparable: 0
+  same_direction: 0
+  genes_tested_on_both: 147
+  effect_rho: 0.744
+- measure: methylation promoter
+  test: main siteLF
+  significant_lead: 0
+  significant_check: 0
+  outcomes:
+    holds: 0
+    assembly_dependent: 0
+    not_comparable: 0
+  same_direction: 0
+  genes_tested_on_both: 5
+  effect_rho: 0.0
+- measure: methylation promoter
+  test: main siteSL
+  significant_lead: 0
+  significant_check: 0
+  outcomes:
+    holds: 0
+    assembly_dependent: 0
+    not_comparable: 0
+  same_direction: 0
+  genes_tested_on_both: 5
+  effect_rho: 1.0
+- measure: methylation promoter
+  test: main siteVB
+  significant_lead: 0
+  significant_check: 0
+  outcomes:
+    holds: 0
+    assembly_dependent: 0
+    not_comparable: 0
+  same_direction: 0
+  genes_tested_on_both: 5
+  effect_rho: 0.4
