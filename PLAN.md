@@ -500,7 +500,8 @@ Pages `landscape`, `chemistry` and `replication` in `site/atlas/`; details in
 7. **PRJNA899931 and the taxon guard.** Its runs are filed under "oyster
    metagenome", so `fetch-samplesheet` refuses them. Recommended: a named,
    per-study exception in the study YAML (the accession and the taxid it was
-   deposited under), not a second taxid in `config/species.yaml`.
+   deposited under), not a second taxid in `config/species.yaml`. Built as
+   recommended, 2026-12-16: `data_availability.taxon_exception`.
 8. **MethylRAD (PRJNA1327452).** Not bisulfite and not handled by any
    workflow. Process it with a new tag-counting step, or mark it `excluded`
    with the reason. Recommended: exclude for now; it cannot be pooled with

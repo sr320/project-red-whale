@@ -20,7 +20,9 @@ Differences from AREE (VENDORED_FROM_AREE.md):
 * Runs are filtered to methylation library strategies by default, and every
   other strategy in the project (often the paired RNA-seq) is reported, not
   silently dropped.
-* Every run must be the species in config/species.yaml (whale.species).
+* Every run must be the species in config/species.yaml (whale.species), or
+  filed under the one taxid the study YAML names in
+  data_availability.taxon_exception.
 * sample_id is the run accession, which is unique; runs that share an ENA
   experiment (one library sequenced on several lanes) share a library_id.
 * No methylKit sheet: differential analysis is downstream (PLAN.md §6.3).
@@ -37,9 +39,12 @@ import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
 
+import yaml
+
 from whale import species
 from whale.checksums import sha256_file
 from whale.net import get_text
+from whale.paths import find_repo, studies_dir
 
 ENA_PORTAL = "https://www.ebi.ac.uk/ena/portal/api/filereport"
 ENA_XML = "https://www.ebi.ac.uk/ena/browser/api/xml"
@@ -221,6 +226,24 @@ def _rel(path: Path, repo: Path | None) -> str:
     return str(path)
 
 
+def taxon_exception(study_id: str, bioproject: str, repo: Path | None = None) -> dict | None:
+    """The study's named exception to the taxon guard, or None.
+
+    A deposit can file this species' reads under another taxon (a metagenome, for
+    gut tissue). `data_availability.taxon_exception` in the study YAML names the
+    one BioProject and the one taxid that are accepted, with the reason. It covers
+    no other project, taxid or study.
+    """
+    path = studies_dir(repo or find_repo()) / f"{study_id}.yaml"
+    if not path.exists():
+        return None
+    record = yaml.safe_load(path.read_text()) or {}
+    exc = (record.get("data_availability") or {}).get("taxon_exception")
+    if not exc or exc["bioproject"] != bioproject:
+        return None
+    return {**exc, "taxid": str(exc["taxid"])}
+
+
 def build_samplesheet(
     bioproject: str,
     *,
@@ -275,11 +298,14 @@ def build_samplesheet(
             f"{dict(sorted(strategies_present.items()))}. If its methylation runs are labelled "
             "otherwise (e.g. OTHER for EM-seq), pass --library-strategy explicitly.")
 
+    exception = taxon_exception(study_id, bioproject, repo)
+    allowed = {species.taxid()} | ({exception["taxid"]} if exception else set())
     wrong_taxon = sorted(f"{r['run_accession']} ({r.get('scientific_name')}, taxid {r.get('tax_id')})"
-                         for r in runs if r.get("tax_id") != species.taxid())
+                         for r in runs if r.get("tax_id") not in allowed)
     if wrong_taxon:
         raise ENAError(f"{len(wrong_taxon)} run(s) are not {species.species_name()} "
-                       f"(taxid {species.taxid()}): {wrong_taxon[:5]}")
+                       f"(taxid {species.taxid()}): {wrong_taxon[:5]}. If the animals are, record "
+                       "data_availability.taxon_exception in the study YAML (docs/adding_a_study.md).")
 
     attrs = fetch_sample_attributes(sorted({r["sample_accession"] for r in runs}))
     run_labels = parse_run_labels(runs, label_field, label_pattern) if label_field else {}
@@ -392,6 +418,10 @@ def build_samplesheet(
         "fastq_sources": {k: sum(v == k for v in sources.values()) for k in ("fastq_ftp", "submitted_ftp")},
         "outputs": {_rel(p, repo): sha256_file(p) for p in (sheet_path, manifest_path)},
     }
+    if exception:
+        provenance["taxon_exception"] = {
+            "taxid": exception["taxid"], "reason": exception["reason"],
+            "runs": sorted(r["run_accession"] for r in runs if r.get("tax_id") == exception["taxid"])}
     if multi_run:
         provenance["libraries_with_several_runs"] = multi_run
     if shared_biosamples:

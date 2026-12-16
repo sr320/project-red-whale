@@ -61,6 +61,22 @@
      and add `--design-table <tsv> --design-join <attribute> --design-source <url>`;
      add the `design_from_paper` quality flag.
 
+   When the deposit files this species' reads under another taxon (gut tissue
+   under a metagenome, say), `fetch-samplesheet` refuses the runs. Check from
+   the deposit or paper that the animals are the right species, then name the
+   exception in the study YAML, with the `deposited_under_other_taxon` flag:
+
+   ```yaml
+   data_availability:
+     taxon_exception:
+       bioproject: PRJ…
+       taxid: <the taxid the runs are filed under>
+       reason: <how the species is known>
+   ```
+
+   It covers that BioProject and taxid in that study only, and is written to
+   `ena_provenance.json`.
+
    With the YAML valid and these three files committed,
    `whale set-status --stage registered`.
 6. **Stage FASTQ** with

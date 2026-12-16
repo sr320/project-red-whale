@@ -74,6 +74,16 @@ def validate_study(study: dict, repo: Path, *, filename_stem: str | None = None)
     for q in study["quality_flags"]:
         _check_term(errors, repo, "quality_flags", q, "quality_flags")
 
+    exc = study["data_availability"].get("taxon_exception")
+    if exc:
+        if exc["bioproject"] != study["accessions"]["bioproject"]:
+            errors.append(f"data_availability/taxon_exception is for {exc['bioproject']}, not this study's "
+                          f"{study['accessions']['bioproject']}")
+        if str(exc["taxid"]) == species.taxid(repo):
+            errors.append("data_availability/taxon_exception names this resource's own taxid: remove it")
+        if "deposited_under_other_taxon" not in study["quality_flags"]:
+            errors.append("data_availability/taxon_exception needs quality flag deposited_under_other_taxon")
+
     ids = [f["factor_id"] for f in study["factors"]]
     if len(ids) != len(set(ids)):
         errors.append("factors: factor_id values must be unique")
