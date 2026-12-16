@@ -1,0 +1,156 @@
+# Written by `whale regulation-check` (src/whale/regulation_check.py); do not edit.
+study_id: DOWNEYWALL2020_OA_MANTLE_MBDBS
+generated_on: '2026-12-16'
+lead_assembly: GCF_002022765.2
+check_assembly: GCF_053477285.1
+rules:
+  fdr: 0.05
+  pairs: one_to_one in the gene map only; never by GeneID
+  relationship_holds: same verdict on both assemblies
+relationships:
+- relationship: expression level
+  lead:
+    genes: 34248
+    rho: 0.426
+    verdict: positive
+  check:
+    genes: 31694
+    rho: 0.422
+    verdict: positive
+  shared_genes:
+    genes: 20009
+    lead: 0.47
+    check: 0.473
+  outcome: holds
+- relationship: expression noise
+  lead:
+    genes: 24402
+    partial_rho: -0.359
+    verdict: supported
+  check:
+    genes: 21614
+    partial_rho: -0.401
+    verdict: supported
+  shared_genes:
+    genes: 15029
+    lead: -0.43
+    check: -0.452
+  outcome: holds
+- relationship: isoform diversity
+  lead:
+    genes: 8531
+    partial_rho: -0.026
+    verdict: negligible
+  check:
+    genes: 8506
+    partial_rho: -0.034
+    verdict: negligible
+  shared_genes:
+    genes: 4232
+    lead: -0.035
+    check: -0.028
+  outcome: holds
+- relationship: plasticity, pco22600_uatm
+  lead:
+    genes: 24360
+    partial_rho: -0.194
+    shuffle_p: 0.8308
+    verdict: no more than noise
+  check:
+    genes: 22316
+    partial_rho: -0.217
+    shuffle_p: 0.8756
+    verdict: no more than noise
+  outcome: holds
+- relationship: co-change, pco22600_uatm
+  lead:
+    genes: 20720
+    dm: 82
+    de: 35
+    both: 0
+    verdict: too few changed genes to test
+  check:
+    genes: 19666
+    dm: 105
+    de: 71
+    both: 0
+    verdict: too few changed genes to test
+  outcome: holds
+differential:
+- measure: methylation gene_body
+  test: interaction pco22600 uatm:exposure_day80
+  significant_lead: 20
+  significant_check: 23
+  outcomes:
+    holds: 3
+    assembly_dependent: 6
+    not_comparable: 11
+  same_direction: 8
+  genes_tested_on_both: 14570
+  effect_rho: 0.575
+- measure: methylation gene_body
+  test: main pco22600 uatm
+  significant_lead: 97
+  significant_check: 124
+  outcomes:
+    holds: 23
+    assembly_dependent: 32
+    not_comparable: 42
+  same_direction: 54
+  genes_tested_on_both: 14570
+  effect_rho: 0.597
+- measure: methylation gene_body
+  test: main exposure_day80
+  significant_lead: 50
+  significant_check: 32
+  outcomes:
+    holds: 12
+    assembly_dependent: 17
+    not_comparable: 21
+  same_direction: 28
+  genes_tested_on_both: 14570
+  effect_rho: 0.554
+- measure: methylation promoter
+  test: interaction pco22600 uatm:exposure_day80
+  significant_lead: 8
+  significant_check: 2
+  outcomes:
+    holds: 0
+    assembly_dependent: 3
+    not_comparable: 5
+  same_direction: 3
+  genes_tested_on_both: 1201
+  effect_rho: 0.536
+- measure: methylation promoter
+  test: main pco22600 uatm
+  significant_lead: 8
+  significant_check: 18
+  outcomes:
+    holds: 0
+    assembly_dependent: 4
+    not_comparable: 4
+  same_direction: 4
+  genes_tested_on_both: 1201
+  effect_rho: 0.549
+- measure: methylation promoter
+  test: main exposure_day80
+  significant_lead: 5
+  significant_check: 6
+  outcomes:
+    holds: 1
+    assembly_dependent: 2
+    not_comparable: 2
+  same_direction: 2
+  genes_tested_on_both: 1201
+  effect_rho: 0.505
+- measure: expression
+  test: pco22600_uatm
+  significant_lead: 58
+  significant_check: 88
+  outcomes:
+    holds: 24
+    assembly_dependent: 7
+    not_comparable: 27
+  same_direction: 30
+  genes_tested_on_both: 17371
+  effect_rho: 0.819

@@ -1,0 +1,200 @@
+# Written by `whale regulation-check` (src/whale/regulation_check.py); do not edit.
+study_id: VENKATARAMAN2024_PCO2_GONAD_WGBS
+generated_on: '2026-12-16'
+lead_assembly: GCF_002022765.2
+check_assembly: GCF_053477285.1
+rules:
+  fdr: 0.05
+  pairs: one_to_one in the gene map only; never by GeneID
+  relationship_holds: same verdict on both assemblies
+relationships:
+- relationship: expression level
+  lead:
+    genes: 37516
+    rho: 0.633
+    verdict: positive
+  check:
+    genes: 33560
+    rho: 0.622
+    verdict: positive
+  shared_genes:
+    genes: 21168
+    lead: 0.684
+    check: 0.688
+  outcome: holds
+- relationship: expression noise
+  lead:
+    genes: 25987
+    partial_rho: -0.301
+    verdict: supported
+  check:
+    genes: 22904
+    partial_rho: -0.353
+    verdict: supported
+  shared_genes:
+    genes: 15359
+    lead: -0.363
+    check: -0.39
+  outcome: holds
+- relationship: isoform diversity
+  lead:
+    genes: 7538
+    partial_rho: -0.037
+    verdict: negligible
+  check:
+    genes: 7640
+    partial_rho: -0.027
+    verdict: negligible
+  shared_genes:
+    genes: 3800
+    lead: -0.014
+    check: -0.012
+  outcome: holds
+- relationship: plasticity, exposureexposed
+  lead:
+    genes: 18248
+    partial_rho: -0.267
+    shuffle_p: 0.6816
+    verdict: no more than noise
+  check:
+    genes: 16971
+    partial_rho: -0.295
+    shuffle_p: 0.6766
+    verdict: no more than noise
+  outcome: holds
+- relationship: co-change, exposureexposed
+  lead:
+    genes: 24401
+    dm: 32
+    de: 19
+    both: 1
+    verdict: too few changed genes to test
+  check:
+    genes: 22196
+    dm: 24
+    de: 33
+    both: 1
+    verdict: too few changed genes to test
+  outcome: holds
+differential:
+- measure: methylation gene_body
+  test: exposure.female exposureexposed
+  significant_lead: 47
+  significant_check: 37
+  outcomes:
+    holds: 3
+    assembly_dependent: 12
+    not_comparable: 32
+  same_direction: 14
+  genes_tested_on_both: 20994
+  effect_rho: 0.541
+- measure: methylation gene_body
+  test: exposure.male exposureexposed
+  significant_lead: 181
+  significant_check: 131
+  outcomes:
+    holds: 13
+    assembly_dependent: 68
+    not_comparable: 100
+  same_direction: 70
+  genes_tested_on_both: 21153
+  effect_rho: 0.477
+- measure: methylation gene_body
+  test: interaction exposureexposed:sexmale
+  significant_lead: 47
+  significant_check: 19
+  outcomes:
+    holds: 3
+    assembly_dependent: 14
+    not_comparable: 30
+  same_direction: 16
+  genes_tested_on_both: 20777
+  effect_rho: 0.547
+- measure: methylation gene_body
+  test: main exposureexposed
+  significant_lead: 23
+  significant_check: 8
+  outcomes:
+    holds: 0
+    assembly_dependent: 10
+    not_comparable: 13
+  same_direction: 9
+  genes_tested_on_both: 20777
+  effect_rho: 0.556
+- measure: methylation gene_body
+  test: main sexmale
+  significant_lead: 9351
+  significant_check: 8544
+  outcomes:
+    holds: 5628
+    assembly_dependent: 1046
+    not_comparable: 2677
+  same_direction: 6518
+  genes_tested_on_both: 20777
+  effect_rho: 0.814
+- measure: methylation promoter
+  test: exposure.female exposureexposed
+  significant_lead: 5
+  significant_check: 12
+  outcomes:
+    holds: 0
+    assembly_dependent: 0
+    not_comparable: 5
+  same_direction: 0
+  genes_tested_on_both: 18251
+  effect_rho: 0.413
+- measure: methylation promoter
+  test: exposure.male exposureexposed
+  significant_lead: 94
+  significant_check: 60
+  outcomes:
+    holds: 11
+    assembly_dependent: 40
+    not_comparable: 43
+  same_direction: 40
+  genes_tested_on_both: 18663
+  effect_rho: 0.405
+- measure: methylation promoter
+  test: interaction exposureexposed:sexmale
+  significant_lead: 7
+  significant_check: 12
+  outcomes:
+    holds: 1
+    assembly_dependent: 2
+    not_comparable: 4
+  same_direction: 3
+  genes_tested_on_both: 17705
+  effect_rho: 0.477
+- measure: methylation promoter
+  test: main exposureexposed
+  significant_lead: 4
+  significant_check: 0
+  outcomes:
+    holds: 0
+    assembly_dependent: 1
+    not_comparable: 3
+  same_direction: 1
+  genes_tested_on_both: 17705
+  effect_rho: 0.437
+- measure: methylation promoter
+  test: main sexmale
+  significant_lead: 1358
+  significant_check: 1532
+  outcomes:
+    holds: 502
+    assembly_dependent: 362
+    not_comparable: 494
+  same_direction: 739
+  genes_tested_on_both: 17705
+  effect_rho: 0.497
+- measure: expression
+  test: exposureexposed
+  significant_lead: 19
+  significant_check: 35
+  outcomes:
+    holds: 9
+    assembly_dependent: 3
+    not_comparable: 7
+  same_direction: 12
+  genes_tested_on_both: 15095
+  effect_rho: 0.85

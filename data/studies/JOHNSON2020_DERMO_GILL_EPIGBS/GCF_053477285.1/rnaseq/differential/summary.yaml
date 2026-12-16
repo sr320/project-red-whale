@@ -1,0 +1,53 @@
+# Written by `whale rnaseq-differential` (src/whale/rnaseq_differential.py, workflows/differential/deseq2.R).
+study_id: JOHNSON2020_DERMO_GILL_EPIGBS
+generated_on: '2026-12-16'
+genome_assembly: GCF_053477285.1
+method:
+  test: DESeq2 negative binomial GLM, Wald test per contrast
+  deseq2_version: 1.50.2
+  container: quay.io/biocontainers/bioconductor-deseq2:1.50.2--r45ha27e39d_0
+  counts: Salmon gene counts rounded, with each sample's average transcript length
+    as offset; libraries of one BioSample summed into one sample
+  models: one DESeq2 model
+  filter: genes with >= 10 reads in >= 3 samples of the set
+  fdr: Benjamini-Hochberg with DESeq2's independent filtering; significant at < 0.05
+  shrinkage: lfcShrink(type = 'normal') for log2fc_shrunk
+formula: ~ group
+libraries: 40
+samples: 40
+groups:
+  g0: 16
+  g1: 8
+  g2: 8
+  g3: 8
+contrasts:
+- contrast_id: infectionB
+  label: infection B
+  reference: infection A
+  methylation_coef: infectionB
+  genes_fitted: 15972
+  genes_tested: 15971
+  fdr_lt_0.05: 2
+  up: 0
+  down: 2
+  and_abs_log2fc_ge_1: 2
+- contrast_id: infectionC
+  label: infection C
+  reference: infection A
+  methylation_coef: infectionC
+  genes_fitted: 15972
+  genes_tested: 15971
+  fdr_lt_0.05: 1
+  up: 1
+  down: 0
+  and_abs_log2fc_ge_1: 1
+- contrast_id: infectionD
+  label: infection D
+  reference: infection A
+  methylation_coef: infectionD
+  genes_fitted: 15972
+  genes_tested: 15971
+  fdr_lt_0.05: 42
+  up: 27
+  down: 15
+  and_abs_log2fc_ge_1: 29

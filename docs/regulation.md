@@ -36,6 +36,10 @@ lead). The code comes from White Whale; what was changed is in
 Counts under co-change are genes tested on both sides. They are lower than each
 test's own totals.
 
+**These hold on the 2025 assembly.** Every verdict in the table is the same there;
+see [assembly_check.md](assembly_check.md), which also shows that single
+treatment-responsive genes are much less stable.
+
 ## Which studies, and how they are paired
 
 A study is analysed when its gene tables are SNP-masked, its RNA-seq is

@@ -394,8 +394,20 @@ the gene map, per gene; the report is `docs/assembly_check.md`.
   further.
 - DERMO epiGBS maps 19 points lower on the 2025 assembly. The cause is not
   established.
-- The lead stays C_virginica-3.0. Differential results and Goal 2 are still to
-  be checked.
+- The lead stays C_virginica-3.0.
+
+### Phase 8 results, differential and expression (2026-12-16)
+
+`whale regulation-check`, for the three studies with RNA-seq; details in
+`docs/assembly_check.md`.
+
+- Every methylation-expression relationship gives the same verdict on both
+  assemblies.
+- Individual genes are less stable. Of comparable genes whose gene-body
+  methylation responds to pCO2 on the lead, 16–42% are also significant on the
+  check assembly, though 86–98% change in the same direction. Sex differences
+  hold for 84%.
+- Still to check: differential results of VENKATARAMAN2020 and the salinity study.
 
 ---
 

@@ -1,0 +1,76 @@
+# Written by `whale differential` (src/whale/differential.py, workflows/differential/dss.R).
+study_id: JOHNSON2020_DERMO_GILL_EPIGBS
+generated_on: '2026-12-16'
+genome_assembly: GCF_053477285.1
+snp_mask: GCF_053477285.1.snpmask.v1
+gene_tables_from_run: festering_galileo
+method:
+  test: DSS beta-binomial regression (DMLfit.multiFactor, Wald test per coefficient)
+  dss_version: 2.58.0
+  container: quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0
+  site: 'one gene: its summed methylated and total calls in the region'
+  filter:
+    min_cpgs: 5
+    min_calls: 10
+    every_unit: true
+  fdr: Benjamini-Hochberg within each job, region and coefficient; significant at
+    < 0.05
+  units: libraries of one BioSample summed into one unit
+  sensitivity: repeated without units more than 3 SD from the mean on gene-body PC1
+    or PC2
+quality_flags:
+- rrbs_subset
+- no_spike_in
+units: 27
+skipped: []
+jobs:
+- job_id: main
+  model: main
+  formula: ~ infection
+  stratum: null
+  units: 27
+  all_units:
+    units: 27
+    regions:
+      gene_body:
+        genes_tested: 5180
+        tests:
+          infectionB:
+            fdr_lt_0.05: 33
+            lambda: 1.249
+            up: 24
+            down: 9
+            and_abs_diff_ge_10: 14
+          infectionC:
+            fdr_lt_0.05: 8
+            lambda: 1.192
+            up: 3
+            down: 5
+            and_abs_diff_ge_10: 5
+          infectionD:
+            fdr_lt_0.05: 4
+            lambda: 1.295
+            up: 1
+            down: 3
+            and_abs_diff_ge_10: 2
+      promoter:
+        genes_tested: 444
+        tests:
+          infectionB:
+            fdr_lt_0.05: 2
+            lambda: 0.819
+            up: 2
+            down: 0
+            and_abs_diff_ge_10: 1
+          infectionC:
+            fdr_lt_0.05: 6
+            lambda: 0.948
+            up: 5
+            down: 1
+            and_abs_diff_ge_10: 6
+          infectionD:
+            fdr_lt_0.05: 2
+            lambda: 1.02
+            up: 0
+            down: 2
+            and_abs_diff_ge_10: 1

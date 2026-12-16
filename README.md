@@ -121,6 +121,10 @@ phases 6 and 8 have begun ([PLAN.md §7](PLAN.md)):
 - **Phase 8, second-assembly check, part 1.** `whale assembly-check`
   compares methylation level per library and per gene between the two
   assemblies for all six summarized studies ([docs/assembly_check.md](docs/assembly_check.md)).
+- **Phase 8, part 2.** `whale regulation-check`, for the three studies with
+  RNA-seq: every methylation-expression result holds on both assemblies. Single
+  treatment-responsive methylation genes mostly keep their direction but often
+  lose significance.
 
 Still to do:
 
@@ -129,8 +133,8 @@ Still to do:
   groups, and its libraries have about 1 M read pairs each; waiting on the
   submitters for the design and whether deeper data exist.
 - **Phase 7, cross-study views:** not started.
-- **Phase 8:** differential methylation on the check assembly, then comparing
-  differential and expression results between the two assemblies.
+- **Phase 8:** differential methylation on the check assembly for
+  `VENKATARAMAN2020_OA_GONAD_MBDBS` and `JOHNSON2020_SALINITY_GILL_EPIGBS`.
 
 The data host directory in `data/data_host.yaml` is on gannet. Methylomes
 are uploaded there from klone, and one was downloaded back and checked
