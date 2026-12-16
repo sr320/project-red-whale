@@ -1,0 +1,33 @@
+# Written by `whale regulation-check` (src/whale/regulation_check.py); do not edit.
+study_id: VENKATARAMAN2020_OA_GONAD_MBDBS
+generated_on: '2026-12-16'
+lead_assembly: GCF_002022765.2
+check_assembly: GCF_053477285.1
+rules:
+  fdr: 0.05
+  pairs: one_to_one in the gene map only; never by GeneID
+  relationship_holds: same verdict on both assemblies
+relationships: []
+differential:
+- measure: methylation gene_body
+  test: main pco2_uatm2800
+  significant_lead: 76
+  significant_check: 69
+  outcomes:
+    holds: 11
+    assembly_dependent: 29
+    not_comparable: 36
+  same_direction: 37
+  genes_tested_on_both: 11818
+  effect_rho: 0.525
+- measure: methylation promoter
+  test: main pco2_uatm2800
+  significant_lead: 9
+  significant_check: 12
+  outcomes:
+    holds: 1
+    assembly_dependent: 4
+    not_comparable: 4
+  same_direction: 4
+  genes_tested_on_both: 623
+  effect_rho: 0.679

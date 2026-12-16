@@ -1,0 +1,14 @@
+job_id	analysis	region	coef	gene_id	symbol	mean_pct	diff	fdr
+main	all_units	gene_body	siteLF	111133631	LOC111133631	21.44	10.94	0.04068
+main	all_units	gene_body	siteLF	144621966	LOC144621966	2.1	-6.2	0.02263
+main	all_units	gene_body	siteVB	144621966	LOC144621966	2.1	-5.83	0.004327
+main	without_pca_outliers	gene_body	siteLF	144621966	LOC144621966	2.15	-7.06	0.01701
+main	without_pca_outliers	gene_body	siteSL	111100399	LOC111100399	36.71	29.57	0.04715
+main	without_pca_outliers	gene_body	siteSL	144622846	LOC144622846	71.01	12.91	0.04715
+main	without_pca_outliers	gene_body	siteSL	111137415	LOC111137415	86.81	10.22	0.04715
+main	without_pca_outliers	gene_body	siteVB	111123471	LOC111123471	1.42	-4.4	0.03479
+main	without_pca_outliers	gene_body	siteVB	144622846	LOC144622846	71.01	11.6	0.03479
+main	without_pca_outliers	gene_body	siteVB	111126717	LOC111126717	33.04	-24.57	0.03479
+main	without_pca_outliers	gene_body	siteVB	144625121	LOC144625121	35.69	-25.02	0.03884
+main	without_pca_outliers	gene_body	siteVB	111137415	LOC111137415	86.81	8.36	0.03479
+main	without_pca_outliers	gene_body	siteVB	144621966	LOC144621966	2.15	-6.69	0.003178

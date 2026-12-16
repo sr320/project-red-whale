@@ -398,8 +398,8 @@ the gene map, per gene; the report is `docs/assembly_check.md`.
 
 ### Phase 8 results, differential and expression (2026-12-16)
 
-`whale regulation-check`, for the three studies with RNA-seq; details in
-`docs/assembly_check.md`.
+`whale regulation-check`, for the five studies with differential results (three
+with RNA-seq); details in `docs/assembly_check.md`.
 
 - Every methylation-expression relationship gives the same verdict on both
   assemblies.
@@ -407,7 +407,8 @@ the gene map, per gene; the report is `docs/assembly_check.md`.
   methylation responds to pCO2 on the lead, 16–42% are also significant on the
   check assembly, though 86–98% change in the same direction. Sex differences
   hold for 84%.
-- Still to check: differential results of VENKATARAMAN2020 and the salinity study.
+- The salinity study is too thin to judge: two comparable significant genes,
+  neither of which holds.
 
 ---
 

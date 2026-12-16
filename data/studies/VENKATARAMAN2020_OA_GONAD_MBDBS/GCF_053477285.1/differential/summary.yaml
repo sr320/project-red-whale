@@ -1,0 +1,52 @@
+# Written by `whale differential` (src/whale/differential.py, workflows/differential/dss.R).
+study_id: VENKATARAMAN2020_OA_GONAD_MBDBS
+generated_on: '2026-12-16'
+genome_assembly: GCF_053477285.1
+snp_mask: GCF_053477285.1.snpmask.v1
+gene_tables_from_run: kickass_minsky
+method:
+  test: DSS beta-binomial regression (DMLfit.multiFactor, Wald test per coefficient)
+  dss_version: 2.58.0
+  container: quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0
+  site: 'one gene: its summed methylated and total calls in the region'
+  filter:
+    min_cpgs: 5
+    min_calls: 10
+    every_unit: true
+  fdr: Benjamini-Hochberg within each job, region and coefficient; significant at
+    < 0.05
+  units: libraries of one BioSample summed into one unit
+  sensitivity: repeated without units more than 3 SD from the mean on gene-body PC1
+    or PC2
+quality_flags:
+- mbd_enriched
+- no_spike_in
+units: 9
+skipped: []
+jobs:
+- job_id: main
+  model: main
+  formula: ~ pco2_uatm
+  stratum: null
+  units: 9
+  all_units:
+    units: 9
+    regions:
+      gene_body:
+        genes_tested: 19283
+        tests:
+          pco2_uatm2800:
+            fdr_lt_0.05: 69
+            lambda: 0.958
+            up: 50
+            down: 19
+            and_abs_diff_ge_10: 49
+      promoter:
+        genes_tested: 2343
+        tests:
+          pco2_uatm2800:
+            fdr_lt_0.05: 12
+            lambda: 1.127
+            up: 8
+            down: 4
+            and_abs_diff_ge_10: 12
