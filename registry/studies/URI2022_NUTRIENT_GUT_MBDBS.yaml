@@ -14,7 +14,8 @@ accessions:
   other: null
 citation: null
 species: Crassostrea virginica
-population: null
+population: 'Farmed oysters from a farm in Point Judith Pond, Rhode Island; deployed at Billington Cove, head of
+  the pond'
 original_assembly: null
 chemistry: mbd_bs
 library_layout: paired
@@ -22,7 +23,7 @@ platform: Illumina NovaSeq 6000
 samples:
   n_runs: 12
   n_libraries: 12
-  sample_unit: unknown
+  sample_unit: individual
   pool_size: null
   tissues:
   - other
@@ -33,8 +34,22 @@ paired_rnaseq:
   relationship: same_animals
   bioproject: PRJNA899931
   notes: '12 RNA-seq runs in the same BioProject; all 12 BioSamples are shared with the 12 MBD-BS libraries.
-    From the deposit only: no paper to confirm it.'
-factors: []
+    DNA and RNA were co-extracted from one gut piece per oyster (sr320/project-pink-duck). Total RNA in two batches
+    of different depth, NS (34-48 M pairs) and DB (11-13 M), three control and three enriched oysters in each.'
+factors:
+- factor_id: treatment
+  factor_original: 'Nutrient enrichment: Milorganite slow-release fertilizer pellets in the bucket, aiming for 20 uM
+    added inorganic nitrogen, against ambient. From the key in sr320/project-pink-duck; the deposit says only
+    "enriched and control nutrient level treatments".'
+  factor_standardized: other
+  levels: [control, enriched]
+  reference_level: control
+- factor_id: bucket
+  factor_original: 'Mesh-sided 5-gallon bucket holding 30 oysters, the unit the treatment was applied to; three oysters
+    per bucket sampled. Number in the sample name (BC.7.1 is bucket 7). Buckets 7 and 9 control, 11 and 12 enriched.'
+  factor_standardized: none
+  levels: ['7', '9', '11', '12']
+  reference_level: null
 goals:
 - 1
 - 2
@@ -43,13 +58,24 @@ data_availability:
   fastq_size_gb: 5.0
   published_dml_dmr_tables: null
   access_notes: 'Run counts and sizes: ENA portal API, read_run, 2026-12-01.'
+  taxon_exception:
+    bioproject: PRJNA899931
+    taxid: 1541066
+    reason: 'Gut tissue of C. virginica, filed as "oyster metagenome" with the microbial data: BioSample attribute
+      host is Crassostrea virginica, and so are the experiment titles.'
 quality_flags:
 - mbd_enriched
 - no_spike_in
 - unpublished
 - deposited_under_other_taxon
-limitations: Unpublished; deposited under a metagenome taxon; gut tissue with microbial DNA; shallow (5
-  GB for 12 libraries).
+- confounded_design
+- design_from_paper
+- low_replication
+- sex_unknown
+limitations: 'Very shallow (0.86-1.54 M read pairs a library), so per-CpG tests are not possible; gene-level summaries only.
+  Two buckets per treatment, so oysters within a bucket are not independent replicates. Treatment is confounded with
+  library order (HPB1-6 control, HPB7-12 enriched) and with position (groups about 10 m apart). Gut tissue with microbial
+  DNA. Unpublished; deposited under a metagenome taxon.'
 provenance:
   registered_by: Phase 1 sweep (Claude, for S. Roberts)
   date_registered: '2026-12-01'
@@ -58,6 +84,17 @@ provenance:
     Every run is deposited under the taxon ''oyster metagenome'' (taxid 1541066), not C. virginica, so
     a search by species misses it and `whale fetch-samplesheet` refuses it. It cannot be staged until
     the taxon guard allows a named exception. No paper found. Tissue is gut (''other'' in tissue.yaml).
-    Gut tissue carries microbial DNA: expect lower mapping.'
+    Gut tissue carries microbial DNA: expect lower mapping.
+
+    2026-12-16: design, tissue handling and sequencing taken from sr320/project-pink-duck (commit 6950139), a Roberts Lab
+    reanalysis of this BioProject; its sources are Hamilton (2018), Stevick (2019) and the Putnam lab. The key is
+    committed as design.tsv; its run, library and sample names were checked against ENA. NS and DB in the sample titles
+    are the two RNA-seq batches, not the treatment. Deployed 8 June 2017, sampled August 2017. Oysters were about 3.5 cm
+    juveniles when deployed and 74-100 mm long when sampled, so life stage is left empty. Library: MBD capture, Pico
+    Methyl-Seq (non-directional), 2x300 bp on one flow cell; ENA reports about 600 bases per pair, which no NovaSeq 6000
+    run of 2022 gives, so the deposited instrument label is probably wrong. The deposit is probably all the sequencing.
+    Run at the request of S. Roberts although every library is expected to miss the mbd_bs gate of 500,000 CpGs at >=5x:
+    project-pink-duck had 1.39-1.98 M CpG calls a library, at most about 396,000 CpGs at 5x.'
   source_links:
   - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA899931
+  - https://github.com/sr320/project-pink-duck

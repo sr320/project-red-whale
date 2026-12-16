@@ -1,0 +1,74 @@
+{
+  "study_id": "URI2022_NUTRIENT_GUT_MBDBS",
+  "bioproject": "PRJNA899931",
+  "date_generated": "2026-12-16",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA899931&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "treatment"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 12,
+    "RNA-Seq": 12
+  },
+  "n_runs": 12,
+  "n_libraries": 12,
+  "n_biosamples": 12,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina NovaSeq 6000"
+  ],
+  "group_sizes_runs": {
+    "control": 6,
+    "enriched": 6
+  },
+  "group_sizes_libraries": {
+    "control": 6,
+    "enriched": 6
+  },
+  "min_group_libraries": 6,
+  "total_fastq_bytes": 5014177767,
+  "fastq_sources": {
+    "fastq_ftp": 12,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/URI2022_NUTRIENT_GUT_MBDBS/samplesheet.tsv": "6bf29e5337c43cc553620443dd96a42510c9a4db97d0309ea435b6706d019fb8",
+    "data/studies/URI2022_NUTRIENT_GUT_MBDBS/fastq_manifest.tsv": "5f5954cb2ff3eb623592bf9e488daa307d78dedb4eae7494593db287d8c58b9c"
+  },
+  "taxon_exception": {
+    "taxid": "1541066",
+    "reason": "Gut tissue of C. virginica, filed as \"oyster metagenome\" with the microbial data: BioSample attribute host is Crassostrea virginica, and so are the experiment titles.",
+    "runs": [
+      "SRR22311352",
+      "SRR22311353",
+      "SRR22311354",
+      "SRR22311355",
+      "SRR22311356",
+      "SRR22311357",
+      "SRR22311358",
+      "SRR22311359",
+      "SRR22311360",
+      "SRR22311361",
+      "SRR22311362",
+      "SRR22311363"
+    ]
+  },
+  "design_table": {
+    "path": "data/studies/URI2022_NUTRIENT_GUT_MBDBS/design.tsv",
+    "sha256": "7d2d0682f6aae91eb7c5333a7fd82748af69ade1d98f1fc20254467ac2d3205b",
+    "join_attribute": "sample_title",
+    "source": "https://github.com/sr320/project-pink-duck/blob/6950139bc7bcf4fa7dbb9ec97e713bdaf860c7b1/metadata/samples.tsv"
+  },
+  "runs_not_kept": {
+    "RNA-Seq": 12
+  }
+}
