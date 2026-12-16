@@ -1,0 +1,2 @@
+contrast_id	set	group	reference_group	label	reference_label	methylation_coef	formula
+pco22600_uatm		g1	g0	2600 uatm	500 uatm	pco22600 uatm	~ exposure_day + group

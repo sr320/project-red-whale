@@ -38,6 +38,7 @@ from whale.regulation import (
     opportunity_test,
     partial_spearman,
     plasticity_test,
+    pooled_cochange,
     random_effects,
     two_lines,
     write,
@@ -374,7 +375,7 @@ def test_cochange_finds_enrichment_and_directions():
     assert t["table"] == [[30, 10], [30, 1930]] and t["verdict"] == "enriched" and t["odds_ratio"] > 50
     assert t["directions"] == {"hyper_up": 0, "hyper_down": 30, "hypo_up": 0, "hypo_down": 0}
     none = cochange(mdiff, np.full(n, 0.9), mdiff, lfc, rfdr, lfc)
-    assert none["dm"] == 0 and none["verdict"] == "no enrichment"
+    assert none["dm"] == 0 and none["verdict"] == "too few changed genes to test" and "odds_ratio" not in none
 
 
 def test_plasticity_test_supports_larger_change_in_less_methylated_genes():
@@ -458,8 +459,10 @@ def test_change_reports_cochange_and_plasticity(repo):
     gb = c["cochange"]["gene_body"]
     assert gb["table"][0] == [20, 5] and gb["verdict"] == "enriched"
     assert gb["directions"]["hypo_up"] + gb["directions"]["hypo_down"] == 20
-    assert c["plasticity"]["verdict"] == "supported" and "with_noise" in c["plasticity"]
-    assert data["cochange_pooled"]["gene_body"] == {"studies": 1, "reason": "needs at least 3 studies"}
+    # the fixture's fold changes are made up and its TPMs hold no group difference, only noise
+    assert c["plasticity"]["verdict"] == "no more than noise"
+    assert "with_noise" in c["plasticity"]
+    assert data["cochange_pooled"]["gene_body"] == {"studies": 1, "reason": "needs at least 3 base-resolution studies with enough changed genes"}
     row = tables["P2020_X_WGBS"][0]
     assert {"heatH.log2fc", "heatH.expr_fdr", "heatH.gene_body_diff", "heatH.promoter_fdr"} <= set(row)
     assert any("differentially methylated genes" in h for h in data["headline"])
@@ -472,7 +475,7 @@ def test_change_without_differential_results(repo):
     data, _ = build(repo)
     (c,) = data["studies"][0]["change"]["contrasts"]
     assert c["cochange"] is None and "whale differential" in c["cochange_reason"]
-    assert c["plasticity"]["verdict"] == "supported"
+    assert c["plasticity"]["partial_rho"] < 0
 
 
 def test_rnaseq_differential_cli_plan(repo, monkeypatch):
@@ -649,3 +652,45 @@ def test_deseq2_container_ignores_the_users_r_startup_files(repo):
     cmd = command(repo, "P2020_X_WGBS", "apptainer")
     assert "R_ENVIRON_USER=/dev/null" in cmd and "R_PROFILE_USER=/dev/null" in cmd
     assert cmd[-1] == f"data/studies/P2020_X_WGBS/{LEAD}/rnaseq/differential"
+
+
+# --------------------------------------------------------------------------- results that must not be over-read
+
+def test_one_shared_gene_is_not_enrichment():
+    n = 20000
+    mfdr, rfdr, x = np.full(n, 0.9), np.full(n, 0.9), np.random.default_rng(1).normal(size=n)
+    mfdr[:30], rfdr[29:49] = 0.01, 0.01                  # 30 DMGs, 20 DEGs, one in both; 0.03 expected
+    t = cochange(x, mfdr, x, x, rfdr, x)
+    assert t["table"][0] == [1, 29] and t["verdict"] == "too few changed genes to test" and "p" not in t
+
+
+def test_a_tiny_rho_over_many_genes_is_negligible():
+    rng = np.random.default_rng(2)
+    meth, expr = rng.uniform(0, 100, 30000), rng.uniform(0, 8, 30000)
+    t = opportunity_test(meth, rng.normal(size=30000) - 0.0012 * meth, expr)
+    assert t["p"] < 0.05 and t["partial_rho"] < 0 and t["verdict"] == "negligible"
+
+
+@pytest.mark.parametrize("effect, verdict", [(0.0, "no more than noise"), (2.0, "supported")])
+def test_plasticity_needs_more_than_replicate_noise(effect, verdict):
+    """Noise falls with methylation in both cases; only with an effect do the groups really differ."""
+    rng = np.random.default_rng(6)
+    n = 3000
+    meth, expr = rng.uniform(0, 90, n), rng.uniform(4, 8, n)
+    room = (1.2 - meth / 100)[:, None]
+    treated = np.arange(16) < 8
+    logx = expr[:, None] + rng.normal(0, 0.5, (n, 16)) * room
+    logx[:, treated] += effect * rng.choice([-1, 1], (n, 1)) * room
+    lfc = logx[:, treated].mean(1) - logx[:, ~treated].mean(1)
+    t = plasticity_test(meth, np.full(n, 100.0), lfc, lfc, expr, labels=(logx, treated, np.array(["a", "b"] * 8)))
+    assert t["partial_rho"] < -0.1 and t["verdict"] == verdict
+    assert t["permutation"]["null_median"] < -0.1
+
+
+def test_mbd_bs_is_never_pooled():
+    table = {"gene_body": {"log_or": 1.0, "log_or_se": 0.2}}
+    def study(i, tier):
+        return {"study_id": f"S{i}", "tier": tier, "change": {"contrasts": [{"contrast_id": "c", "cochange": table}]}}
+    two = [study(1, "base_resolution"), study(2, "base_resolution")]
+    assert pooled_cochange([*two, study(3, "enriched_base_resolution")])["gene_body"]["studies"] == 2
+    assert pooled_cochange([*two, study(3, "base_resolution")])["gene_body"]["odds_ratio"] > 1

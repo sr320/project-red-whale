@@ -56,7 +56,7 @@ the SNP mask and enrichment workflows take one assembly per run.
 
 ## Status
 
-As of 2026-12-15, phases 0 to 4 are done, phase 5 has one study left, and
+As of 2026-12-16, phases 0 to 4 are done, phase 5 has one study left, and
 phases 6 and 8 have begun ([PLAN.md §7](PLAN.md)):
 
 - **Phase 1, registry.** Eight studies are registered in `registry/studies/`;
@@ -114,6 +114,10 @@ phases 6 and 8 have begun ([PLAN.md §7](PLAN.md)):
   `VENKATARAMAN2024_PCO2_GONAD_WGBS` all 16 female libraries pass; the 10
   male libraries are left out of expression analysis because their reads are
   largely genomic DNA (see the limitations in its registry file).
+- **Phase 6, methylation against expression.** On the lead assembly, more
+  methylated genes are more expressed and vary less between animals in all
+  three studies. Too few genes change under treatment to say whether the two
+  change together ([docs/regulation.md](docs/regulation.md)).
 - **Phase 8, second-assembly check, part 1.** `whale assembly-check`
   compares methylation level per library and per gene between the two
   assemblies for all six summarized studies ([docs/assembly_check.md](docs/assembly_check.md)).
@@ -124,8 +128,6 @@ Still to do:
   under "oyster metagenome", the deposit does not label the treatment
   groups, and its libraries have about 1 M read pairs each; waiting on the
   submitters for the design and whether deeper data exist.
-- **Phase 6:** the analyses relating methylation to expression, per study and
-  then pooled.
 - **Phase 7, cross-study views:** not started.
 - **Phase 8:** differential methylation on the check assembly, then comparing
   differential and expression results between the two assemblies.

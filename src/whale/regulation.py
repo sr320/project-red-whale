@@ -77,6 +77,7 @@ import yaml
 from whale import species
 from whale.checksums import sha256_file
 from whale.dashboard import GENE_MIN_CPGS, _git, summaries_on_main
+from whale.enrichment import chemistry_tier
 from whale.paths import results_dir
 from whale.reference import gene_info_path, read_gene_info, read_tx2gene, tx2gene_path
 from whale.registry import load_studies
@@ -97,6 +98,10 @@ EXPR_STRATA = ("low", "mid", "high")
 TRANSCRIPTS = "transcript_tpm.tsv.gz"
 PLASTIC_MIN_MEAN = 20.0     # DESeq2 base mean a gene needs before its |log2FC| counts as plasticity
 MIN_POOL_STUDIES = 3        # studies a pooled co-change odds ratio needs
+MIN_EFFECT = 0.1            # |partial rho| below this is called negligible, however small its p
+MIN_EXPECTED = 1.0          # genes expected in both sets by chance before overlap is tested
+PERMUTATIONS = 200          # group-label shuffles behind the plasticity verdict
+POOLED_TIERS = ("base_resolution",)   # PLAN.md §4.2: MBD-BS is reported per study, not pooled
 DIRECTIONS = ("hyper_up", "hyper_down", "hypo_up", "hypo_down")
 
 
@@ -363,7 +368,9 @@ def opportunity_test(meth: np.ndarray, y: np.ndarray, expr: np.ndarray, extra: l
 
     Reports the plain Spearman rho, the partial rho with expression (and any extra covariates)
     held constant, its p, the rho inside each expression tertile, and y binned by methylation.
-    "supported": partial rho significantly negative (less methylation, more opportunity).
+    "supported": partial rho significantly negative (less methylation, more opportunity) and at
+    least MIN_EFFECT in size. With thousands of genes a rho of 0.03 is "significant"; that is
+    called "negligible".
     """
     covs = [expr, *extra]
     ok = ~np.isnan(meth) & ~np.isnan(y) & ~np.isnan(expr)
@@ -382,7 +389,7 @@ def opportunity_test(meth: np.ndarray, y: np.ndarray, expr: np.ndarray, extra: l
         r = spearman(meth[ok][s], y[ok][s])
         within.append({"stratum": name, "genes": int(s.sum()), "rho": None if r is None else round(r, 3)})
     if prho is not None and p is not None and p < ALPHA:
-        verdict = "supported" if prho < 0 else "opposite"
+        verdict = "negligible" if abs(prho) < MIN_EFFECT else "supported" if prho < 0 else "opposite"
     else:
         verdict = "no association"
     return {"genes": int(ok.sum()), "rho": None if rho is None else round(rho, 3),
@@ -437,28 +444,36 @@ def cochange(meth_diff: np.ndarray, meth_fdr: np.ndarray, meth_stat: np.ndarray,
              lfc: np.ndarray, rna_fdr: np.ndarray, rna_stat: np.ndarray) -> dict:
     """Are differentially methylated genes (DMGs) also differentially expressed (DEGs), and in
     which direction? Genes tested on both sides only. Also the rank correlation of the two Wald
-    statistics over every such gene, which does not depend on either significance cut."""
+    statistics over every such gene, which does not depend on either significance cut.
+
+    Overlap is judged only when chance alone would put at least MIN_EXPECTED genes in both sets.
+    Below that a single shared gene is "significant" and the 0.5 added to empty cells makes the odds
+    ratio huge with no overlap at all, so the counts are given and the odds ratio is not."""
     ok = ~np.isnan(meth_fdr) & ~np.isnan(rna_fdr) & ~np.isnan(meth_diff) & ~np.isnan(lfc)
     if ok.sum() < 30:
         return {"genes": int(ok.sum()), "verdict": "too few genes"}
     dm, de = meth_fdr[ok] < ALPHA, rna_fdr[ok] < ALPHA
     a, b = int((dm & de).sum()), int((dm & ~de).sum())
     c, d = int((~dm & de).sum()), int((~dm & ~de).sum())
-    log_or, se = odds_ratio(a, b, c, d)
-    p = fisher_exact(a, b, c, d)
+    expected = float(dm.sum() * de.sum() / ok.sum())
     both = dm & de
     hyper, up = meth_diff[ok] > 0, lfc[ok] > 0
     directions = {"hyper_up": int((both & hyper & up).sum()), "hyper_down": int((both & hyper & ~up).sum()),
                   "hypo_up": int((both & ~hyper & up).sum()), "hypo_down": int((both & ~hyper & ~up).sum())}
     rho = spearman(meth_stat[ok], rna_stat[ok])
+    out = {"genes": int(ok.sum()), "dm": int(dm.sum()), "de": int(de.sum()), "table": [[a, b], [c, d]],
+           "expected_both": round(expected, 2), "directions": directions,
+           "rank_rho": None if rho is None else round(rho, 3),
+           "rank_p": None if rho is None else float(f"{fisher_p(rho, int(ok.sum())):.3g}")}
+    if expected < MIN_EXPECTED:
+        return {**out, "verdict": "too few changed genes to test"}
+    log_or, se = odds_ratio(a, b, c, d)
+    p = fisher_exact(a, b, c, d)
     verdict = ("enriched" if log_or > 0 else "depleted") if p < ALPHA else "no enrichment"
-    return {"genes": int(ok.sum()), "dm": int(dm.sum()), "de": int(de.sum()), "table": [[a, b], [c, d]],
-            "expected_both": round(float(dm.sum() * de.sum() / ok.sum()), 2),
+    return {**out,
             "odds_ratio": round(math.exp(log_or), 3), "log_or": round(log_or, 4), "log_or_se": round(se, 4),
             "ci": [round(math.exp(log_or - 1.96 * se), 3), round(math.exp(log_or + 1.96 * se), 3)],
-            "p": float(f"{p:.3g}"), "verdict": verdict, "directions": directions,
-            "rank_rho": None if rho is None else round(rho, 3),
-            "rank_p": None if rho is None else float(f"{fisher_p(rho, int(ok.sum())):.3g}")}
+            "p": float(f"{p:.3g}"), "verdict": verdict}
 
 
 def _stratum(text: str | None) -> dict[str, str]:
@@ -511,16 +526,68 @@ def _gene_columns(path: Path, genes: list[str], cols: list[str]) -> dict[str, np
     return out
 
 
+def permutation_check(meth: np.ndarray, keep: np.ndarray, logx: np.ndarray, treated: np.ndarray,
+                      cells: np.ndarray, n_perm: int = PERMUTATIONS, seed: int = 1) -> dict | None:
+    """Is the plasticity rho stronger than shuffled group labels give?
+
+    Less methylated genes are noisier, so |fold change| falls with methylation even when the groups do
+    not differ. Here the change is |difference in mean log2(TPM + 1)| (averaged over `cells`, the
+    replicate cells), correlated with baseline methylation at equal mean expression, for the real
+    labels and for n_perm shuffles within cells. p is the share of labelings, the real one included,
+    with a rho at least as negative."""
+    x = logx.mean(1)
+    ok = keep & ~np.isnan(meth) & ~np.isnan(logx).any(1)
+    names = [c for c in np.unique(cells) if 0 < treated[cells == c].sum() < (cells == c).sum()]
+    if ok.sum() < 30 or not names:
+        return None
+    design = np.column_stack([np.ones(int(ok.sum())), _rank(x[ok])])
+    q, _ = np.linalg.qr(design)
+
+    def resid(v):
+        r = _rank(v)
+        return r - q @ (q.T @ r)
+
+    rm, data = resid(meth[ok]), logx[ok]
+
+    def rho(labels):
+        diff = np.mean([data[:, (cells == c) & labels].mean(1) - data[:, (cells == c) & ~labels].mean(1)
+                        for c in names], axis=0)
+        ry = resid(np.abs(diff))
+        return float((rm @ ry) / math.sqrt((rm @ rm) * (ry @ ry)))
+
+    rng = np.random.default_rng(seed)
+    observed, null = rho(treated), []
+    for _ in range(n_perm):
+        lab = treated.copy()
+        for c in names:
+            i = np.flatnonzero(cells == c)
+            lab[i] = treated[rng.permutation(i)]
+        null.append(rho(lab))
+    null = np.array(null)
+    return {"genes": int(ok.sum()), "observed": round(observed, 3), "null_median": round(float(np.median(null)), 3),
+            "null_5pct": round(float(np.percentile(null, 5)), 3), "permutations": n_perm,
+            "p": round(float((1 + (null <= observed).sum()) / (1 + n_perm)), 4)}
+
+
 def plasticity_test(meth: np.ndarray, base_mean: np.ndarray, lfc: np.ndarray, shrunk: np.ndarray,
-                    expr: np.ndarray, noise: np.ndarray | None = None, de: np.ndarray | None = None) -> dict:
+                    expr: np.ndarray, noise: np.ndarray | None = None, de: np.ndarray | None = None,
+                    labels: tuple[np.ndarray, np.ndarray, np.ndarray] | None = None) -> dict:
     """Do less methylated genes change expression more under the contrast? |log2FC| against baseline
     gene-body methylation with baseline expression held constant, over genes with DESeq2 base mean
     >= PLASTIC_MIN_MEAN. Checks: the same test on lfcShrink's |log2FC|; the test with the gene's
     expression noise between replicates also held constant (a noisier gene shows a larger |log2FC|
-    by chance alone); and the share of genes called differentially expressed per methylation bin."""
+    by chance alone); and the share of genes called differentially expressed per methylation bin.
+
+    labels = (log2(TPM + 1) of the two groups' libraries, which are treated, their cells) adds
+    permutation_check, and the verdict then also needs its p < ALPHA: otherwise the relation is
+    what replicate noise alone gives ("no more than noise")."""
     keep = ~np.isnan(base_mean) & (base_mean >= PLASTIC_MIN_MEAN)
     y = np.where(keep, np.abs(lfc), np.nan)
     out = opportunity_test(meth, y, expr)
+    if labels is not None:
+        out["permutation"] = permutation_check(meth, keep, *labels)
+        if out["verdict"] == "supported" and not (out["permutation"] and out["permutation"]["p"] < ALPHA):
+            out["verdict"] = "no more than noise"
     ys = np.where(keep, np.abs(shrunk), np.nan)
     r, n = partial_spearman(meth, ys, [expr])
     p = fisher_p(r, n, 1)
@@ -616,12 +683,14 @@ def _cells(sheet: list[dict], libs: list[str], within: list[str]) -> list[list[s
 
 
 def changes(d: Path, genes: list[str], baselines: dict[str, dict[str, np.ndarray]], match: list[dict],
-            gene_cols: dict[str, np.ndarray], factor_col: dict[str, str] | None = None) -> dict:
+            gene_cols: dict[str, np.ndarray], factor_col: dict[str, str] | None = None,
+            labels=None) -> dict:
     """Co-change and plasticity for every contrast of the study's RNA-seq
     differential (`whale rnaseq-differential`), against the DSS test of the same coefficient.
     `baselines` holds each comparison set's reference group (set "" when match has no sets);
     factor_col maps factor ids to methylation sample-sheet columns, to find the DSS stratum that
-    holds a set. Adds the per-gene values to gene_cols."""
+    holds a set; labels(label, reference) gives plasticity_test's labels. Adds the per-gene values
+    to gene_cols."""
     s = d / "rnaseq" / "differential" / "summary.yaml"
     if not s.exists():
         return {"reason": "no differential expression (run `whale rnaseq-differential`)", "contrasts": []}
@@ -647,7 +716,8 @@ def changes(d: Path, genes: list[str], baselines: dict[str, dict[str, np.ndarray
                  "rnaseq": {k: c.get(k) for k in ("genes_tested", "fdr_lt_0.05", "up", "down")},
                  "plasticity": plasticity_test(baseline["body"], rna["base_mean"], rna["log2fc"],
                                                rna["log2fc_shrunk"], baseline["expr"], baseline.get("noise"),
-                                               rna["fdr"]),
+                                               rna["fdr"],
+                                               labels(c.get("label"), c.get("reference")) if labels else None),
                  "cochange": None, "cochange_reason": ""}
         gene_cols[f"{cid}.log2fc"], gene_cols[f"{cid}.expr_fdr"] = rna["log2fc"], rna["fdr"]
         coef = c.get("methylation_coef")
@@ -674,11 +744,14 @@ def changes(d: Path, genes: list[str], baselines: dict[str, dict[str, np.ndarray
 
 def pooled_cochange(studies: list[dict]) -> dict:
     """Random-effects odds ratio of DMG-DEG overlap across studies, per region, once at least
-    MIN_POOL_STUDIES studies have a co-change table (one contrast per study: its first)."""
+    MIN_POOL_STUDIES base-resolution studies have overlap that could be tested (one contrast per
+    study: its first such)."""
     out = {}
     for region in CLASSES:
         rows = []
         for s in studies:
+            if s.get("tier") not in POOLED_TIERS:
+                continue
             for c in (s.get("change") or {}).get("contrasts") or []:
                 t = (c.get("cochange") or {}).get(region)
                 if t and "log_or" in t:
@@ -688,7 +761,7 @@ def pooled_cochange(studies: list[dict]) -> dict:
             out[region] = {**random_effects([r[2] for r in rows], [r[3] for r in rows]),
                            "from": [f"{r[0]} {r[1]}" for r in rows]}
         else:
-            out[region] = {"studies": len(rows), "reason": f"needs at least {MIN_POOL_STUDIES} studies"}
+            out[region] = {"studies": len(rows), "reason": f"needs at least {MIN_POOL_STUDIES} base-resolution studies with enough changed genes"}
     return out
 
 
@@ -794,6 +867,7 @@ def analyse(repo: Path, cand: dict, info: dict[str, dict], *, transcripts: Path 
     groups, per_sample, used_rna, all_cells = [], [], set(), []
     gene_cols: dict[str, np.ndarray] = {}
     baselines: dict[str, dict[str, np.ndarray]] = {}
+    rna_libs: dict[str, list[str]] = {}
     first_of_set: dict[str, int] = {}
     for k, m in enumerate(reg["paired_rnaseq"]["match"]):
         first_of_set.setdefault(str(m.get("set") or ""), k)
@@ -807,6 +881,7 @@ def analyse(repo: Path, cand: dict, info: dict[str, dict], *, transcripts: Path 
                            "skipped": "no passing libraries on one side"})
             continue
         used_rna.update(rl)
+        rna_libs[label] = rl
         cols, rcols = [lib_col[x] for x in wl], [rna_col[x] for x in rl]
         expr = expression(rcols)
         body = _pct(*tabs["gene_body"][2:], cols)
@@ -862,12 +937,24 @@ def analyse(repo: Path, cand: dict, info: dict[str, dict], *, transcripts: Path 
     columns = list(wgbs_sheet[0]) if wgbs_sheet else []
     factor_col = {f["factor_id"]: col for f in reg.get("factors") or []
                   if (col := _factor_column(f, columns, wgbs_sheet))}
-    change = changes(d, genes, baselines, reg["paired_rnaseq"]["match"], gene_cols, factor_col)
+
+    def labels(label: str, reference: str):
+        a, b = rna_libs.get(label), rna_libs.get(reference)
+        if not a or not b:
+            return None
+        both = [*a, *b]
+        row = {r["sample_id"]: r for r in rna_sheet}
+        x = np.column_stack([on_genes(logtpm[:, rna_col[lib]]) for lib in both])
+        return x, np.array([lib in a for lib in both]), np.array(["|".join(str(row[lib].get(c, "")) for c in within)
+                                                                 for lib in both])
+
+    change = changes(d, genes, baselines, reg["paired_rnaseq"]["match"], gene_cols, factor_col, labels)
 
     unmatched = sorted(set(rlibs) & rna_ok - used_rna)
     result = {
         "study_id": sid,
         "chemistry": cand["summary"].get("chemistry"),
+        "tier": chemistry_tier(repo, cand["summary"].get("chemistry")),
         "genome_assembly": cand["summary"].get("genome_assembly"),
         "snp_mask": (cand["summary"].get("snp_mask") or {}).get("mask_id"),
         "methylation_run": cand["summary"].get("nextflow_run"),
@@ -926,10 +1013,11 @@ def headline(studies: list[dict]) -> list[str]:
                            f"partial rho {t['partial_rho']} over {t['genes']:,} genes ({t['verdict']})")
         for c in (s.get("change") or {}).get("contrasts") or []:
             gb = (c.get("cochange") or {}).get("gene_body")
-            if gb and "odds_ratio" in gb:
+            if gb and "table" in gb:
+                test = f"odds ratio {gb['odds_ratio']}, p {gb['p']}; " if "odds_ratio" in gb else ""
                 out.append(f"{s['study_id']} {c['contrast_id']}: {gb['table'][0][0]} of {gb['dm']} differentially "
-                           f"methylated genes are differentially expressed (odds ratio {gb['odds_ratio']}, "
-                           f"p {gb['p']}; {gb['verdict']})")
+                           f"methylated genes are differentially expressed ({gb['expected_both']} expected by chance; "
+                           f"{test}{gb['verdict']})")
             pl = c.get("plasticity")
             if pl and pl.get("partial_rho") is not None:
                 out.append(f"{s['study_id']} {c['contrast_id']}: |log2FC| vs baseline gene-body methylation at equal "
@@ -966,7 +1054,7 @@ def build(repo: Path, *, assembly: str | None = None, repo_url: str = "", now: s
         "assembly_role": "lead" if assembly == species.lead_assembly(repo) else "check",
         "min_cpgs": GENE_MIN_CPGS, "bin": BIN, "min_bin_genes": MIN_BIN_GENES, "expressed_log2": EXPRESSED,
         "min_replicates": MIN_REPLICATES, "noise_min_tpm": NOISE_MIN_TPM, "isoform_min_tpm": ISOFORM_MIN_TPM,
-        "plastic_min_mean": PLASTIC_MIN_MEAN, "min_pool_studies": MIN_POOL_STUDIES,
+        "plastic_min_mean": PLASTIC_MIN_MEAN, "min_effect": MIN_EFFECT, "min_expected": MIN_EXPECTED, "min_pool_studies": MIN_POOL_STUDIES,
         "studies": studies,
         "cochange_pooled": pooled_cochange(studies),
         "excluded": excluded,

@@ -362,6 +362,23 @@ is merged; it does not hold up phases 5 to 7.
 
 ---
 
+### Phase 6 results, lead assembly (2026-12-16)
+
+`whale build-regulation` relates methylation to expression in the three studies
+with usable RNA-seq; methods and numbers are in `docs/regulation.md`.
+
+- More methylated genes are more expressed (Spearman ρ 0.38 to 0.63) and vary
+  less between animals at equal expression (partial ρ −0.25 to −0.36), in every
+  study.
+- Genes that change methylation and genes that change expression barely
+  overlap, but too few genes change on either side to test it.
+- Baseline methylation does not predict which genes respond: the correlation is
+  no stronger than shuffled group labels give.
+- Nothing is pooled. MBD-BS is reported per study (§4.2), which leaves two
+  base-resolution studies, and a pooled estimate needs three.
+
+---
+
 ### Phase 8 results, methylation level (2026-12-12)
 
 `whale assembly-check` compares every study's two runs per library and, through

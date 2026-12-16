@@ -172,7 +172,7 @@ function oppChart(test, groupTests, key, ylabel, zeroNote) {
     <rect class="hit" x="${M.l}" y="${M.t}" width="${W - M.l - M.r}" height="${H - M.t - M.b}" fill="transparent"/></svg>`;
 }
 
-const VERDICT = { supported: "supported: less methylated genes have more", opposite: "opposite: less methylated genes have less",
+const VERDICT = { supported: "supported: less methylated genes have more", opposite: "opposite: less methylated genes have less", negligible: "negligible: too small to matter, whatever its p",
   "no association": "no association at equal expression", "too few genes": "too few genes" };
 
 function opportunity(st, data) {
@@ -208,7 +208,7 @@ function opportunity(st, data) {
         <td class="num">${be.map((b) => num(b.rho, 2)).join(" / ")}</td><td>${esc(t.verdict)}</td></tr>`;
     })).join("");
   return `<h3 style="margin-top:18px">Transcriptional opportunity</h3>
-    <p class="lede">Hypothesis: lower gene-body methylation leaves a gene open to more transcriptional possibilities, such as more isoforms in use and noisier expression. Each measure is set against gene-body methylation with the gene's expression level held constant (partial Spearman ρ on ranks), because expression itself is bell-shaped in methylation and both measures depend on it. "Supported" means a significantly negative partial ρ (p < ${0.05}).</p>
+    <p class="lede">Hypothesis: lower gene-body methylation leaves a gene open to more transcriptional possibilities, such as more isoforms in use and noisier expression. Each measure is set against gene-body methylation with the gene's expression level held constant (partial Spearman ρ on ranks), because expression itself changes with methylation and both measures depend on it. "Supported" means a negative partial ρ (p < 0.05) of at least ${data.min_effect} in size; a smaller one is called negligible.</p>
     <div class="two">${panels}</div>
     <div class="card scroll" style="margin-top:12px"><table><thead><tr><th>Measure</th><th>Group</th><th class="num">Genes</th><th class="num">rho</th><th class="num">Partial rho</th><th class="num">p</th><th class="num">rho in low / mid / high expression</th><th>Verdict</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
@@ -228,7 +228,8 @@ function shareChart(shares) {
 }
 
 const pfmt = (p) => p == null ? "–" : p < 1e-4 ? "< 0.0001" : num(p, 4);
-const PLASTIC = { supported: "supported: less methylated genes change more", opposite: "opposite: less methylated genes change less",
+const PLASTIC = { supported: "supported: less methylated genes change more", opposite: "opposite: less methylated genes change less", negligible: "negligible: too small to matter, whatever its p",
+  "no more than noise": "no more than shuffled group labels give",
   "no association": "no association at equal expression", "too few genes": "too few genes" };
 
 function change(st, data) {
@@ -250,13 +251,13 @@ function change(st, data) {
         const d = t.directions;
         const dirs = t.table[0][0] ? `hyper+up ${d.hyper_up} · hyper+down ${d.hyper_down} · hypo+up ${d.hypo_up} · hypo+down ${d.hypo_down}` : "–";
         return `<tr><td>${esc(region.replace("_", " "))}</td><td class="num">${fmt(t.genes)}</td><td class="num">${fmt(t.dm)}</td><td class="num">${fmt(t.de)}</td>
-          <td class="num">${fmt(t.table[0][0])} (${num(t.expected_both, 1)})</td><td class="num">${num(t.odds_ratio, 2)} (${num(t.ci[0], 2)}–${num(t.ci[1], 2)})</td>
+          <td class="num">${fmt(t.table[0][0])} (${num(t.expected_both, 1)})</td><td class="num">${t.ci ? `${num(t.odds_ratio, 2)} (${num(t.ci[0], 2)}–${num(t.ci[1], 2)})` : "–"}</td>
           <td class="num">${pfmt(t.p)}</td><td>${dirs}</td><td class="num">${num(t.rank_rho, 3)} (p ${pfmt(t.rank_p)})</td><td>${esc(t.verdict)}</td></tr>`;
       }).join("");
       const pooled = Object.entries(data.cochange_pooled || {}).map(([region, r]) => r.odds_ratio != null
         ? `${esc(region.replace("_", " "))}: odds ratio ${num(r.odds_ratio, 2)} (${num(r.ci[0], 2)}–${num(r.ci[1], 2)}), I² ${pct(r.i2)}, ${r.studies} studies`
-        : `${esc(region.replace("_", " "))}: ${r.studies} of ${data.min_pool_studies} studies needed`).join("; ");
-      co = `<p class="lede">Co-change: are genes whose methylation changed (DMGs, DSS FDR < 0.05) also differentially expressed (DEGs)? Genes tested on both sides only. The odds ratio compares the share of DEGs among DMGs with the share among the rest (Fisher's exact test); the rank ρ relates the two Wald statistics over every gene, with no significance cut on either side.</p>
+        : `${esc(region.replace("_", " "))}: ${r.studies} of the ${data.min_pool_studies} base-resolution studies needed have enough changed genes`).join("; ");
+      co = `<p class="lede">Co-change: are genes whose methylation changed (DMGs, DSS FDR < 0.05) also differentially expressed (DEGs)? Genes tested on both sides only. The odds ratio compares the share of DEGs among DMGs with the share among the rest (Fisher's exact test); the rank ρ relates the two Wald statistics over every gene, with no significance cut on either side. The overlap is tested only when chance alone would put at least ${data.min_expected} gene in both sets.</p>
         <div class="card scroll"><table><thead><tr><th>Region</th><th class="num">Genes</th><th class="num">Methylation changed</th><th class="num">Expression changed</th><th class="num">Both (expected)</th><th class="num">Odds ratio (95% CI)</th><th class="num">p</th><th>Directions of the genes in both</th><th class="num">Rank rho of statistics</th><th>Verdict</th></tr></thead><tbody>${rows}</tbody></table></div>
         <p class="note">Pooled across studies (random effects): ${pooled || "–"}.</p>`;
     }
@@ -281,10 +282,12 @@ function change(st, data) {
     const checks = pl && pl.bins ? `<div class="card scroll" style="margin-top:12px"><table><thead><tr><th>Plasticity test</th><th class="num">Genes</th><th class="num">Partial rho</th><th class="num">p</th></tr></thead><tbody>
         <tr><td>|log2FC|, expression held constant</td><td class="num">${fmt(pl.genes)}</td><td class="num">${num(pl.partial_rho, 3)}</td><td class="num">${pfmt(pl.p)}</td></tr>
         ${pl.with_noise ? `<tr><td>… and replicate noise held constant too</td><td class="num">${fmt(pl.with_noise.genes)}</td><td class="num">${num(pl.with_noise.partial_rho, 3)}</td><td class="num">${pfmt(pl.with_noise.p)}</td></tr>` : ""}
+        ${pl.permutation ? `<tr><td>Difference in mean log2(TPM + 1), real groups</td><td class="num">${fmt(pl.permutation.genes)}</td><td class="num">${num(pl.permutation.observed, 3)}</td><td class="num">${num(pl.permutation.p, 3)}</td></tr>
+        <tr><td>… ${fmt(pl.permutation.permutations)} shuffles of the group labels: median (lowest 5% below)</td><td></td><td class="num">${num(pl.permutation.null_median, 3)} (${num(pl.permutation.null_5pct, 3)})</td><td></td></tr>` : ""}
         <tr><td>Shrunken |log2FC| (lfcShrink, normal prior), expression held constant</td><td class="num">${fmt(pl.shrunk.genes)}</td><td class="num">${num(pl.shrunk.partial_rho, 3)}</td><td class="num">${pfmt(pl.shrunk.p)}</td></tr>
         <tr><td>rho in low / mid / high expression</td><td></td><td class="num">${pl.by_expression.map((b) => num(b.rho, 2)).join(" / ")}</td><td></td></tr>
       </tbody></table></div>` : "";
-    return `${lede}${co}<p class="lede" style="margin-top:12px">Plasticity: do genes with less gene-body methylation at baseline change expression more under treatment? A negative partial ρ supports it. A noisier gene shows a larger fold change by chance, and less methylated genes are noisier (above), so the test is repeated with noise held constant as well.</p><div class="two">${plast}</div>${checks}`;
+    return `${lede}${co}<p class="lede" style="margin-top:12px">Plasticity: do genes with less gene-body methylation at baseline change expression more under treatment? A negative partial ρ supports it. A noisier gene shows a larger fold change by chance, and less methylated genes are noisier (above), so the same correlation is computed after shuffling the group labels: it counts as support only when the real groups give a stronger one than 95% of shuffles.</p><div class="two">${plast}</div>${checks}`;
   }).join("");
 }
 
