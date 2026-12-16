@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Replication</title>
+<meta name="description" content="Which published claims about eastern oyster methylation hold when the same reads are reprocessed with one pipeline and one model.">
+<link rel="stylesheet" href="atlas.css">
+<style>
+  .bar { display: flex; gap: 2px; height: 22px; min-width: 260px; }
+  .bar span { border-radius: 2px; font-size: 12px; line-height: 22px; text-align: center; overflow: hidden; font-variant-numeric: tabular-nums; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; font-size: 14px; }
+  select { font: inherit; font-size: 14px; padding: 4px 8px; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; max-width: 100%; }
+  #claims td { vertical-align: top; }
+  .v { display: inline-flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="../index.html">Dashboard</a><a href="landscape.html">Landscape</a><a href="concordance.html">Concordance</a><a href="chemistry.html">Methods compared</a><a href="genes.html">Gene classes</a><a href="regulation.html">Methylation × expression</a><a href="replication.html" aria-current="page">Paper replication</a></nav>
+  <header>
+    <h1>Paper replication</h1>
+    <p>Which published claims hold when the same reads go through one pipeline and one statistical model?</p>
+    <div class="updated" id="updated"></div>
+  </header>
+
+  <section aria-labelledby="h-summary">
+    <h2 id="h-summary">Summary</h2>
+    <div class="card pad">
+      <ul class="headline" id="headline"></ul>
+      <ul class="caveats">
+        <li>"Did not replicate" does not mean a paper is wrong. Papers mostly tested single CpGs or small regions; we test whole genes and promoters, so a change at one CpG can be real and still vanish in the gene's average.</li>
+        <li>These are the papers' own reads, processed again. No new animals were sampled.</li>
+      </ul>
+      <p class="meta" id="without"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-kinds">
+    <h2 id="h-kinds">By kind of claim</h2>
+    <p class="lede" id="kinds-lede"></p>
+    <ul class="legend" id="legend"></ul>
+    <div class="card scroll" style="margin-top:12px"><table id="kinds"></table></div>
+  </section>
+
+  <section aria-labelledby="h-papers">
+    <h2 id="h-papers">By paper</h2>
+    <div class="card scroll"><table id="papers"></table></div>
+  </section>
+
+  <section aria-labelledby="h-claims">
+    <h2 id="h-claims">Every claim</h2>
+    <div class="filters">
+      <label>Verdict <select id="f-verdict"></select></label>
+      <label>Study <select id="f-study"></select></label>
+      <label>Kind <select id="f-kind"></select></label>
+      <span class="muted" id="shown" role="status"></span>
+    </div>
+    <div class="card scroll"><table id="claims"></table></div>
+  </section>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script type="module">
+import { $, esc, fmt, load, frame, showTip, hideTip, fail } from "./atlas.js";
+
+const V = {
+  replicated: ["Replicated", "var(--line)", "#fff"], partly: ["Partly", "var(--partly)", "var(--on-partly)"],
+  inconclusive: ["Inconclusive", "var(--neutral)", "var(--text-primary)"], not_replicated: ["Did not replicate", "var(--line-2)", "#0b0b0b"],
+  pending: ["Pending", "var(--grid)", "var(--text-primary)"], not_testable: ["Not testable here", "transparent", ""],
+};
+const SHOWN = ["replicated", "partly", "inconclusive", "not_replicated"];
+
+function bar(counts, max) {
+  const n = SHOWN.reduce((a, v) => a + counts[v], 0);
+  if (!n) return `<span class="muted">none testable</span>`;
+  return `<div class="bar" style="width:${(100 * n / max).toFixed(1)}%;min-width:${n * 14}px">` + SHOWN.filter((v) => counts[v]).map((v) =>
+    `<span style="flex:${counts[v]};background:${V[v][1]};color:${V[v][2]}" data-t="${V[v][0]}|${counts[v]} of ${n} tested claims">${counts[v]}</span>`).join("") + "</div>";
+}
+
+function table(id, rows, first, head) {
+  const max = Math.max(1, ...rows.map((r) => SHOWN.reduce((a, v) => a + r.counts[v], 0)));
+  $(id).innerHTML = `<thead><tr><th>${head}</th><th style="width:60%">Tested claims</th><th class="num">Not testable here</th></tr></thead><tbody>` +
+    rows.map((r) => `<tr><td>${first(r)}</td><td>${bar(r.counts, max)}</td><td class="num">${fmt(r.counts.not_testable)}</td></tr>`).join("") + "</tbody>";
+  $(id).addEventListener("mousemove", (e) => {
+    const t = e.target.dataset?.t;
+    if (!t) return hideTip();
+    const [a, b] = t.split("|");
+    showTip(e, `<b>${esc(a)}</b>${esc(b)}`);
+  });
+  $(id).addEventListener("mouseleave", hideTip);
+}
+
+load("replication.json").then((data) => {
+  frame(data);
+  $("headline").innerHTML = data.headline.map((h) => `<li>${esc(h)}</li>`).join("");
+  $("without").textContent = data.without.length ? "No report: " + data.without.map((w) => `${w.study_id} (${w.reason})`).join("; ") + "." : "";
+  $("kinds-lede").textContent = `Number of claims with each verdict. Not testable here: ${data.reasons.map((r) => `${r.claims} ${r.claims === 1 ? r.label : r.label.replace(/^needs/, "need").replace(/^rests/, "rest")}`).join(", ")}.`;
+  $("legend").innerHTML = SHOWN.map((v) => `<li><span class="sw" style="background:${V[v][1]}"></span>${V[v][0]}</li>`).join("");
+  table("kinds", data.kinds, (k) => `${esc(k.label)}${k.capped ? `<div class="meta">${k.capped} can reach "partly" at best</div>` : ""}`, "Kind");
+  table("papers", data.studies, (s) => `${s.sources.map((p) => { const u = p.doi ? `https://doi.org/${p.doi}` : p.url; const t = esc((p.citation || "").split("(")[0].split(",")[0] + " " + ((p.citation || "").match(/\((\d{4})\)/)?.[1] || "")); return u ? `<a href="${esc(u)}">${t}</a>` : t; }).join("; ")}<div class="meta">${esc(s.study_id)} · <a href="${esc(data.repo_url)}/blob/main/${esc(s.report)}">full report</a></div>`, "Paper");
+
+  const label = Object.fromEntries(data.kinds.map((k) => [k.kind, k.label]));
+  const opt = (id, all, xs) => { $(id).innerHTML = `<option value="">${all}</option>` + xs.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(""); };
+  opt("f-verdict", "All tested", [["all", "All, tested or not"], ...Object.keys(V).filter((v) => data.counts[v]).map((v) => [v, V[v][0]])]);
+  opt("f-study", "All", data.studies.map((s) => [s.study_id, s.study_id]));
+  opt("f-kind", "All", data.kinds.map((k) => [k.kind, k.label]));
+  const draw = () => {
+    const [v, s, k] = ["f-verdict", "f-study", "f-kind"].map((id) => $(id).value);
+    const rows = data.claims.filter((c) => (v === "all" || (v ? c.verdict === v : c.verdict !== "not_testable")) && (!s || c.study_id === s) && (!k || c.kind === k));
+    $("shown").textContent = `${fmt(rows.length)} of ${fmt(data.claims.length)} claims`;
+    $("claims").innerHTML = `<thead><tr><th>Verdict</th><th>The paper says</th><th>We find</th></tr></thead><tbody>` + (rows.map((c) => `<tr>
+      <td><span class="v"><span class="sw" style="background:${V[c.verdict][1]}"></span>${V[c.verdict][0]}</span><div class="meta">${esc(label[c.kind])}</div></td>
+      <td class="wrap">${esc(c.statement)}<div class="meta">${esc(c.study_id)} ${esc(c.id)}</div></td>
+      <td class="wrap">${esc(c.re_derived)}${c.rule ? `<div class="meta">Rule: ${esc(c.rule)}</div>` : ""}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">No claims match.</td></tr>`) + "</tbody>";
+  };
+  for (const id of ["f-verdict", "f-study", "f-kind"]) $(id).addEventListener("change", draw);
+  draw();
+}).catch(fail);
+</script>
+</body>
+</html>

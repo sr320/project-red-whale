@@ -127,13 +127,18 @@ phases 6 and 8 have begun ([PLAN.md §7](PLAN.md)):
   mostly keep their direction but often lose significance. The salinity study
   has too few comparable genes to judge.
 
+- **Phase 7, cross-study views.** Pages on the lead assembly, built by
+  `whale build-atlas` and `whale build-cross-study`: the methylation landscape
+  of the whole-genome study, the sequencing methods compared gene by gene, and
+  every paper's claims with their verdicts
+  ([docs/cross_study.md](docs/cross_study.md)).
+
 Still to do:
 
 - **Phase 5:** `URI2022_NUTRIENT_GUT_MBDBS` (PRJNA899931). Its runs are filed
   under "oyster metagenome", the deposit does not label the treatment
   groups, and its libraries have about 1 M read pairs each; waiting on the
   submitters for the design and whether deeper data exist.
-- **Phase 7, cross-study views:** not started.
 
 The data host directory in `data/data_host.yaml` is on gannet. Methylomes
 are uploaded there from klone, and one was downloaded back and checked

@@ -1,4 +1,4 @@
-/* Shared by the atlas pages (landscape.html, concordance.html, genes.html); tokens as in ../index.html. */
+/* Shared by the atlas pages ; tokens as in ../index.html. */
 :root {
   color-scheme: light;
   --surface-0: #f6f5f2;
@@ -8,7 +8,11 @@
   --text-secondary: #52514e;
   --text-muted: #77756f;
   --grid: #e6e4de;
-  --line: #2a78d6;          /* sequential 450 */
+  --line: #2a78d6;          /* sequential 450; categorical slot 1 */
+  --line-2: #eb6834;        /* categorical slot 2 */
+  --on-partly: #0b0b0b;
+  --partly: #86b6ef;        /* sequential 250 */
+  --neutral: #c4c2bb;
   --ref: #77756f;           /* reference line: muted ink */
   --link: #1c5cab;
   --seq-0: #cde2fb;         /* sequential 100 */
@@ -25,6 +29,10 @@
     --text-muted: #9a988f;
     --grid: #383835;
     --line: #3987e5;
+  --line-2: #d95926;
+  --on-partly: #ffffff;
+  --partly: #1c5cab;
+  --neutral: #55534e;
     --ref: #9a988f;
     --link: #86b6ef;
     --seq-0: #184f95;
@@ -41,6 +49,10 @@
   --text-muted: #9a988f;
   --grid: #383835;
   --line: #3987e5;
+  --line-2: #d95926;
+  --on-partly: #ffffff;
+  --partly: #1c5cab;
+  --neutral: #55534e;
   --ref: #9a988f;
   --link: #86b6ef;
   --seq-0: #184f95;
@@ -100,3 +112,9 @@ canvas { display: block; max-width: 100%; }
 .tip b { display: block; margin-bottom: 2px; }
 details summary { cursor: pointer; color: var(--text-secondary); font-size: 14px; }
 .empty { padding: 20px 16px; color: var(--text-secondary); }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+.seg button { font: inherit; font-size: 13px; padding: 6px 12px; border: 0; background: var(--surface-1); color: var(--text-secondary); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
+.panel svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+.note { font-size: 13px; color: var(--text-secondary); margin: 8px 0 0; max-width: 760px; }
+td.wrap { white-space: normal; min-width: 260px; }
