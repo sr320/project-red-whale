@@ -48,3 +48,10 @@ assemblies:
     machine: klone
     nextflow_run: soggy_wegener
     note: summaries committed; 72 files on gannet
+  GCF_053477285.1:
+    role: check
+    stage: summarized
+    date: '2026-12-16'
+    machine: klone
+    nextflow_run: suspicious_payne
+    note: summaries committed; 72 files on gannet
