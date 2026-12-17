@@ -94,7 +94,9 @@ provenance:
     Methyl-Seq (non-directional), 2x300 bp on one flow cell; ENA reports about 600 bases per pair, which no NovaSeq 6000
     run of 2022 gives, so the deposited instrument label is probably wrong. The deposit is probably all the sequencing.
     Run at the request of S. Roberts although every library is expected to miss the mbd_bs gate of 500,000 CpGs at >=5x:
-    project-pink-duck had 1.39-1.98 M CpG calls a library, at most about 396,000 CpGs at 5x.'
+    project-pink-duck had 1.39-1.98 M CpG calls a library, at most about 396,000 CpGs at 5x.
+    QC gate override: qc_min_cpgs_5x = 20,000, the value used for JOHNSON2020_SALINITY_GILL_EPIGBS, chosen before the
+    full run so that gene-level summaries can be made. Libraries that pass it are still too shallow for per-CpG work.'
   source_links:
   - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA899931
   - https://github.com/sr320/project-pink-duck
