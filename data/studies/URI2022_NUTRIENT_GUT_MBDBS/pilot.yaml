@@ -1,0 +1,57 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: URI2022_NUTRIENT_GUT_MBDBS
+assembly: GCF_002022765.2
+date: '2026-12-16'
+decided_by: Claude (for S. Roberts)
+library_type: non_directional
+bismark_mode_args: --non_directional
+trim_args: --clip_r1 6 --clip_r2 20 --three_prime_clip_r1 20 --three_prime_clip_r2 6
+swap_mates: []
+overrides_suggestion:
+- trim_args
+note: 'Second pilot, already clipped 6/20 at the 5-prime ends and 20/6 at the 3-prime ends: CHH fell from 1.7-1.9%
+  to 1.2-1.5% and mapping rose 1.5-1.9 points. The first pilot found bias to position 6 on read 1 and at least 20
+  on read 2 (the scan stops at 20; it fades by about 35), and read 1 rising toward its 3-prime end, as when 300-base
+  reads run into the mate. Kept these clips: the suggestion here is for clipping a further 3 and 18 bases, where
+  few calls remain and CpG methylation moves by 0.5 points or less.'
+suggestion:
+  library_type: non_directional
+  bismark_mode_args: --non_directional
+  trim_args: --clip_r1 3 --clip_r2 18
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are non_directional
+  - 'non-CpG methylation is raised at read ends (pilot_mbias.tsv): SRR22311360 read 1 5'' end, 4.23% against 0.95%;
+    SRR22311360 read 2 5'' end, 11.04% against 1.48%; SRR22311363 read 1 5'' end, 3.93% against 1.29%; SRR22311363
+    read 2 5'' end, 7.17% against 1.45%'
+pilot_run:
+  pilot_samples:
+  - SRR22311363
+  - SRR22311360
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: ''
+  trim_args: --clip_r1 6 --clip_r2 20 --three_prime_clip_r1 20 --three_prime_clip_r2 6
+  non_conversion_filter: null
+  chemistry: mbd_bs
+  nextflow_version: 26.04.6
+  run_name: gloomy_turing
+libraries:
+  SRR22311360:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 23.3%, non_directional 42.6%, pbat 20.4%'
+    - 46.5% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 3 (CHH 4.23% against 0.95%)'
+    - 'read 2 5'' end: clip 18 (CHH 11.04% against 1.48%)'
+  SRR22311363:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 24.8%, non_directional 48.2%, pbat 24.2%'
+    - 49.4% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 2 (CHH 3.93% against 1.29%)'
+    - 'read 2 5'' end: clip 13 (CHH 7.17% against 1.45%)'
