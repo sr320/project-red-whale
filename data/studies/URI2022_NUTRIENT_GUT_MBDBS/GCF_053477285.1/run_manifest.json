@@ -17,7 +17,7 @@
     "non_conversion_filter": null,
     "qc_min_mapping": 20.0,
     "qc_min_conversion": 97.5,
-    "qc_min_cpgs_5x": 20000,
+    "qc_min_cpgs_5x": 10000,
     "snp_mask": {
       "mask_id": "GCF_053477285.1.snpmask.v1",
       "sha256": "40ffda8c4652370f3d39ca6414f378ea84ce918f6773ad2864bbdb157acf9574",
@@ -26,16 +26,16 @@
     "deduplicate": true,
     "profile": "klone",
     "nextflow_version": "26.04.6",
-    "run_name": "suspicious_payne",
-    "commit": "e54d1abe456139ce8aaef904031fe363d7e19ac4",
+    "run_name": "extravagant_laplace",
+    "commit": "b496fd981dc99b00fe3ce36a4661104698179b0e",
     "session": "a51dc7a6-52be-4fb9-b299-7d8eef676520"
   },
   "tool_versions": {
-    "FASTQC": {
-      "fastqc": "0.12.1"
-    },
     "TRIM_GALORE": {
       "trim_galore": "0.6.10"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
     },
     "BISMARK_ALIGN": {
       "bismark": "v0.24.2"
