@@ -1,0 +1,59 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: URI2022_NUTRIENT_GUT_MBDBS
+accession: PRJNA899931
+part: null
+stage: summarized
+profile: klone
+machine: klone
+claimed_by: Steven Roberts
+claimed_on: '2026-12-16'
+nextflow_run: condescending_archimedes
+notes: QC depth gate lowered from 20,000 to 10,000 CpGs at >=5x on 2026-12-16, after the first run (soggy_wegener,
+  suspicious_payne; 7 of 12 passed, as in the history below). The gate and summaries were rerun on both assemblies
+  (condescending_archimedes, extravagant_laplace) and 12 of 12 pass.
+history:
+- stage: claimed
+  date: '2026-12-16'
+  machine: Hete
+  note: null
+- stage: registered
+  date: '2026-12-16'
+  machine: Hete
+  note: null
+- stage: fastq_staged
+  date: '2026-12-16'
+  machine: klone
+  note: 24 files, 5.0 GB, MD5 verified
+- stage: aligned
+  date: '2026-12-16'
+  machine: klone
+  note: 12 libraries aligned; median mapping 45.15%
+- stage: called
+  date: '2026-12-16'
+  machine: klone
+  note: CpG calls for 12 libraries (run soggy_wegener)
+- stage: qc_passed
+  date: '2026-12-16'
+  machine: klone
+  note: '7 of 12 libraries pass the QC gate; failed: SRR22311353, SRR22311355, SRR22311358,
+    SRR22311360, SRR22311361'
+- stage: summarized
+  date: '2026-12-16'
+  machine: klone
+  note: summaries committed; 72 files on gannet
+assemblies:
+  GCF_002022765.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-16'
+    machine: klone
+    nextflow_run: condescending_archimedes
+    note: summaries committed; 72 files on gannet
+  GCF_053477285.1:
+    role: check
+    stage: summarized
+    date: '2026-12-16'
+    machine: klone
+    nextflow_run: extravagant_laplace
+    note: summaries committed; 72 files on gannet

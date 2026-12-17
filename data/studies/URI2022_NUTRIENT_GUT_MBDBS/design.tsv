@@ -1,0 +1,13 @@
+sample_title	sample_name	treatment	bucket	mbd_library	rna_batch
+5 NS	BC.7.1	control	7	HPB1	NS
+1 DB	BC.7.2	control	7	HPB2	DB
+5 DB	BC.7.3	control	7	HPB3	DB
+3 NS	BC.9.1	control	9	HPB4	NS
+2 NS	BC.9.2	control	9	HPB5	NS
+4 DB	BC.9.3	control	9	HPB6	DB
+6 NS	BC.11.1	enriched	11	HPB7	NS
+1 NS	BC.11.2	enriched	11	HPB8	NS
+3 DB	BC.11.3	enriched	11	HPB9	DB
+6 DB	BC.12.1	enriched	12	HPB10	DB
+4 NS	BC.12.2	enriched	12	HPB11	NS
+2 DB	BC.12.3	enriched	12	HPB12	DB

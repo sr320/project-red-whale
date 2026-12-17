@@ -1,0 +1,152 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: URI2022_NUTRIENT_GUT_MBDBS
+part: null
+generated_on: '2026-12-16'
+nextflow_run: condescending_archimedes
+commit: fa48509cebf9dd9a0fc9897dbd93e8ea962cee66
+genome_assembly: GCF_002022765.2
+chemistry: mbd_bs
+snp_mask:
+  mask_id: GCF_002022765.2.snpmask.v1
+  sha256: f9a0f03e0cfac5271a84b456e870b049443b14e348cbd24d43bcf0ddace26793
+  cpgs_masked: 1112553
+libraries: 12
+passed: 12
+failed: []
+qc:
+  mapping_pct:
+    n: 12
+    median: 45.15
+    mean: 45.64
+    min: 42.6
+    max: 48.8
+    sd: 1.89
+  duplication_pct:
+    n: 12
+    median: 2.96
+    mean: 3.29
+    min: 1.66
+    max: 5.96
+    sd: 1.11
+  conversion_pct:
+    n: 12
+    median: 98.67
+    mean: 98.66
+    min: 98.51
+    max: 98.77
+    sd: 0.08
+  cpgs_5x:
+    n: 12
+    median: 20247.5
+    mean: 19325.75
+    min: 10282.0
+    max: 33254.0
+    sd: 7697.35
+  mean_depth:
+    n: 12
+    median: 1.47
+    mean: 1.46
+    min: 1.32
+    max: 1.63
+    sd: 0.1
+cpg_methylation_pct:
+  n: 12
+  median: 61.81
+  mean: 60.45
+  min: 44.83
+  max: 68.6
+  sd: 6.75
+by_factor:
+- factor_id: treatment
+  column: treatment
+  reference_level: control
+  levels:
+  - level: control
+    n: 6
+    median: 65.6
+    mean: 65.16
+    min: 61.23
+    max: 68.6
+    sd: 2.74
+  - level: enriched
+    n: 6
+    median: 57.14
+    mean: 55.75
+    min: 44.83
+    max: 62.39
+    sd: 6.29
+- factor_id: bucket
+  column: bucket
+  reference_level: None
+  levels:
+  - level: '7'
+    n: 3
+    median: 65.78
+    mean: 65.23
+    min: 62.77
+    max: 67.14
+    sd: 2.24
+  - level: '9'
+    n: 3
+    median: 65.42
+    mean: 65.08
+    min: 61.23
+    max: 68.6
+    sd: 3.7
+  - level: '11'
+    n: 3
+    median: 60.28
+    mean: 58.45
+    min: 52.69
+    max: 62.39
+    sd: 5.11
+  - level: '12'
+    n: 3
+    median: 56.63
+    mean: 53.04
+    min: 44.83
+    max: 57.65
+    sd: 7.12
+by_condition:
+- condition: control
+  n: 6
+  median: 65.6
+  mean: 65.16
+  min: 61.23
+  max: 68.6
+  sd: 2.74
+- condition: enriched
+  n: 6
+  median: 57.14
+  mean: 55.75
+  min: 44.83
+  max: 62.39
+  sd: 6.29
+genes:
+  universe: 39505
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 8788
+    meth_pct:
+      n: 8788
+      median: 78.66
+      mean: 69.68
+      min: 0.0
+      max: 95.25
+      sd: 23.84
+    methylated_ge_50pct: 7420
+  promoter:
+    covered_in_all: 110
+    meth_pct:
+      n: 110
+      median: 78.66
+      mean: 68.57
+      min: 0.67
+      max: 96.64
+      sd: 27.65
+    methylated_ge_50pct: 92
+methylomes:
+  files: 72
+  bytes: 81495932
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-red-whale/methylomes/URI2022_NUTRIENT_GUT_MBDBS/GCF_002022765.2/
