@@ -60,9 +60,8 @@ the SNP mask and enrichment workflows take one assembly per run.
 ## Status
 
 As of 2026-12-17, every registered study is summarized on both assemblies or
-excluded, which completes phase 5 ([PLAN.md §7](PLAN.md)). The last study,
-`URI2022_NUTRIENT_GUT_MBDBS`, is not yet in the phase 6 to 8 analyses. The
-results are on the [site](https://sr320.github.io/project-red-whale/):
+excluded, which completes phase 5 ([PLAN.md §7](PLAN.md)), and every study with
+usable paired RNA-seq is in the expression analysis (phase 6). The results are on the [site](https://sr320.github.io/project-red-whale/):
 
 - **Phase 1, registry.** Eight studies are registered in `registry/studies/`;
   `whale backlog` lists them and how far each has got.
@@ -111,7 +110,7 @@ results are on the [site](https://sr320.github.io/project-red-whale/):
   | `JOHNSON2020_DERMO_GILL_EPIGBS` | 0 | 2 | 2 | 0 | 9 |
   | `JOHNSON2020_SALINITY_GILL_EPIGBS` | 3 | 2 | 4 | 0 | 14 |
 
-- **Phase 6, RNA-seq quantification.** The three studies with paired RNA-seq
+- **Phase 6, RNA-seq quantification.** The four studies with paired RNA-seq
   are quantified with salmon on both assemblies. Libraries passing the
   RNA-seq QC gate, lead / check assembly:
 
@@ -120,6 +119,7 @@ results are on the [site](https://sr320.github.io/project-red-whale/):
   | `DOWNEYWALL2020_OA_MANTLE_MBDBS` | paired-end | 24 / 24 of 24 |
   | `JOHNSON2020_DERMO_GILL_EPIGBS` | 3' Tag-seq | 39 / 40 of 40 |
   | `VENKATARAMAN2024_PCO2_GONAD_WGBS` | paired-end | 16 / 18 of 26 |
+  | `URI2022_NUTRIENT_GUT_MBDBS` | paired-end | 12 / 12 of 12 |
 
   The Dermo study uses a lower gate, set in its config for Tag-seq. In
   `VENKATARAMAN2024_PCO2_GONAD_WGBS` all 16 female libraries pass; the 10
@@ -127,8 +127,10 @@ results are on the [site](https://sr320.github.io/project-red-whale/):
   largely genomic DNA (see the limitations in its registry file).
 - **Phase 6, methylation against expression.** On the lead assembly, more
   methylated genes are more expressed and vary less between animals in all
-  three studies. Too few genes change under treatment to say whether the two
-  change together ([docs/regulation.md](docs/regulation.md)).
+  four studies. Too few genes change under treatment to say whether the two
+  change together ([docs/regulation.md](docs/regulation.md)). The nutrient
+  contrast in `URI2022_NUTRIENT_GUT_MBDBS` is confounded and is not evidence
+  of a nutrient effect.
 - **Phase 7, cross-study views.** Three pages on the lead assembly
   ([docs/cross_study.md](docs/cross_study.md)):
   - [Landscape](https://sr320.github.io/project-red-whale/atlas/landscape.html):
@@ -146,16 +148,14 @@ results are on the [site](https://sr320.github.io/project-red-whale/):
   compares methylation level per library and per gene between the two
   assemblies for every summarized study except `URI2022_NUTRIENT_GUT_MBDBS`
   ([docs/assembly_check.md](docs/assembly_check.md)).
-- **Phase 8, part 2.** `whale regulation-check`, for all five studies with
+- **Phase 8, part 2.** `whale regulation-check`, for all six studies with
   differential results: every methylation-expression result holds on both
-  assemblies (three studies). Single treatment-responsive methylation genes
+  assemblies (four studies). Single treatment-responsive methylation genes
   mostly keep their direction but often lose significance. The salinity study
   has too few comparable genes to judge.
 
-Not done for `URI2022_NUTRIENT_GUT_MBDBS`:
-
-- the second-assembly comparison (`whale assembly-check`);
-- its 12 RNA-seq libraries, from the same animals.
+Not done: the second-assembly comparison of methylation level (`whale
+assembly-check`) for `URI2022_NUTRIENT_GUT_MBDBS`.
 
 Open question: `JOHNSON2020_DERMO_GILL_EPIGBS` maps 19 points lower on the
 2025 assembly than on the lead, and the cause is not established

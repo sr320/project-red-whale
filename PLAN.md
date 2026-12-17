@@ -362,25 +362,27 @@ is merged; it does not hold up phases 5 to 7.
 
 **Phase 5 complete, 2026-12-16.** Seven studies are `summarized` on both
 assemblies and PRJNA1327452 is `excluded`. PRJNA899931 was the last, merged
-after the phase 6 to 8 results below were made, so they do not include it: its
-RNA-seq has not been processed and `whale assembly-check` has not been run on
-it. Its depth gate was lowered to 10,000 CpGs at 5x after its first results
+after the first phase 6 to 8 results were made. Its RNA-seq was added to phase 6
+and to the second part of phase 8 on 2026-12-17; phase 7 and `whale
+assembly-check` do not include it. Its depth gate was lowered to 10,000 CpGs at 5x after its first results
 were known (see `registry/studies/URI2022_NUTRIENT_GUT_MBDBS.yaml`).
 
 ---
 
-### Phase 6 results, lead assembly (2026-12-16)
+### Phase 6 results, lead assembly (2026-12-17)
 
-`whale build-regulation` relates methylation to expression in the three studies
+`whale build-regulation` relates methylation to expression in the four studies
 with usable RNA-seq; methods and numbers are in `docs/regulation.md`.
 
 - More methylated genes are more expressed (Spearman ρ 0.38 to 0.63) and vary
-  less between animals at equal expression (partial ρ −0.25 to −0.36), in every
+  less between animals at equal expression (partial ρ −0.21 to −0.36), in every
   study.
 - Genes that change methylation and genes that change expression barely
   overlap, but too few genes change on either side to test it.
 - Baseline methylation does not predict which genes respond: the correlation is
   no stronger than shuffled group labels give.
+- The treatment contrast of URI2022_NUTRIENT_GUT_MBDBS is confounded and is not
+  evidence of a nutrient effect.
 - Nothing is pooled. MBD-BS is reported per study (§4.2), which leaves two
   base-resolution studies, and a pooled estimate needs three.
 
@@ -403,12 +405,12 @@ the gene map, per gene; the report is `docs/assembly_check.md`.
   established.
 - The lead stays C_virginica-3.0.
 
-### Phase 8 results, differential and expression (2026-12-16)
+### Phase 8 results, differential and expression (2026-12-17)
 
-`whale regulation-check`, for the five studies with differential results (three
+`whale regulation-check`, for the six studies with differential results (four
 with RNA-seq); details in `docs/assembly_check.md`.
 
-- Every methylation-expression relationship gives the same verdict on both
+- Every methylation-expression relationship leads to the same conclusion on both
   assemblies.
 - Individual genes are less stable. Of comparable genes whose gene-body
   methylation responds to pCO2 on the lead, 16–42% are also significant on the
