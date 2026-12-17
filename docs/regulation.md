@@ -6,37 +6,37 @@ behind `site/atlas/regulation.html`, one assembly at a time (default: the
 lead). The code comes from White Whale; what was changed is in
 [VENDORED_FROM_WHITE_WHALE.md](../VENDORED_FROM_WHITE_WHALE.md).
 
-## Results on the lead assembly (2026-12-16)
+## Results on the lead assembly (2026-12-17)
 
-| | Venkataraman 2024 | Downey-Wall 2020 | Johnson 2020 Dermo |
-|---|---|---|---|
-| Methylation; RNA-seq | WGBS; paired-end | MBD-BS; paired-end | epiGBS; 3' Tag-seq |
-| Libraries (methylation / RNA-seq) | 16 / 16, females | 23 / 24 | 28 / 39 |
-| **Level:** gene-body methylation vs expression, ρ (genes) | 0.63 (37,516) | 0.43 (34,248) | 0.38 (14,704) |
-| **Variability:** vs expression noise at equal expression, partial ρ | −0.30 | −0.36 | −0.25 |
-| **Isoform diversity** at equal expression, partial ρ | −0.04, negligible | −0.03, negligible | not measurable |
-| **Co-change:** genes changed in both / methylation / expression | 1 / 32 / 19 | 0 / 82 / 35 | 0 / 15, 4, 7 / 0, 0, 11 |
-| **Plasticity** | no more than noise | no more than noise | no more than noise (B, C, D) |
+| | Venkataraman 2024 | Downey-Wall 2020 | Johnson 2020 Dermo | URI 2022 nutrients |
+|---|---|---|---|---|
+| Methylation; RNA-seq | WGBS; paired-end | MBD-BS; paired-end | epiGBS; 3' Tag-seq | MBD-BS; paired-end |
+| Libraries (methylation / RNA-seq) | 16 / 16, females | 23 / 24 | 28 / 39 | 12 / 12 |
+| **Level:** gene-body methylation vs expression, ρ (genes) | 0.63 (37,516) | 0.43 (34,248) | 0.38 (14,704) | 0.47 (17,945) |
+| **Variability:** vs expression noise at equal expression, partial ρ | −0.30 | −0.36 | −0.25 | −0.21 |
+| **Isoform diversity** at equal expression, partial ρ | −0.04, negligible | −0.03, negligible | not measurable | −0.02, no association |
+| **Co-change:** genes changed in both / methylation / expression | 1 / 32 / 19 | 0 / 82 / 35 | 0 / 15, 4, 7 / 0, 0, 11 | 0 / 58 / 19 |
+| **Plasticity** | no more than noise | no more than noise | no more than noise (B, C, D) | negligible |
 
 - **Highly methylated genes are more expressed, in every study.** In the WGBS
   study, 37% of genes under 10% methylation have TPM ≥ 1, against 97% at
   50–70%. There, expression climbs steeply to
-  about 40% methylation, then slowly; in Downey-Wall it is flat to about 60%, then
-  climbs.
+  about 40% methylation, then slowly; in the two MBD-BS studies it is nearly flat to
+  about 60%, then climbs.
 - **They are also steadier.** At equal expression, more methylated genes vary
   less between replicate animals, in every study.
 - **No sign that a change in methylation goes with a change in expression, but
   little power to see one.** Few genes change on either side, so chance alone
   would put fewer than one gene in both sets, and the overlap is not tested.
 - **Methylation does not predict which genes respond to treatment.** Less
-  methylated genes do show larger fold changes (partial ρ −0.15 to −0.27, p as
+  methylated genes do show larger fold changes (partial ρ −0.10 to −0.27, p as
   low as 1e-298). Shuffling the group labels gives correlations just as strong
   (p 0.29 to 0.89), so this is the replicate noise above, not a response.
 
 Counts under co-change are genes tested on both sides. They are lower than each
 test's own totals.
 
-**These hold on the 2025 assembly.** Every verdict in the table is the same there;
+**These hold on the 2025 assembly.** Every conclusion in the table is the same there;
 see [assembly_check.md](assembly_check.md), which also shows that single
 treatment-responsive genes are much less stable.
 
@@ -61,7 +61,7 @@ paired_rnaseq:
   replicates_within: [exposure_day]  # optional: columns that split a group into true replicates
 ```
 
-- Libraries are matched by group, not animal to animal, although all three
+- Libraries are matched by group, not animal to animal, although all four
   studies would allow it.
 - A study with several strata can give each group a `set`. Each set has its own
   reference and its own DESeq2 model.
@@ -72,6 +72,18 @@ paired_rnaseq:
 Its DSS models include pCO2 within each sex, so the methylation test covers the
 same animals as the expression test.
 
+**URI 2022: do not read its treatment contrast as an effect of nutrients.** The level
+and variability results compare genes within the same oysters, so they do not depend on
+it. The contrast does:
+
+- Nutrients were added to buckets, two per treatment, but the models count oysters as
+  independent, so the p-values are too small.
+- Treatment is confounded with MBD library order and with position.
+- 62 of the 63 gene bodies that differ are less methylated in the enriched group. A
+  one-sided shift fits a library or capture difference as well as a biological one.
+- Its libraries pass a depth gate of 10,000 CpGs at 5x, lowered after the first results
+  were known.
+
 ## What is computed
 
 - **A group's methylation:** each gene's methylated calls over total calls,
@@ -80,7 +92,7 @@ same animals as the expression test.
 
 **Level.** Expression is binned by 10 points of gene-body methylation, with
 Spearman's ρ. A two-lines test (Simonsohn 2018) asks whether expression rises
-and then falls. All three studies are called rising overall. Many single samples
+and then falls. All four studies are called rising overall. Many single samples
 are called bell-shaped, but the fall is above 75–95% methylation, where there are
 few genes. Promoters are treated the same way, split by promoter CpG
 observed/expected.
@@ -142,4 +154,5 @@ Methylation results come from `whale differential`.
   not comparable.
 - MBD-BS only sees regions that were captured, and epiGBS covers few CpGs per
   gene. Genes they miss are left out, not counted as unmethylated.
+- The URI 2022 contrast is confounded (above).
 - Dermo infection was natural, so its contrasts are not effects of a treatment.
