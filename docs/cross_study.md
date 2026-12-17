@@ -9,7 +9,7 @@ tables in the Pages workflow:
 | `chemistry.html` | `chemistry.json` | `whale build-cross-study` |
 | `replication.html` | `replication.json` | `whale build-cross-study` |
 
-Numbers below are from 2026-12-16; the pages are rebuilt when a study merges.
+Numbers below are from 2026-12-16 (URI2022_NUTRIENT_GUT_MBDBS added 2026-12-17); the pages are rebuilt when a study merges.
 
 ## Landscape
 
@@ -38,6 +38,7 @@ Gene bodies against the WGBS study:
 | DOWNEYWALL2020_OA_MANTLE_MBDBS | MBD-BS, mantle | 89% | 0.94 | 0.98 | 0.70 | +18.1 points |
 | ROBERTS2018_CRUDE_OIL_GILL_MBDBS | MBD-BS, gill | 85% | 0.90 | 0.96 | 0.71 | +9.4 points |
 | VENKATARAMAN2020_OA_GONAD_MBDBS | MBD-BS, gonad | 80% | 0.94 | 0.98 | 0.70 | +21.4 points |
+| URI2022_NUTRIENT_GUT_MBDBS | MBD-BS, gut | 49% | 0.91 | 0.97 | 0.68 | +15.6 points |
 
 - **"Most possible"** is the ρ expected if only noise between samples separated the
   two studies. It is the geometric mean of their reliabilities (random halves of
@@ -64,4 +65,5 @@ A tally of every `replication.json`. Five papers, 115 claims, 47 testable.
   verdicts are among them. The reasons: the paper counts CpGs or regions while we
   count genes, our model pools levels the paper kept apart, or the test
   statistics are inflated. The page shows how many per kind of claim.
-- ROBERTS2018_CRUDE_OIL_GILL_MBDBS has no paper, so it has no report.
+- ROBERTS2018_CRUDE_OIL_GILL_MBDBS and URI2022_NUTRIENT_GUT_MBDBS have no paper, so
+  they have no report.

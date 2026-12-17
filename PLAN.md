@@ -363,8 +363,8 @@ is merged; it does not hold up phases 5 to 7.
 **Phase 5 complete, 2026-12-16.** Seven studies are `summarized` on both
 assemblies and PRJNA1327452 is `excluded`. PRJNA899931 was the last, merged
 after the first phase 6 to 8 results were made. Its RNA-seq was added to phase 6
-and to the second part of phase 8 on 2026-12-17; phase 7 and `whale
-assembly-check` do not include it. Its depth gate was lowered to 10,000 CpGs at 5x after its first results
+and to the second part of phase 8 on 2026-12-17, and the phase 7 pages picked it
+up when it merged. `whale assembly-check` has not been run on it. Its depth gate was lowered to 10,000 CpGs at 5x after its first results
 were known (see `registry/studies/URI2022_NUTRIENT_GUT_MBDBS.yaml`).
 
 ---

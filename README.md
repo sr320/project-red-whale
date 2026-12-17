@@ -61,7 +61,8 @@ the SNP mask and enrichment workflows take one assembly per run.
 
 As of 2026-12-17, every registered study is summarized on both assemblies or
 excluded, which completes phase 5 ([PLAN.md §7](PLAN.md)), and every study with
-usable paired RNA-seq is in the expression analysis (phase 6). The results are on the [site](https://sr320.github.io/project-red-whale/):
+usable paired RNA-seq is in the expression analysis (phase 6). The results are
+on the [site](https://sr320.github.io/project-red-whale/):
 
 - **Phase 1, registry.** Eight studies are registered in `registry/studies/`;
   `whale backlog` lists them and how far each has got.
