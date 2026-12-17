@@ -17,7 +17,7 @@
     "non_conversion_filter": null,
     "qc_min_mapping": 20.0,
     "qc_min_conversion": 97.5,
-    "qc_min_cpgs_5x": 20000,
+    "qc_min_cpgs_5x": 10000,
     "snp_mask": {
       "mask_id": "GCF_002022765.2.snpmask.v1",
       "sha256": "f9a0f03e0cfac5271a84b456e870b049443b14e348cbd24d43bcf0ddace26793",
@@ -26,8 +26,8 @@
     "deduplicate": true,
     "profile": "klone",
     "nextflow_version": "26.04.6",
-    "run_name": "soggy_wegener",
-    "commit": "6cb5a4b43b467fd73bde4103c2cb454312ff5f26",
+    "run_name": "condescending_archimedes",
+    "commit": "fa48509cebf9dd9a0fc9897dbd93e8ea962cee66",
     "session": "6f116bce-5e8a-4cd2-a73d-6308299c3cc9"
   },
   "tool_versions": {
