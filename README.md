@@ -59,16 +59,17 @@ the SNP mask and enrichment workflows take one assembly per run.
 
 ## Status
 
-As of 2026-12-16, every phase is done except phase 5, which has one study
-left ([PLAN.md §7](PLAN.md)). The results are on the
-[site](https://sr320.github.io/project-red-whale/):
+As of 2026-12-17, every registered study is summarized on both assemblies or
+excluded, which completes phase 5 ([PLAN.md §7](PLAN.md)). The last study,
+`URI2022_NUTRIENT_GUT_MBDBS`, is not yet in the phase 6 to 8 analyses. The
+results are on the [site](https://sr320.github.io/project-red-whale/):
 
 - **Phase 1, registry.** Eight studies are registered in `registry/studies/`;
   `whale backlog` lists them and how far each has got.
 - **Phase 2, references.** Both assembly bundles are verified against NCBI's
   checksums, and the gene ID map between the two annotations is committed
   (56% of lead genes pair one to one).
-- **Phases 3 to 5, studies.** Six studies are `summarized` on both
+- **Phases 3 to 5, studies.** Seven studies are `summarized` on both
   assemblies, each with SNP mask v1 for that assembly
   (`data/reference/snp_masks.yaml`: 7.7% of CpGs masked on
   `GCF_002022765.2`, 10.7% on `GCF_053477285.1`, called from the 2024 WGBS
@@ -82,19 +83,25 @@ left ([PLAN.md §7](PLAN.md)). The results are on the
   | `JOHNSON2020_SALINITY_GILL_EPIGBS` (PRJNA488288) | epiGBS | 46 / 45 of 77 |
   | `DOWNEYWALL2020_OA_MANTLE_MBDBS` (PRJNA594029) | MBD-BS | 23 / 23 of 23 |
   | `ROBERTS2018_CRUDE_OIL_GILL_MBDBS` (PRJNA449904) | MBD-BS | 4 / 4 of 6 |
+  | `URI2022_NUTRIENT_GUT_MBDBS` (PRJNA899931) | MBD-BS | 12 / 12 of 12 (lowered gate) |
 
   The QC gate has thresholds for each chemistry; the MBD-BS and epiGBS ones
   are provisional. `ROBERTS2018_CRUDE_OIL_GILL_MBDBS` runs with Bismark's
   `filter_non_conversion` (`filter_non_conversion = true` in its config),
   which removes its large unconverted read fraction.
+  `URI2022_NUTRIENT_GUT_MBDBS` is very shallow (about 1 M read pairs a
+  library). Its depth gate is 10,000 CpGs at 5x, against the MBD-BS default
+  of 500,000. It was lowered from 20,000, where 7 of 12 libraries passed,
+  after those results were known. It supports gene-level summaries only, and
+  its treatment is confounded with library order and position.
   `MCDONOUGH2026_HYPOXIA_METHYLRAD` (PRJNA1327452) is `excluded`: MethylRAD
   gives tag counts, not methylation proportions, no workflow handles it, and
   it has about 0.68 M usable reads per sample.
 - **Phase 5, paper replication.** The five summarized studies with a paper
   each have differential methylation (DSS) and a replication report on the
   lead assembly (`data/studies/<STUDY_ID>/GCF_002022765.2/replication.md`).
-  `ROBERTS2018_CRUDE_OIL_GILL_MBDBS` has no paper. Number of the paper's
-  claims by verdict:
+  `ROBERTS2018_CRUDE_OIL_GILL_MBDBS` and `URI2022_NUTRIENT_GUT_MBDBS` have
+  no paper. Number of the paper's claims by verdict:
 
   | Study | Replicated | Partly | Not replicated | Inconclusive | Not testable |
   |---|---|---|---|---|---|
@@ -137,19 +144,18 @@ left ([PLAN.md §7](PLAN.md)). The results are on the
     our gene-level tests could give.
 - **Phase 8, second-assembly check, part 1.** `whale assembly-check`
   compares methylation level per library and per gene between the two
-  assemblies for all six summarized studies ([docs/assembly_check.md](docs/assembly_check.md)).
+  assemblies for every summarized study except `URI2022_NUTRIENT_GUT_MBDBS`
+  ([docs/assembly_check.md](docs/assembly_check.md)).
 - **Phase 8, part 2.** `whale regulation-check`, for all five studies with
   differential results: every methylation-expression result holds on both
   assemblies (three studies). Single treatment-responsive methylation genes
   mostly keep their direction but often lose significance. The salinity study
   has too few comparable genes to judge.
 
-Still to do:
+Not done for `URI2022_NUTRIENT_GUT_MBDBS`:
 
-- **Phase 5:** `URI2022_NUTRIENT_GUT_MBDBS` (PRJNA899931). Its runs are filed
-  under "oyster metagenome", the deposit does not label the treatment
-  groups, and its libraries have about 1 M read pairs each; waiting on the
-  submitters for the design and whether deeper data exist.
+- the second-assembly comparison (`whale assembly-check`);
+- its 12 RNA-seq libraries, from the same animals.
 
 Open question: `JOHNSON2020_DERMO_GILL_EPIGBS` maps 19 points lower on the
 2025 assembly than on the lead, and the cause is not established
