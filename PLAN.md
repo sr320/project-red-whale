@@ -360,6 +360,13 @@ Phases 5 and 6 run together: each paired study's RNA-seq is processed when its
 methylation is. Phase 8 can begin for a study as soon as its lead-assembly run
 is merged; it does not hold up phases 5 to 7.
 
+**Phase 5 complete, 2026-12-16.** Seven studies are `summarized` on both
+assemblies and PRJNA1327452 is `excluded`. PRJNA899931 was the last, merged
+after the phase 6 to 8 results below were made, so they do not include it: its
+RNA-seq has not been processed and `whale assembly-check` has not been run on
+it. Its depth gate was lowered to 10,000 CpGs at 5x after its first results
+were known (see `registry/studies/URI2022_NUTRIENT_GUT_MBDBS.yaml`).
+
 ---
 
 ### Phase 6 results, lead assembly (2026-12-16)
@@ -501,7 +508,8 @@ Pages `landscape`, `chemistry` and `replication` in `site/atlas/`; details in
    metagenome", so `fetch-samplesheet` refuses them. Recommended: a named,
    per-study exception in the study YAML (the accession and the taxid it was
    deposited under), not a second taxid in `config/species.yaml`. Built as
-   recommended, 2026-12-16: `data_availability.taxon_exception`.
+   recommended, 2026-12-16: `data_availability.taxon_exception`. The study was
+   staged through it and merged the same day.
 8. **MethylRAD (PRJNA1327452).** Not bisulfite and not handled by any
    workflow. Process it with a new tag-counting step, or mark it `excluded`
    with the reason. Recommended: exclude for now; it cannot be pooled with
