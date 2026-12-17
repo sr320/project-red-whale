@@ -1,0 +1,2 @@
+contrast_id	set	group	reference_group	label	reference_label	methylation_coef	formula
+treatmentenriched		g1	g0	enriched	control	treatmentenriched	~ rna_batch + group

@@ -1,0 +1,74 @@
+{
+  "study_id": "URI2022_NUTRIENT_GUT_MBDBS",
+  "bioproject": "PRJNA899931",
+  "date_generated": "2026-12-17",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA899931&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "treatment"
+  ],
+  "library_strategies_kept": [
+    "RNA-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 12,
+    "RNA-Seq": 12
+  },
+  "n_runs": 12,
+  "n_libraries": 12,
+  "n_biosamples": 12,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq X"
+  ],
+  "group_sizes_runs": {
+    "control": 6,
+    "enriched": 6
+  },
+  "group_sizes_libraries": {
+    "control": 6,
+    "enriched": 6
+  },
+  "min_group_libraries": 6,
+  "total_fastq_bytes": 34802752242,
+  "fastq_sources": {
+    "fastq_ftp": 12,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/URI2022_NUTRIENT_GUT_MBDBS/rnaseq/samplesheet.tsv": "0a1c0f6f832cb8503d500ed8ffe016374c4619026f9b9fa417ee9339285e9b36",
+    "data/studies/URI2022_NUTRIENT_GUT_MBDBS/rnaseq/fastq_manifest.tsv": "f531127299f2543eb5b60068bca1459849b7018da475b1c974828c5669da38fe"
+  },
+  "taxon_exception": {
+    "taxid": "1541066",
+    "reason": "Gut tissue of C. virginica, filed as \"oyster metagenome\" with the microbial data: BioSample attribute host is Crassostrea virginica, and so are the experiment titles.",
+    "runs": [
+      "SRR22311690",
+      "SRR22311691",
+      "SRR22311692",
+      "SRR22311693",
+      "SRR22311694",
+      "SRR22311695",
+      "SRR22312591",
+      "SRR22312592",
+      "SRR22312593",
+      "SRR22312594",
+      "SRR22312595",
+      "SRR22312596"
+    ]
+  },
+  "design_table": {
+    "path": "data/studies/URI2022_NUTRIENT_GUT_MBDBS/design.tsv",
+    "sha256": "7d2d0682f6aae91eb7c5333a7fd82748af69ade1d98f1fc20254467ac2d3205b",
+    "join_attribute": "sample_title",
+    "source": "https://github.com/sr320/project-pink-duck/blob/6950139bc7bcf4fa7dbb9ec97e713bdaf860c7b1/metadata/samples.tsv"
+  },
+  "runs_not_kept": {
+    "Bisulfite-Seq": 12
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "params": {
+    "study_id": "URI2022_NUTRIENT_GUT_MBDBS",
+    "workflow": "rnaseq",
+    "genome_assembly": "GCF_053477285.1",
+    "assemblies_in_run": [
+      "GCF_002022765.2",
+      "GCF_053477285.1"
+    ],
+    "salmon_decoys": true,
+    "salmon_kmer": 31,
+    "salmon_index_args": "",
+    "salmon_quant_args": "",
+    "fastp_args": "",
+    "se_adapter": "AGATCGGAAGAGCACACGTCTGAACTCCAGTCA",
+    "tag_seq": false,
+    "rnaseq_min_mapping": 30.0,
+    "rnaseq_min_mapped": 1000000,
+    "rnaseq_min_genes": 1000,
+    "profile": "klone",
+    "nextflow_version": "26.04.6",
+    "run_name": "clever_mendel",
+    "commit": "7e7977d3411691a087d65b3ad89de52e98198189",
+    "session": "55d06113-47c2-4892-95a8-39a0fec8ba54"
+  },
+  "tool_versions": {
+    "FASTP": {
+      "fastp": "0.23.4"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "SALMON_QUANT": {
+      "salmon": "1.10.3"
+    },
+    "MULTIQC": {
+      "multiqc": "1.33"
+    },
+    "SALMON_INDEX": {
+      "salmon": "1.10.3"
+    }
+  },
+  "salmon_index": {
+    "salmon": "1.10.3",
+    "kmer": 31,
+    "decoys": true,
+    "index_args": "",
+    "transcripts": "rna.fna",
+    "transcripts_sha256": "65d5012a1ba21aa3d9036332e6a342f27cd6dd5f8ced915b8e548ff063208c2c",
+    "genome_sha256": "683a647ca8cffcb6e0ac50a407df17a397c3a812fc0d9b41d7fe920382cecf65",
+    "decoy_sequences": 10
+  },
+  "matrices": {
+    "samples": [
+      "SRR22311690",
+      "SRR22311691",
+      "SRR22311692",
+      "SRR22311693",
+      "SRR22311694",
+      "SRR22311695",
+      "SRR22312591",
+      "SRR22312592",
+      "SRR22312593",
+      "SRR22312594",
+      "SRR22312595",
+      "SRR22312596"
+    ],
+    "transcripts_quantified": 62209,
+    "transcripts_in_tx2gene": 62209,
+    "transcripts_not_in_tx2gene": 0,
+    "transcripts_not_in_tx2gene_examples": [],
+    "genes": 33982,
+    "tx2gene_genes_without_quantified_transcript": 745,
+    "aggregation": "tximport countsFromAbundance='no': TPM and counts summed per gene; length = TPM-weighted mean effective length (plain mean when TPM is 0)"
+  },
+  "inputs": {
+    "samplesheet": {
+      "name": "samplesheet.tsv",
+      "sha256": "0a1c0f6f832cb8503d500ed8ffe016374c4619026f9b9fa417ee9339285e9b36"
+    },
+    "transcripts": {
+      "name": "rna.fna",
+      "sha256": "65d5012a1ba21aa3d9036332e6a342f27cd6dd5f8ced915b8e548ff063208c2c"
+    },
+    "tx2gene": {
+      "name": "tx2gene.tsv",
+      "sha256": "9915431be58c0be6d715958b73c5fc3b91d43557f00f45d0b45983e0e00ba260"
+    }
+  }
+}

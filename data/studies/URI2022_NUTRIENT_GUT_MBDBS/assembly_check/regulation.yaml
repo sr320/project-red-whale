@@ -1,0 +1,112 @@
+# Written by `whale regulation-check` (src/whale/regulation_check.py); do not edit.
+study_id: URI2022_NUTRIENT_GUT_MBDBS
+generated_on: '2026-12-17'
+lead_assembly: GCF_002022765.2
+check_assembly: GCF_053477285.1
+rules:
+  fdr: 0.05
+  pairs: one_to_one in the gene map only; never by GeneID
+  relationship_holds: same verdict on both assemblies
+relationships:
+- relationship: expression level
+  lead:
+    genes: 17945
+    rho: 0.472
+    verdict: positive
+  check:
+    genes: 18416
+    rho: 0.494
+    verdict: positive
+  shared_genes:
+    genes: 11483
+    lead: 0.481
+    check: 0.498
+  outcome: holds
+- relationship: expression noise
+  lead:
+    genes: 14867
+    partial_rho: -0.211
+    verdict: supported
+  check:
+    genes: 14641
+    partial_rho: -0.262
+    verdict: supported
+  shared_genes:
+    genes: 9697
+    lead: -0.232
+    check: -0.263
+  outcome: holds
+- relationship: isoform diversity
+  lead:
+    genes: 6176
+    partial_rho: -0.017
+    verdict: no association
+  check:
+    genes: 6764
+    partial_rho: -0.019
+    verdict: no association
+  shared_genes:
+    genes: 3289
+    lead: -0.003
+    check: -0.012
+  outcome: holds
+- relationship: plasticity, treatmentenriched
+  lead:
+    genes: 11737
+    partial_rho: -0.1
+    shuffle_p: 0.801
+    verdict: negligible
+  check:
+    genes: 11522
+    partial_rho: -0.104
+    shuffle_p: 0.9104
+    verdict: no more than noise
+  outcome: assembly_dependent
+- relationship: co-change, treatmentenriched
+  lead:
+    genes: 6431
+    dm: 58
+    de: 19
+    both: 0
+    verdict: too few changed genes to test
+  check:
+    genes: 7184
+    dm: 90
+    de: 31
+    both: 0
+    verdict: too few changed genes to test
+  outcome: holds
+differential:
+- measure: methylation gene_body
+  test: main treatmentenriched
+  significant_lead: 63
+  significant_check: 104
+  outcomes:
+    holds: 12
+    assembly_dependent: 21
+    not_comparable: 30
+  same_direction: 32
+  genes_tested_on_both: 4781
+  effect_rho: 0.636
+- measure: methylation promoter
+  test: main treatmentenriched
+  significant_lead: 0
+  significant_check: 0
+  outcomes:
+    holds: 0
+    assembly_dependent: 0
+    not_comparable: 0
+  same_direction: 0
+  genes_tested_on_both: 8
+  effect_rho: 0.929
+- measure: expression
+  test: treatmentenriched
+  significant_lead: 83
+  significant_check: 93
+  outcomes:
+    holds: 18
+    assembly_dependent: 25
+    not_comparable: 40
+  same_direction: 41
+  genes_tested_on_both: 13987
+  effect_rho: 0.823
