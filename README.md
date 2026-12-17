@@ -147,16 +147,13 @@ on the [site](https://sr320.github.io/project-red-whale/):
     our gene-level tests could give.
 - **Phase 8, second-assembly check, part 1.** `whale assembly-check`
   compares methylation level per library and per gene between the two
-  assemblies for every summarized study except `URI2022_NUTRIENT_GUT_MBDBS`
+  assemblies for all seven summarized studies
   ([docs/assembly_check.md](docs/assembly_check.md)).
 - **Phase 8, part 2.** `whale regulation-check`, for all six studies with
   differential results: every methylation-expression result holds on both
   assemblies (four studies). Single treatment-responsive methylation genes
   mostly keep their direction but often lose significance. The salinity study
   has too few comparable genes to judge.
-
-Not done: the second-assembly comparison of methylation level (`whale
-assembly-check`) for `URI2022_NUTRIENT_GUT_MBDBS`.
 
 Open question: `JOHNSON2020_DERMO_GILL_EPIGBS` maps 19 points lower on the
 2025 assembly than on the lead, and the cause is not established

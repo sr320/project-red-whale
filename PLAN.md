@@ -364,7 +364,8 @@ is merged; it does not hold up phases 5 to 7.
 assemblies and PRJNA1327452 is `excluded`. PRJNA899931 was the last, merged
 after the first phase 6 to 8 results were made. Its RNA-seq was added to phase 6
 and to the second part of phase 8 on 2026-12-17, and the phase 7 pages picked it
-up when it merged. `whale assembly-check` has not been run on it. Its depth gate was lowered to 10,000 CpGs at 5x after its first results
+up when it merged. `whale assembly-check` was run on it the same day. Its depth
+gate was lowered to 10,000 CpGs at 5x after its first results
 were known (see `registry/studies/URI2022_NUTRIENT_GUT_MBDBS.yaml`).
 
 ---
@@ -388,7 +389,7 @@ with usable RNA-seq; methods and numbers are in `docs/regulation.md`.
 
 ---
 
-### Phase 8 results, methylation level (2026-12-12)
+### Phase 8 results, methylation level (2026-12-17)
 
 `whale assembly-check` compares every study's two runs per library and, through
 the gene map, per gene; the report is `docs/assembly_check.md`.
@@ -399,7 +400,7 @@ the gene map, per gene; the report is `docs/assembly_check.md`.
   10 points. Assembly-dependent genes show no direction, and they are more
   common where NCBI changed the gene model.
 - 17,340 lead genes (44%) are not comparable because they have no one-to-one
-  partner. In the shallow epiGBS studies, coverage limits the comparison
+  partner. In the shallow studies, coverage limits the comparison
   further.
 - DERMO epiGBS maps 19 points lower on the 2025 assembly. The cause is not
   established.
