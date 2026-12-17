@@ -1,0 +1,66 @@
+# Written by `whale record-rnaseq` from this study's RNA-seq run (workflows/rnaseq).
+study_id: URI2022_NUTRIENT_GUT_MBDBS
+generated_on: '2026-12-17'
+nextflow_run: clever_mendel
+commit: 7e7977d3411691a087d65b3ad89de52e98198189
+genome_assembly: GCF_053477285.1
+quantifier:
+  salmon: 1.10.3
+  decoys: true
+  kmer: 31
+libraries: 12
+passed: 12
+failed: []
+layouts:
+- PE
+strandedness:
+  reverse: 12
+mixed_strandedness: false
+qc:
+  reads_in:
+    n: 12
+    median: 23788011.5
+    mean: 26781389.92
+    min: 10873775.0
+    max: 48149029.0
+    sd: 15675387.94
+  mapping_pct:
+    n: 12
+    median: 64.34
+    mean: 63.68
+    min: 56.13
+    max: 70.72
+    sd: 4.85
+  decoy_pct:
+    n: 12
+    median: 4.17
+    mean: 4.21
+    min: 3.56
+    max: 5.21
+    sd: 0.45
+  fragments_mapped:
+    n: 12
+    median: 14897106.0
+    mean: 16099875.67
+    min: 5882435.0
+    max: 31087097.0
+    sd: 9634275.02
+  genes_tpm_ge1:
+    n: 12
+    median: 19283.0
+    mean: 19400.5
+    min: 17858.0
+    max: 21594.0
+    sd: 945.77
+genes:
+  universe: 33982
+  tpm_ge1_in_every_passing_library: 12733
+  matrices:
+  - gene_tpm.tsv.gz
+  - gene_counts.tsv.gz
+  - gene_length.tsv.gz
+files:
+  files: 136
+  bytes: 68527045
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-red-whale/rnaseq/URI2022_NUTRIENT_GUT_MBDBS/GCF_053477285.1/
