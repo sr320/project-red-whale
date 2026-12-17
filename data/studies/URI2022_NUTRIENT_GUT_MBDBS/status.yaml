@@ -3,12 +3,12 @@
 study_id: URI2022_NUTRIENT_GUT_MBDBS
 accession: PRJNA899931
 part: null
-stage: fastq_staged
+stage: summarized
 profile: klone
 machine: klone
 claimed_by: Steven Roberts
 claimed_on: '2026-12-16'
-nextflow_run: null
+nextflow_run: soggy_wegener
 notes: null
 history:
 - stage: claimed
@@ -23,3 +23,28 @@ history:
   date: '2026-12-16'
   machine: klone
   note: 24 files, 5.0 GB, MD5 verified
+- stage: aligned
+  date: '2026-12-16'
+  machine: klone
+  note: 12 libraries aligned; median mapping 45.15%
+- stage: called
+  date: '2026-12-16'
+  machine: klone
+  note: CpG calls for 12 libraries (run soggy_wegener)
+- stage: qc_passed
+  date: '2026-12-16'
+  machine: klone
+  note: '7 of 12 libraries pass the QC gate; failed: SRR22311353, SRR22311355, SRR22311358,
+    SRR22311360, SRR22311361'
+- stage: summarized
+  date: '2026-12-16'
+  machine: klone
+  note: summaries committed; 72 files on gannet
+assemblies:
+  GCF_002022765.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-16'
+    machine: klone
+    nextflow_run: soggy_wegener
+    note: summaries committed; 72 files on gannet
