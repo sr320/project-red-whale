@@ -1,0 +1,59 @@
+# Written by `whale differential` (src/whale/differential.py, workflows/differential/dss.R).
+study_id: URI2022_NUTRIENT_GUT_MBDBS
+generated_on: '2026-12-17'
+genome_assembly: GCF_002022765.2
+snp_mask: GCF_002022765.2.snpmask.v1
+gene_tables_from_run: condescending_archimedes
+method:
+  test: DSS beta-binomial regression (DMLfit.multiFactor, Wald test per coefficient)
+  dss_version: 2.58.0
+  container: quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0
+  site: 'one gene: its summed methylated and total calls in the region'
+  filter:
+    min_cpgs: 5
+    min_calls: 10
+    every_unit: true
+  fdr: Benjamini-Hochberg within each job, region and coefficient; significant at
+    < 0.05
+  units: libraries of one BioSample summed into one unit
+  sensitivity: repeated without units more than 3 SD from the mean on gene-body PC1
+    or PC2
+quality_flags:
+- mbd_enriched
+- no_spike_in
+- unpublished
+- deposited_under_other_taxon
+- confounded_design
+- design_from_paper
+- low_replication
+- sex_unknown
+units: 12
+skipped:
+- 'factor bucket: no reference level, so not tested by default'
+jobs:
+- job_id: main
+  model: main
+  formula: ~ treatment
+  stratum: null
+  units: 12
+  all_units:
+    units: 12
+    regions:
+      gene_body:
+        genes_tested: 6800
+        tests:
+          treatmentenriched:
+            fdr_lt_0.05: 63
+            lambda: 1.719
+            up: 1
+            down: 62
+            and_abs_diff_ge_10: 55
+      promoter:
+        genes_tested: 60
+        tests:
+          treatmentenriched:
+            fdr_lt_0.05: 0
+            lambda: 0.901
+            up: 0
+            down: 0
+            and_abs_diff_ge_10: 0
