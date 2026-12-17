@@ -155,9 +155,11 @@ on the [site](https://sr320.github.io/project-red-whale/):
   mostly keep their direction but often lose significance. The salinity study
   has too few comparable genes to judge.
 
-Open question: `JOHNSON2020_DERMO_GILL_EPIGBS` maps 19 points lower on the
-2025 assembly than on the lead, and the cause is not established
-([docs/assembly_check.md](docs/assembly_check.md)).
+`JOHNSON2020_DERMO_GILL_EPIGBS` maps 19 points lower on the 2025 assembly than
+on the lead because its reads were submitted to SRA as BAMs aligned to the lead
+assembly. The files hold almost only reads that aligned there, so the lead's
+mapping rate is inflated. The mitochondrion plays no part (tested 2026-12-17,
+[docs/assembly_check.md](docs/assembly_check.md)).
 
 The data host directory in `data/data_host.yaml` is on gannet. Methylomes
 are uploaded there from klone, and one was downloaded back and checked
