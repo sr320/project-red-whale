@@ -402,8 +402,10 @@ the gene map, per gene; the report is `docs/assembly_check.md`.
 - 17,340 lead genes (44%) are not comparable because they have no one-to-one
   partner. In the shallow studies, coverage limits the comparison
   further.
-- DERMO epiGBS maps 19 points lower on the 2025 assembly. The cause is not
-  established.
+- DERMO epiGBS maps 19 points lower on the 2025 assembly. Tested 2026-12-17:
+  its SRA reads were submitted as BAMs aligned to the lead assembly and hold
+  almost only reads that aligned there, so the gap reflects the submission,
+  not the assemblies. No DERMO reads align to the mitochondrion.
 - The lead stays C_virginica-3.0.
 
 ### Phase 8 results, differential and expression (2026-12-17)

@@ -63,12 +63,54 @@ Each difference is check minus lead, as a median over libraries.
   ≥1x.** The library is so shallow that only about 2% of its covered CpGs reach
   5x, so a small gain in mapped reads could move that count a lot. The cause was
   not tested.
-- **DERMO maps 19 points lower on the 2025 assembly, and this is unexplained.**
-  The other studies range from 2.7 points lower to 5.1 points higher. One likely cause is the
-  mitochondrion: it is in the lead assembly but not the 2025 one (PLAN.md,
-  Phase 2 results), and gill epiGBS libraries may carry many mitochondrial
-  fragments. This is not verified, because the alignments are no longer on
-  klone. Global methylation and gene-level agreement are not affected.
+- **DERMO maps 19 points lower on the 2025 assembly because of how its reads
+  were submitted, not because of the assembly.** The other studies range from
+  2.7 points lower to 5.1 points higher. Global methylation and gene-level
+  agreement are not affected. See *The DERMO mapping gap* below.
+
+### The DERMO mapping gap (tested 2026-12-17)
+
+The submitters uploaded each DERMO library to SRA as a coordinate-sorted BAM
+aligned to the lead assembly (NCBI lists `GL16_sorted.bam` and
+`GCF_002022765.2_C_virginica_3.0_genomic.fna` as the original files for
+SRR10993894). The FASTQ that SRA serves comes from those BAMs. It is in genome
+order: consecutive reads sit at the same or increasing positions 85% of the
+time. It holds almost only reads that aligned to the lead assembly.
+
+Test: 1M read pairs per library (after skipping the first 250,000), with the
+study's own settings (Trim Galore paired, Bismark directional,
+`--score_min L,0,-0.6`). Four DERMO libraries, plus one salinity library
+(same lab, chemistry and tissue) as a control. The job script is
+`env/dermo_mito.sh` under the klone project root; outputs are in `dermo_mito/`
+there.
+
+| Library | Lead mapping | Check mapping | Mitochondrial pairs | Unaligned on lead | Lead-aligned pairs lost on check | Pairs aligned on check only |
+|---|---|---|---|---|---|---|
+| DERMO SRR10993894 | 96.9% | 79.5% | 0 | 5,259 | 193,450 (20.0%) | 19,372 |
+| DERMO SRR10993900 | 97.4% | 82.3% | 0 | 4,765 | 167,763 (17.2%) | 15,990 |
+| DERMO SRR10993907 | 96.9% | 78.7% | 0 | 5,874 | 201,358 (20.8%) | 18,771 |
+| DERMO SRR10993913 | 97.8% | 81.7% | 0 | 4,158 | 175,054 (17.9%) | 13,127 |
+| Salinity SRR7767185 | 52.9% | 50.1% | 14 | 406,898 | 129,531 (24.6%) | 101,376 |
+
+- **The mitochondrion plays no part.** No DERMO pair aligns to it.
+- **Both studies lose a similar share of their lead-aligned reads on the 2025
+  assembly:** 17–21% for DERMO, 25% for salinity. About half of the DERMO
+  losses align nowhere on the 2025 assembly. The other half align equally well
+  to more than one place there (non-unique pairs rise from 17,000–26,000 to
+  80,000–102,000 per library).
+- **Only salinity gains reads back.** Its files hold the reads that did not
+  align to the lead, and about 101,000 of them align to the 2025 assembly, so
+  its net change is −2.8 points. The DERMO files hold few such reads, so their
+  losses are not offset.
+- So DERMO's lead mapping rate (about 97%) is inflated by the submission. Its
+  mapping difference between assemblies says nothing about either assembly.
+
+Limits: because the files are in genome order, each 1M-pair slice covers
+mostly one stretch of lead chromosome 1 (12–56 Mb), not the whole genome. The
+slices still show the full study's gap (15–18 points here, 19.1 in the
+study). That the uploaded BAMs held only aligned reads is inferred from the
+0.5% of pairs that fail to align on the lead. The original BAMs were not
+downloaded.
 
 ## Per gene
 
@@ -211,8 +253,3 @@ direction. Gene bodies and expression:
 - The one gene that changed both methylation and expression in the 2024 females,
   LOC111110661, is split in two on the 2025 assembly, so it counts as not
   comparable. One of the two pieces, 144627364, also changes in both there.
-
-## Not done here
-
-- **The DERMO mapping gap.** The cause is unconfirmed; it needs the
-  alignments.
