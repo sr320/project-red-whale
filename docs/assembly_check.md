@@ -81,8 +81,8 @@ Test: 1M read pairs per library (after skipping the first 250,000), with the
 study's own settings (Trim Galore paired, Bismark directional,
 `--score_min L,0,-0.6`). Four DERMO libraries, plus one salinity library
 (same lab, chemistry and tissue) as a control. The job script is
-`env/dermo_mito.sh` under the klone project root; outputs are in `dermo_mito/`
-there.
+`env/dermo_mito.sh` under the klone project root. Its outputs were deleted
+on 2026-12-18; the table below keeps the numbers.
 
 | Library | Lead mapping | Check mapping | Mitochondrial pairs | Unaligned on lead | Lead-aligned pairs lost on check | Pairs aligned on check only |
 |---|---|---|---|---|---|---|
