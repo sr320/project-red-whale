@@ -527,5 +527,13 @@ Pages `landscape`, `chemistry` and `replication` in `site/atlas/`; details in
     registrations follow the code. Renumber one or the other.
 11. **Johnson, Sirovy & Kelly 2022** (J Anim Ecol) reports 80 oysters at two
     sites and appears to cite PRJNA604121 and PRJNA724997, but only 40
-    methylation libraries are deposited in PRJNA604121. Find the other 40
-    before testing that paper's claims.
+    methylation libraries are deposited in PRJNA604121. **Found 2026-12-26:**
+    the 40 in PRJNA604121 are the Grand Isle outplant (`GL*`, `GV*`). The
+    other 40 are the LUMCON outplant (`LL*`, `LV*`), and their raw bisulfite
+    reads were never deposited: PRJNA724997 is Tag-seq only (160 runs, 80
+    oysters), and no other *C. virginica* methylation deposit in ENA holds
+    them. All 80 are public only as the authors' Bismark coverage files on
+    Dryad (doi 10.5061/dryad.q573n5tk4). Still open: ask the authors for the
+    LUMCON FASTQs, use the Dryad coverage files as a processed-data-only
+    comparison kept apart from the reprocessed results, or leave that paper's
+    between-site claims untested.

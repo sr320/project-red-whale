@@ -81,8 +81,16 @@ provenance:
     outplanted at a common-garden field site, gill, 40 individuals, by Perkinsus marinus infection intensity.
     Johnson, Sirovy & Kelly (2022, J Anim Ecol 91:1135, doi 10.1111/1365-2656.13645) appears to cite this
     BioProject and PRJNA724997 for its data, read from a PDF with a damaged text layer: that paper reports
-    80 oysters at two sites, and only 40 methylation libraries are deposited here. Find out where the
-    other 40 are before testing that paper''s claims.'
+    80 oysters at two sites, and only 40 methylation libraries are deposited here. Settled 2026-12-26
+    (ENA portal API, Dryad API): the 40 here are the Grand Isle outplant (GL*, GV*). The other 40 are the
+    LUMCON outplant (LL*, LV*); their raw bisulfite reads are not in SRA or ENA. PRJNA724997 holds only
+    Tag-seq (160 runs, two for each of the 80 oysters), and the LUMCON BioSamples have no run in any other
+    project. All 80 are public only as the authors'' Bismark coverage files in the paper''s Dryad deposit
+    (doi 10.5061/dryad.q573n5tk4, 81 *_bismark.cov files; GV10 is there but has no bisulfite run in SRA).
+    The reference those files were aligned to was not confirmed, and the Dryad README was not read. So
+    the LUMCON half cannot be reprocessed, and that paper''s between-site claims cannot be tested from raw
+    reads unless the authors supply the FASTQs.'
   source_links:
   - https://doi.org/10.3389/fmars.2020.00598
   - https://doi.org/10.1111/1365-2656.13645
+  - https://doi.org/10.5061/dryad.q573n5tk4
