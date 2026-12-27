@@ -55,9 +55,10 @@ What the sweep changed from the first table drafted here:
   (taxid 1541066), not the species, so no search by species finds it.
 - **The two "RRBS" studies are epiGBS.** Both Johnson studies cut with AseI
   and NsiI, not MspI, so MspI-specific trimming does not apply (§4.2).
-- **PRJNA449904 is probably MBD-BS, not MeDIP.** Its experiment titles and
+- **PRJNA449904 is MBD-BS, not MeDIP.** Its experiment titles and
   BioProject text say MBD and bisulfite; only the deposit's library selection
-  says 5-methylcytidine antibody. No paper was found to settle it.
+  says 5-methylcytidine antibody, and that term is wrong. No paper was found;
+  S. Roberts confirmed the library type on 2026-12-26 (§8, decision 9).
 - **PRJNA488288 is a real study** (80 oysters, four estuaries), at about
   32 MB of FASTQ a library.
 - **Four studies now pair with expression**, not three, and all four are
@@ -521,7 +522,9 @@ Pages `landscape`, `chemistry` and `replication` in `site/atlas/`; details in
    anything and is 0.6 GB.
 9. **PRJNA449904's library type.** MBD-BS by its titles, MeDIP by its
    library selection, and unpublished. It is a Roberts Lab deposit, so the
-   lab can settle it. Registered as `mbd_bs` until then.
+   lab can settle it. **Settled 2026-12-26: it is MBD-BS** (S. Roberts; the
+   lab notebook said the same on 2026-12-12). The registration as `mbd_bs`
+   stands, and the deposit's library selection term is wrong.
 10. **Goal numbers.** §3 calls expression Goal 1; the copied code and the
     study YAMLs' `goals` field call it goal 2, as White Whale does. The
     registrations follow the code. Renumber one or the other.
